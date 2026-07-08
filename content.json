@@ -1,0 +1,541 @@
+{
+ "meta": {
+  "content_version": "0.2",
+  "anchor_year": 2025,
+  "dataset": "generator seed 20260707 / dataset_spec v1.1 / 15/15 acceptance tests",
+  "note": "All 'expect' values computed from the canonical dataset by gen_content.py. Run validate_content.py (needs duckdb) to machine-verify every SQL against its expect. Tables = one view per parquet/CSV file, named as the file."
+ },
+ "t0": {
+  "snippets": [
+   {
+    "id": "S1",
+    "title": "Workday map (order date \u2192 ship day)",
+    "sql": "-- SNIPPET workday_map: maps every calendar date to its ship day (next workday; holidays: Jan 1, Dec 25/26)\nWITH cal AS (\n  SELECT CAST(t.d AS DATE) AS d\n  FROM generate_series(DATE '2024-11-01', DATE '2026-04-30', INTERVAL 1 DAY) t(d)\n), wd AS (\n  SELECT d FROM cal\n  WHERE isodow(d) <= 5 AND strftime(d, '%m-%d') NOT IN ('01-01','12-25','12-26')\n), workday_map AS (\n  SELECT c.d, (SELECT MIN(w.d) FROM wd w WHERE w.d >= c.d) AS ship_day FROM cal c\n)\nSELECT * FROM workday_map LIMIT 5",
+    "note": "Orders placed on weekends/holidays ship on the next workday. Use this whenever you need a DAILY rate \u2014 dividing weekday errors by weekday-only orders silently drops weekend demand from the denominator."
+   },
+   {
+    "id": "S2",
+    "title": "Normalized e-mail (the only cross-system customer key)",
+    "sql": "SELECT lower(trim(email)) AS e_raw,\n       regexp_replace(split_part(lower(trim(email)),'@',1), '\\+.*$', '') || '@' || split_part(lower(trim(email)),'@',2) AS e_norm\nFROM subflow_customers LIMIT 5",
+    "note": "lower + trim + strip '+alias'. The three systems share no ID; e-mail is the bridge \u2014 but only after normalization (see Task 2)."
+   },
+   {
+    "id": "S3",
+    "title": "Month bucketing",
+    "sql": "SELECT strftime(CAST(order_ts AS TIMESTAMP), '%Y-%m') AS month, COUNT(*) AS orders\nFROM shopcloud_orders WHERE status='placed' GROUP BY 1 ORDER BY 1",
+    "note": "Order month vs. settle month is half of Task 1 \u2014 always know WHICH date column you bucket by."
+   },
+   {
+    "id": "S4",
+    "title": "Duplicate detection pattern",
+    "sql": "SELECT source_ref, COUNT(*) AS n FROM erp_orders\nWHERE source_ref <> '' GROUP BY 1 HAVING COUNT(*) > 1 LIMIT 10",
+    "note": "GROUP BY + HAVING count>1: the universal duplicate finder."
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "task1",
+   "title": "One number, at last",
+   "framing": "June Y0: Marketing reported ~178k, Finance defended ~150k. Build the complete bridge in francs.",
+   "cells": [
+    {
+     "id": "t1c1",
+     "title": "Marketing's number (gross, all order records, June)",
+     "sql": "SELECT ROUND(SUM(gross_amount_chf)) AS gross_all\nFROM shopcloud_orders WHERE strftime(CAST(order_ts AS TIMESTAMP),'%Y-%m')='2025-06'",
+     "expect": {
+      "scalar": 179863,
+      "tol": 2
+     },
+     "note": "Every order record ShopCloud ever wrote for June \u2014 this is what Marketing counts.",
+     "kind": "table",
+     "todo": false
+    },
+    {
+     "id": "t1c2",
+     "title": "Finance's number (net settled in June)",
+     "sql": "SELECT type, ROUND(SUM(amount_chf)) AS chf, COUNT(*) AS txns\nFROM paysettle_transactions WHERE strftime(CAST(settle_date AS DATE),'%Y-%m')='2025-06'\nGROUP BY 1 ORDER BY 2 DESC",
+     "expect": {
+      "rows_contain": [
+       {
+        "type": "charge",
+        "chf": 150522
+       },
+       {
+        "type": "fee",
+        "chf": -3732
+       }
+      ],
+      "derived": {
+       "net = charge+refund+chargeback": 148488
+      },
+      "tol": 3
+     },
+     "note": "Net revenue = charges \u2212 refunds \u2212 chargebacks. Fees are OpEx \u2014 visible here, but NOT part of the revenue definition (classic trap).",
+     "kind": "table",
+     "todo": false
+    },
+    {
+     "id": "t1c3",
+     "title": "YOUR TURN: split Marketing's number by status",
+     "sql": "SELECT status, COUNT(*) AS orders, ROUND(SUM(gross_amount_chf)) AS chf\nFROM shopcloud_orders\nWHERE strftime(CAST(order_ts AS TIMESTAMP),'%Y-%m')='2025-06'\nGROUP BY 1 ORDER BY 3 DESC  -- \u2190 run it, then answer: which status is the biggest gross\u2013net driver?",
+     "expect": {
+      "rows_contain": [
+       {
+        "status": "placed",
+        "chf": 153578
+       },
+       {
+        "status": "payment_failed",
+        "chf": 18207
+       }
+      ],
+      "tol": 2
+     },
+     "note": "",
+     "kind": "table",
+     "todo": true
+    },
+    {
+     "id": "t1c4",
+     "title": "The timing slice (order month \u2260 settle month)",
+     "sql": "SELECT ROUND(SUM(amount_chf)) AS charges_ordered_june,\n       ROUND(SUM(CASE WHEN strftime(CAST(settle_date AS DATE),'%Y-%m')='2025-06' THEN amount_chf END)) AS of_which_settled_june\nFROM paysettle_transactions\nWHERE type='charge' AND strftime(CAST(txn_ts AS TIMESTAMP),'%Y-%m')='2025-06'",
+     "expect": {
+      "row": {
+       "charges_ordered_june": 153778,
+       "of_which_settled_june": 126004
+      },
+      "tol": 3
+     },
+     "note": "The rest settles in July; symmetrically, May-ordered charges settle in June. Timing moves money between months without creating or destroying it.",
+     "kind": "table",
+     "todo": false
+    }
+   ],
+   "milestones": [
+    {
+     "id": "t1m1",
+     "title": "May tail settling in June",
+     "sql": "SELECT ROUND(SUM(amount_chf)) AS may_ordered_settled_june FROM paysettle_transactions\nWHERE type='charge' AND strftime(CAST(txn_ts AS TIMESTAMP),'%Y-%m')='2025-05'\n  AND strftime(CAST(settle_date AS DATE),'%Y-%m')='2025-06'",
+     "expect": {
+      "scalar": 24518,
+      "tol": 3
+     },
+     "note": "Establishes: the incoming half of the timing bridge.",
+     "kind": "table",
+     "todo": false
+    }
+   ],
+   "canonical": [
+    {
+     "id": "t1x1",
+     "title": "The full bridge, one query",
+     "sql": "WITH gross AS (\n  SELECT SUM(gross_amount_chf) AS v FROM shopcloud_orders\n  WHERE strftime(CAST(order_ts AS TIMESTAMP),'%Y-%m')='2025-06'),\nby_status AS (\n  SELECT SUM(CASE WHEN status='payment_failed' THEN gross_amount_chf END) AS failed,\n         SUM(CASE WHEN status='cancelled'      THEN gross_amount_chf END) AS cancelled,\n         SUM(CASE WHEN status='test'           THEN gross_amount_chf END) AS test,\n         SUM(CASE WHEN status='placed'         THEN gross_amount_chf END) AS placed\n  FROM shopcloud_orders WHERE strftime(CAST(order_ts AS TIMESTAMP),'%Y-%m')='2025-06'),\ntim AS (\n  SELECT SUM(CASE WHEN strftime(CAST(txn_ts AS TIMESTAMP),'%Y-%m')='2025-06'\n                   AND strftime(CAST(settle_date AS DATE),'%Y-%m')<>'2025-06' THEN amount_chf END) AS out_to_july,\n         SUM(CASE WHEN strftime(CAST(txn_ts AS TIMESTAMP),'%Y-%m')='2025-05'\n                   AND strftime(CAST(settle_date AS DATE),'%Y-%m')='2025-06' THEN amount_chf END) AS in_from_may\n  FROM paysettle_transactions WHERE type='charge'),\nsetl AS (\n  SELECT SUM(CASE WHEN type='charge' THEN amount_chf END) AS charges,\n         SUM(CASE WHEN type='refund' THEN amount_chf END) AS refunds,\n         SUM(CASE WHEN type='chargeback' THEN amount_chf END) AS cb,\n         SUM(CASE WHEN type='fee' THEN amount_chf END) AS fees\n  FROM paysettle_transactions WHERE strftime(CAST(settle_date AS DATE),'%Y-%m')='2025-06')\nSELECT * FROM (VALUES\n ('1  Gross \u2014 all June order records (Marketing)', (SELECT ROUND(v) FROM gross)),\n ('2  \u2212 never paid (payment_failed)',              (SELECT -ROUND(failed) FROM by_status)),\n ('3  \u2212 cancelled',                                (SELECT -ROUND(cancelled) FROM by_status)),\n ('4  \u2212 internal test orders',                     (SELECT -ROUND(test) FROM by_status)),\n ('5  = shipped order value (order-dated)',        (SELECT ROUND(placed) FROM by_status)),\n ('6  \u2212 June-ordered, settles in July (timing out)',(SELECT -ROUND(out_to_july) FROM tim)),\n ('7  + May-ordered, settles in June (timing in)', (SELECT ROUND(in_from_may) FROM tim)),\n ('8  = charges settled in June',                  (SELECT ROUND(charges) FROM setl)),\n ('9  \u2212 refunds settled in June',                  (SELECT ROUND(refunds) FROM setl)),\n ('10 \u2212 chargebacks settled in June',              (SELECT ROUND(cb) FROM setl)),\n ('11 = NET SETTLED REVENUE, June (Finance)',      (SELECT ROUND(charges+refunds+cb) FROM setl)),\n ('memo: PSP fees (OpEx, not a revenue deduction)',(SELECT ROUND(fees) FROM setl))\n) AS bridge(step, chf)",
+     "expect": {
+      "bridge": {
+       "1_gross": 179863,
+       "5_placed": 153578,
+       "8_settled_charges": 150522,
+       "11_net": 148488,
+       "memo_fees": -3732
+      },
+      "tol": 3
+     },
+     "note": "Every point of the ~18% gap, named. Line 5\u21928 footnote: settled charges exceed shipped value slightly \u2014 the difference includes renewals that were BILLED but never became an order (Task 2, D8: billed-never-shipped).",
+     "kind": "chart:waterfall",
+     "todo": false
+    }
+   ]
+  },
+  {
+   "id": "task2",
+   "title": "Weigh the dirt",
+   "framing": "Find each kind of data defect, count it, rank by business impact, and connect to the December error categories.",
+   "cells": [
+    {
+     "id": "t2c1",
+     "title": "Orders the script wrote twice",
+     "sql": "SELECT source_ref, COUNT(*) AS copies, MIN(order_date) AS order_date\nFROM erp_orders WHERE source_ref <> ''\nGROUP BY 1 HAVING COUNT(*)>1 ORDER BY order_date",
+     "expect": {
+      "row_count": 364,
+      "tol": 0
+     },
+     "note": "Then aggregate by order_date: the duplicates cluster on a handful of dates \u2014 the import-failure days.",
+     "kind": "table",
+     "todo": false
+    },
+    {
+     "id": "t2c2",
+     "title": "Article lines that never mapped (bundle orphans)",
+     "sql": "SELECT art_no, COUNT(*) AS lines FROM erp_order_items\nWHERE art_no NOT IN (SELECT art_no FROM erp_articles)\nGROUP BY 1 ORDER BY 2 DESC",
+     "expect": {
+      "rows_contain": [
+       {
+        "art_no": "WS-XMAS-BOX",
+        "lines": 2049
+       }
+      ],
+      "derived": {
+       "total": 2670
+      },
+      "tol": 0
+     },
+     "note": "A webshop SKU sitting where an ERP article number belongs = the laminated-sheet problem, fossilized.",
+     "kind": "table",
+     "todo": false
+    },
+    {
+     "id": "t2c3",
+     "title": "Names the import mangled",
+     "sql": "SELECT COUNT(*) AS mojibake_rows,\n       ROUND(100.0*COUNT(*)/(SELECT COUNT(*) FROM erp_customers),1) AS pct\nFROM erp_customers\nWHERE name LIKE '%\u00c3%' OR street LIKE '%\u00c3%' OR city LIKE '%\u00c3%'",
+     "expect": {
+      "row": {
+       "mojibake_rows": 3157
+      },
+      "tol": 0
+     },
+     "note": "",
+     "kind": "table",
+     "todo": false
+    },
+    {
+     "id": "t2c4",
+     "title": "YOUR TURN: the customer join \u2014 naive vs. normalized",
+     "sql": "-- Step 1 (run as-is): how many SubFlow customers have NO exact e-mail match in ShopCloud?\nSELECT COUNT(*) AS unmatched_naive FROM subflow_customers f\nWHERE NOT EXISTS (SELECT 1 FROM shopcloud_customers s WHERE s.email = f.email)\n-- Step 2 (your turn): apply snippet S2's normalization to BOTH sides. How many remain unmatched?",
+     "expect": {
+      "scalar": 1241,
+      "tol": 0,
+      "after_normalization": 0
+     },
+     "note": "The punchline: 1,241 \u2192 0. The systems never shared a key, but disciplined normalization rebuilds one. Furrer's manual file (70% coverage, ~3% wrong) was heroics standing in for this one query.",
+     "kind": "table",
+     "todo": true
+    },
+    {
+     "id": "t2c5",
+     "title": "Billed but never shipped / shipped twice",
+     "sql": "SELECT strftime(CAST(error_date AS DATE),'%Y-%m') AS month,\n       SUM(CASE WHEN erp_order_no = '' THEN 1 ELSE 0 END) AS missed_shipments,\n       SUM(CASE WHEN erp_order_no <> '' THEN 1 ELSE 0 END) AS duplicate_or_other\nFROM packing_error_log WHERE category='subscription_dup_or_missed'\nGROUP BY 1 ORDER BY 1",
+     "expect": {
+      "derived": {
+       "missed_total": 289,
+       "missed_dec": 104
+      },
+      "tol": 0
+     },
+     "note": "A missed shipment has no ERP order \u2014 the customer was charged, the system believed everything was fine, nothing left the building.",
+     "kind": "table",
+     "todo": false
+    }
+   ],
+   "milestones": [
+    {
+     "id": "t2m1",
+     "title": "Duplicates by date (the failure-day fingerprint)",
+     "sql": "SELECT order_date, COUNT(*) AS duplicated_orders\nFROM erp_orders WHERE source_ref IN (\n  SELECT source_ref FROM erp_orders WHERE source_ref<>'' GROUP BY 1 HAVING COUNT(*)>1)\nGROUP BY 1 HAVING COUNT(*) > 2 ORDER BY 2 DESC",
+     "expect": {
+      "note_top": [
+       [
+        "2025-11-25",
+        106
+       ],
+       [
+        "2026-01-13",
+        86
+       ],
+       [
+        "2025-12-09",
+        76
+       ]
+      ]
+     },
+     "note": "Establishes: duplicates are not random \u2014 they cluster on ~a dozen dates. Those are the nights the script crashed and was re-run.",
+     "kind": "table",
+     "todo": false
+    }
+   ],
+   "canonical": [
+    {
+     "id": "t2x1",
+     "title": "The census, ranked, mapped to December",
+     "sql": "SELECT * FROM (VALUES\n ('Un-exploded bundle lines (D4)', 2670, 'Wrong item picked', 413),\n ('Duplicated ERP imports, refs (D1)', 364, 'Subscription dup/missed', 294),\n ('Same-day duplicate sub orders (D8)', 302, 'Subscription dup/missed', 294),\n ('Billed-never-shipped (D8, log)', 289, 'Subscription dup/missed', 294),\n ('Mojibake customer records (D3)', 3157, 'Address/label error', 185),\n ('Unmatchable customers, naive join (D2)', 1241, 'blocks triage of all of the above', NULL)\n) AS census(data_defect, count_in_data, december_error_category, dec_errors)\nORDER BY count_in_data DESC",
+     "expect": {
+      "static": true
+     },
+     "note": "The claim from Doc 4, verified: the data defects and the physical defects are the same defects. Every December error category traces to a countable artifact in the export \u2014 and D2 is the meta-defect: it is WHY nobody could triage the others for two years.",
+     "kind": "table",
+     "todo": false
+    }
+   ]
+  },
+  {
+   "id": "task3",
+   "title": "Answer Keller's question",
+   "framing": "Has the process genuinely changed since February \u2014 and is it stable? Then: April's 95.8% vs February's 96.1% OTIF.",
+   "cells": [
+    {
+     "id": "t3c1",
+     "title": "Monthly error rate, on the correct denominator",
+     "sql": "-- SNIPPET workday_map: maps every calendar date to its ship day (next workday; holidays: Jan 1, Dec 25/26)\nWITH cal AS (\n  SELECT CAST(t.d AS DATE) AS d\n  FROM generate_series(DATE '2024-11-01', DATE '2026-04-30', INTERVAL 1 DAY) t(d)\n), wd AS (\n  SELECT d FROM cal\n  WHERE isodow(d) <= 5 AND strftime(d, '%m-%d') NOT IN ('01-01','12-25','12-26')\n), workday_map AS (\n  SELECT c.d, (SELECT MIN(w.d) FROM wd w WHERE w.d >= c.d) AS ship_day FROM cal c\n),\nship AS (\n  SELECT strftime(m.ship_day, '%Y-%m') AS month, COUNT(*) AS shipped\n  FROM shopcloud_orders o JOIN workday_map m ON CAST(o.order_ts AS DATE) = m.d\n  WHERE o.status = 'placed' GROUP BY 1\n), err AS (\n  SELECT strftime(CAST(error_date AS DATE), '%Y-%m') AS month, COUNT(*) AS errors\n  FROM packing_error_log GROUP BY 1\n)\nSELECT month, COALESCE(e.errors,0) AS errors, s.shipped,\n       ROUND(100.0*COALESCE(e.errors,0)/s.shipped, 1) AS rate_pct\nFROM ship s LEFT JOIN err e USING (month)\nWHERE month >= '2025-10'\nORDER BY 1",
+     "expect": {
+      "monthly": {
+       "2025-10": 3.5,
+       "2025-11": 5.6,
+       "2025-12": 6.5,
+       "2026-01": 6.2,
+       "2026-02": 4.7,
+       "2026-03": 4.0
+      },
+      "tol": 0.15
+     },
+     "note": "Uses snippet S1: the denominator is orders per SHIP day; the numerator counts every error the log holds for the month \u2014 weekend-shift errors included, which a day-level join to ship days would silently drop. The log starts Oct 1 \u2014 before that, paper.",
+     "kind": "table",
+     "todo": false
+    },
+    {
+     "id": "t3c2",
+     "title": "The daily series (chart source)",
+     "sql": "-- SNIPPET workday_map: maps every calendar date to its ship day (next workday; holidays: Jan 1, Dec 25/26)\nWITH cal AS (\n  SELECT CAST(t.d AS DATE) AS d\n  FROM generate_series(DATE '2024-11-01', DATE '2026-04-30', INTERVAL 1 DAY) t(d)\n), wd AS (\n  SELECT d FROM cal\n  WHERE isodow(d) <= 5 AND strftime(d, '%m-%d') NOT IN ('01-01','12-25','12-26')\n), workday_map AS (\n  SELECT c.d, (SELECT MIN(w.d) FROM wd w WHERE w.d >= c.d) AS ship_day FROM cal c\n),\nship AS (\n  SELECT m.ship_day AS d, COUNT(*) AS shipped\n  FROM shopcloud_orders o JOIN workday_map m ON CAST(o.order_ts AS DATE) = m.d\n  WHERE o.status = 'placed' GROUP BY 1\n), err AS (\n  SELECT CAST(error_date AS DATE) AS d, COUNT(*) AS errors FROM packing_error_log GROUP BY 1\n)\nSELECT s.d, COALESCE(e.errors,0) AS errors, s.shipped,\n       ROUND(100.0*COALESCE(e.errors,0)/s.shipped, 2) AS rate_pct\nFROM ship s LEFT JOIN err e USING (d)\nWHERE s.d >= DATE '2025-10-01' ORDER BY s.d",
+     "expect": {
+      "phases": {
+       "oct": {
+        "mean_daily_pct": 3.79,
+        "vol_weighted_pct": 3.4,
+        "sigma_pp": 2.66,
+        "days": 23
+       },
+       "peak": {
+        "mean_daily_pct": 6.72,
+        "vol_weighted_pct": 5.94,
+        "sigma_pp": 6.65,
+        "days": 41
+       },
+       "post": {
+        "mean_daily_pct": 4.69,
+        "vol_weighted_pct": 4.3,
+        "sigma_pp": 2.33,
+        "days": 32
+       }
+      },
+      "tol": 0.1
+     },
+     "note": "Three phases are visible to the naked eye: October's quiet, the November\u2013January storm, and the post-February calm.",
+     "kind": "chart:control",
+     "todo": false
+    },
+    {
+     "id": "t3c3",
+     "title": "YOUR TURN: the October yardstick",
+     "sql": "-- Compute October's mean daily rate and an upper band = mean + 3\u00d7 the standard deviation of October's daily rates.\n-- Template:\n-- SNIPPET workday_map: maps every calendar date to its ship day (next workday; holidays: Jan 1, Dec 25/26)\nWITH cal AS (\n  SELECT CAST(t.d AS DATE) AS d\n  FROM generate_series(DATE '2024-11-01', DATE '2026-04-30', INTERVAL 1 DAY) t(d)\n), wd AS (\n  SELECT d FROM cal\n  WHERE isodow(d) <= 5 AND strftime(d, '%m-%d') NOT IN ('01-01','12-25','12-26')\n), workday_map AS (\n  SELECT c.d, (SELECT MIN(w.d) FROM wd w WHERE w.d >= c.d) AS ship_day FROM cal c\n),\nship AS (\n  SELECT m.ship_day AS d, COUNT(*) AS shipped\n  FROM shopcloud_orders o JOIN workday_map m ON CAST(o.order_ts AS DATE) = m.d\n  WHERE o.status = 'placed' GROUP BY 1\n), err AS (\n  SELECT CAST(error_date AS DATE) AS d, COUNT(*) AS errors FROM packing_error_log GROUP BY 1\n)\nSELECT s.d, COALESCE(e.errors,0) AS errors, s.shipped,\n       ROUND(100.0*COALESCE(e.errors,0)/s.shipped, 2) AS rate_pct\nFROM ship s LEFT JOIN err e USING (d)\nWHERE s.d BETWEEN DATE '2025-10-01' AND DATE '2025-10-31'\n-- now aggregate: AVG(rate_pct), STDDEV_POP(rate_pct), AVG + 3*STDDEV_POP  \u2192 your yardstick",
+     "expect": {
+      "baseline": {
+       "mean_pct": 3.79,
+       "ucl_pct": 11.78
+      },
+      "tol": 0.1
+     },
+     "note": "A band built from the calm period. Any later day above it is not 'normal breathing'.",
+     "kind": "table",
+     "todo": true
+    },
+    {
+     "id": "t3c4",
+     "title": "Days above the October yardstick, per phase",
+     "sql": "-- SNIPPET workday_map: maps every calendar date to its ship day (next workday; holidays: Jan 1, Dec 25/26)\nWITH cal AS (\n  SELECT CAST(t.d AS DATE) AS d\n  FROM generate_series(DATE '2024-11-01', DATE '2026-04-30', INTERVAL 1 DAY) t(d)\n), wd AS (\n  SELECT d FROM cal\n  WHERE isodow(d) <= 5 AND strftime(d, '%m-%d') NOT IN ('01-01','12-25','12-26')\n), workday_map AS (\n  SELECT c.d, (SELECT MIN(w.d) FROM wd w WHERE w.d >= c.d) AS ship_day FROM cal c\n),\nship AS (\n  SELECT m.ship_day AS d, COUNT(*) AS shipped\n  FROM shopcloud_orders o JOIN workday_map m ON CAST(o.order_ts AS DATE) = m.d\n  WHERE o.status = 'placed' GROUP BY 1\n), err AS (\n  SELECT CAST(error_date AS DATE) AS d, COUNT(*) AS errors FROM packing_error_log GROUP BY 1\n), daily AS (\n  SELECT s.d, ROUND(100.0*COALESCE(e.errors,0)/s.shipped, 2) AS rate_pct\n  FROM ship s LEFT JOIN err e USING (d) WHERE s.d >= DATE '2025-10-01'\n)\nSELECT CASE WHEN d BETWEEN DATE '2025-11-01' AND DATE '2026-01-31' THEN 'Nov-Jan (the storm)'\n            WHEN d >= DATE '2026-02-15' THEN 'post-fix (Feb 15+)' ELSE 'other' END AS phase,\n       SUM(CASE WHEN rate_pct > 11.78 THEN 1 ELSE 0 END) AS days_above_yardstick,\n       COUNT(*) AS days\nFROM daily GROUP BY 1 ORDER BY 1",
+     "expect": {
+      "above": {
+       "peakJan": [
+        10,
+        62
+       ],
+       "post": [
+        0,
+        32
+       ]
+      },
+      "tol": 1
+     },
+     "note": "The storm blows through the yardstick on a large share of days; the post-fix window essentially never does \u2014 the change is real, and the new state holds.",
+     "kind": "table",
+     "todo": false
+    }
+   ],
+   "milestones": [
+    {
+     "id": "t3m1",
+     "title": "Worst days meet the failure dates",
+     "sql": "-- Join the 3 worst error days against the duplicate-import dates from Task 2 m1:\n-- the spikes and the script failures are the same events \u2014 each worst day sits within days of a duplicate-import date.",
+     "expect": {
+      "worst_days": [
+       [
+        "2025-11-12",
+        98,
+        389,
+        25.2
+       ],
+       [
+        "2025-12-10",
+        129,
+        556,
+        23.2
+       ],
+       [
+        "2025-11-28",
+        130,
+        574,
+        22.6
+       ]
+      ],
+      "d1_dates_nearby": [
+       "2025-11-11",
+       "2025-12-09",
+       "2025-11-25"
+      ]
+     },
+     "note": "Forensic closure: the process chart and the data-defect census describe one system.",
+     "kind": "table",
+     "todo": false
+    }
+   ],
+   "canonical": [
+    {
+     "id": "t3x1",
+     "title": "The verdict (for the June board slide)",
+     "sql": "-- No further SQL: assemble t3c1\u2013t3c4.",
+     "expect": {
+      "verdict": {
+       "changed": "Yes \u2014 mean daily rate 6.72% (Nov\u2013Dec) \u2192 4.69% (post-fix); day-to-day spread \u03c3 6.65pp \u2192 2.33pp (\u2248 third).",
+       "stable": "Yes \u2014 0 of 32 post-fix days above the October yardstick (11.78%), vs. 10 of 62 during the storm.",
+       "otif": "Not answerable from two monthly points \u2014 and saying so IS the finding. The mechanism to make it answerable exists (Winter's weekly OTIF series \u2192 the same yardstick method); on the error-rate analogy, a 0.3pp move is far inside normal day-to-day variation.",
+       "capacity": "At a stable ~4% error rate the flow holds at today's volume; next December \u2248 1,520 orders/day exceeds the line's two-shift ceiling of 1,200 \u2014 the Q2 gate should approve structural capacity, sized on this evidence."
+      }
+     },
+     "note": "Keller's standard, met on all three counts: stable \u2014 say what it carries \u2014 or say that we cannot, and make THAT the finding (the OTIF answer).",
+     "kind": "table",
+     "todo": false
+    }
+   ]
+  }
+ ],
+ "bonus": {
+  "id": "bonus",
+  "title": "Sixteen weeks (Winter's file)",
+  "framing": "You said two points weren't enough. Winter sent sixteen. Apply your yardstick and answer her in one sentence.",
+  "cells": [
+   {
+    "id": "b1",
+    "title": "The file, as sent",
+    "sql": "SELECT * FROM winter_otif_weekly ORDER BY week_start",
+    "expect": {
+     "row_count": 16,
+     "tol": 0
+    },
+    "note": "Sixteen Mondays, deliveries, and on-time-in-full counts \u2014 the mechanism Task 3 asked for, already running since the January program.",
+    "kind": "table",
+    "todo": false
+   },
+   {
+    "id": "b2",
+    "title": "Monthly roll-up (weeks belong to the month of their Thursday)",
+    "sql": "SELECT strftime(CAST(week_start AS DATE) + INTERVAL 3 DAY, '%Y-%m') AS month,\n       ROUND(100.0*SUM(otif_deliveries)/SUM(deliveries),2) AS otif_pct\nFROM winter_otif_weekly GROUP BY 1 ORDER BY 1",
+    "expect": {
+     "monthly": {
+      "2026-01": 94.71,
+      "2026-02": 96.13,
+      "2026-03": 96.0,
+      "2026-04": 95.82
+     },
+     "tol": 0.05
+    },
+    "note": "There they are: February 96.1 and April 95.8 \u2014 the two points the whole question hung on.",
+    "kind": "table",
+    "todo": false
+   },
+   {
+    "id": "b3",
+    "title": "YOUR TURN: the plateau yardstick",
+    "sql": "-- Build the band from the stable plateau (weeks from Feb 2 onward): mean \u00b1 3\u00d7 the standard deviation of weekly otif_pct.\n-- Then flag every week outside it. Template:\nSELECT ROUND(AVG(otif_pct),2) AS mean_pct,\n       ROUND(AVG(otif_pct)-3*STDDEV_POP(otif_pct),2) AS band_lo,\n       ROUND(AVG(otif_pct)+3*STDDEV_POP(otif_pct),2) AS band_hi\nFROM winter_otif_weekly WHERE week_start >= '2026-02-02'\n-- now: which weeks (if any) fall outside [band_lo, band_hi]?",
+    "expect": {
+     "row": {
+      "band_lo": 93.79,
+      "band_hi": 98.15
+     },
+     "tol": 0.05
+    },
+    "note": "Weekly \u03c3 \u2248 0.73 pp \u2014 one week normally moves more than the 0.3 pp the two monthly points differ by.",
+    "kind": "table",
+    "todo": true
+   }
+  ],
+  "milestones": [],
+  "canonical": [
+   {
+    "id": "bx1",
+    "title": "The one-sentence answer to Winter",
+    "sql": "WITH band AS (SELECT AVG(otif_pct) m, STDDEV_POP(otif_pct) s FROM winter_otif_weekly WHERE week_start>='2026-02-02')\nSELECT w.week_start, w.otif_pct,\n       CASE WHEN w.otif_pct < b.m-3*b.s THEN 'below band' WHEN w.otif_pct > b.m+3*b.s THEN 'above band' ELSE 'inside' END AS verdict\nFROM winter_otif_weekly w, band b ORDER BY w.week_start",
+    "expect": {
+     "derived": {
+      "apr_min_inside": 94.85,
+      "jan_min_below": 93.64,
+      "sentence": "April's 95.8% vs. February's 96.1% lies well inside the process's normal weekly variation (band [93.79%, 98.15%]) \u2014 no deterioration signal; the only weeks outside the band are January's, and they are the RECOVERY, visible."
+     }
+    },
+    "note": "Closure: the honest 'cannot tell from two points' was correct \u2014 and with sixteen points, the answer is 'noise'. The guess 'it is slipping again' would have been wrong.",
+    "kind": "chart:control",
+    "todo": false
+   }
+  ]
+ },
+ "detection_queries": [
+  {
+   "defect": "D1",
+   "same_as": "t2c1/t2m1"
+  },
+  {
+   "defect": "D2",
+   "same_as": "t2c4"
+  },
+  {
+   "defect": "D3",
+   "same_as": "t2c3"
+  },
+  {
+   "defect": "D4",
+   "same_as": "t2c2"
+  },
+  {
+   "defect": "D5",
+   "same_as": "t1x1 (the bridge IS the D5 decomposition)"
+  },
+  {
+   "defect": "D6",
+   "title": "Refund backlog snapshot at Dec 31",
+   "sql": "SELECT COUNT(*) AS open_cases, ROUND(SUM(-p.amount_chf)) AS open_chf\nFROM paysettle_transactions p\nLEFT JOIN subflow_renewals r ON p.reference = r.renewal_id\nLEFT JOIN shopcloud_orders o ON p.reference = o.sc_order_id\nWHERE p.type='refund' AND CAST(p.txn_ts AS DATE) > DATE '2025-12-31'\n  AND COALESCE(CAST(r.billing_ts AS DATE), CAST(o.order_ts AS DATE)) BETWEEN DATE '2025-10-01' AND DATE '2025-12-31'",
+   "expect": {
+    "row": {
+     "open_cases": 1203,
+     "open_chf": 39126
+    },
+    "tol": 5
+   }
+  },
+  {
+   "defect": "D7",
+   "title": "Agency over-attribution, June",
+   "sql": "SELECT ROUND(SUM(reported_attributed_revenue_chf)) AS claimed, ROUND(SUM(spend_chf)) AS spend\nFROM agency_reports WHERE month='2025-06'",
+   "expect": {
+    "row": {
+     "claimed": 400500,
+     "spend": 95000
+    },
+    "derived": {
+     "claimed_vs_actual_net": "2.7x"
+    },
+    "tol": 1
+   }
+  },
+  {
+   "defect": "D8",
+   "same_as": "t2c5"
+  }
+ ]
+}
