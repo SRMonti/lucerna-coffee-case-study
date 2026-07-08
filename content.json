@@ -1,6 +1,6 @@
 {
  "meta": {
-  "content_version": "0.2",
+  "content_version": "0.3",
   "anchor_year": 2025,
   "dataset": "generator seed 20260707 / dataset_spec v1.1 / 15/15 acceptance tests",
   "note": "All 'expect' values computed from the canonical dataset by gen_content.py. Run validate_content.py (needs duckdb) to machine-verify every SQL against its expect. Tables = one view per parquet/CSV file, named as the file."
@@ -77,8 +77,8 @@
     },
     {
      "id": "t1c3",
-     "title": "YOUR TURN: split Marketing's number by status",
-     "sql": "SELECT status, COUNT(*) AS orders, ROUND(SUM(gross_amount_chf)) AS chf\nFROM shopcloud_orders\nWHERE strftime(CAST(order_ts AS TIMESTAMP),'%Y-%m')='2025-06'\nGROUP BY 1 ORDER BY 3 DESC  -- \u2190 run it, then answer: which status is the biggest gross\u2013net driver?",
+     "title": "Marketing's number, split by status",
+     "sql": "SELECT status, COUNT(*) AS orders, ROUND(SUM(gross_amount_chf)) AS chf\nFROM shopcloud_orders\nWHERE strftime(CAST(order_ts AS TIMESTAMP),'%Y-%m')='2025-06'\nGROUP BY 1 ORDER BY 3 DESC",
      "expect": {
       "rows_contain": [
        {
@@ -92,9 +92,9 @@
       ],
       "tol": 2
      },
-     "note": "",
+     "note": "The biggest gross\u2013net driver is payment_failed \u2014 subscription dunning reality: the shop writes an order record, the card never pays. Cancelled and internal test orders are the smaller slices.",
      "kind": "table",
-     "todo": true
+     "todo": false
     },
     {
      "id": "t1c4",
@@ -145,7 +145,118 @@
      "kind": "chart:waterfall",
      "todo": false
     }
-   ]
+   ],
+   "solution_intro": "Why a bridge? Because the argument was never about arithmetic \u2014 it was about definitions. Marketing counts every order record at order date; Finance counts settled money at settle date. Both are 'right'; neither is complete. The bridge names every franc between the two: orders that never became money (failed, cancelled, test), money that moved between months (timing), and money that left again (refunds, chargebacks). One deliberate trap: PSP fees are visible in the settlement data but are OpEx \u2014 deducting them from revenue is the classic error. When every step has a name, there is nothing left to argue about \u2014 that is what 'one number' means.",
+   "exercise": {
+    "mission": "Marketing reported ~CHF 178k for June; Finance defended ~150k. Neither is lying. Your job: build the complete bridge between the two numbers, in francs, so that every step has a name and the room has nothing left to argue about.",
+    "steps": [
+     {
+      "id": "t1e1",
+      "goal": "Reproduce Marketing's number",
+      "questions": [
+       "Marketing's ~178k comes from the webshop. What does ONE row in the orders table represent \u2014 and does an order record always mean money received?",
+       "Which date column decides that an order belongs to June?"
+      ],
+      "hint_tables": [
+       "shopcloud_orders"
+      ],
+      "hint_skeleton": "SELECT ROUND(SUM(<amount column>)) AS gross_all\nFROM shopcloud_orders\nWHERE strftime(CAST(<date column> AS TIMESTAMP),'%Y-%m') = '2025-06'",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "scalar": 179863,
+       "tol": 2
+      }
+     },
+     {
+      "id": "t1e2",
+      "goal": "Reproduce Finance's number",
+      "questions": [
+       "Finance talks about money that actually moved. Which system watched the bank side \u2014 and what transaction types does it record?",
+       "Which of those types belong in 'net revenue'? Careful: one of them is a cost, not a revenue deduction.",
+       "Which date column makes a transaction 'June' for Finance?"
+      ],
+      "hint_tables": [
+       "paysettle_transactions"
+      ],
+      "hint_skeleton": "SELECT type, ROUND(SUM(amount_chf)) AS chf, COUNT(*) AS txns\nFROM paysettle_transactions\nWHERE strftime(CAST(<which date?> AS DATE),'%Y-%m') = '2025-06'\nGROUP BY 1 ORDER BY 2 DESC",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "rows_contain": [
+        {
+         "type": "charge",
+         "chf": 150522
+        },
+        {
+         "type": "fee",
+         "chf": -3732
+        }
+       ],
+       "tol": 3
+      }
+     },
+     {
+      "id": "t1e3",
+      "goal": "Find the orders that never became money",
+      "questions": [
+       "The same June sits inside both numbers \u2014 so where do ~29k go? Some order records never turned into money at all.",
+       "Split the June order records by status: which status is the biggest gross\u2013net driver, and what is the story behind it?"
+      ],
+      "hint_tables": [
+       "shopcloud_orders (status)"
+      ],
+      "hint_skeleton": "SELECT status, COUNT(*) AS orders, ROUND(SUM(gross_amount_chf)) AS chf\nFROM shopcloud_orders\nWHERE <June, by order date>\nGROUP BY 1 ORDER BY 3 DESC",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "rows_contain": [
+        {
+         "status": "placed",
+         "chf": 153578
+        },
+        {
+         "status": "payment_failed",
+         "chf": 18207
+        }
+       ],
+       "tol": 2
+      }
+     },
+     {
+      "id": "t1e4",
+      "goal": "Catch the money in flight (timing)",
+      "questions": [
+       "A charge ordered on June 28 settles in July. Which month does Marketing put it in? Which month does Finance?",
+       "How much June-ordered charge volume settles outside June \u2014 and symmetrically, how much May-ordered volume lands IN June?"
+      ],
+      "hint_tables": [
+       "paysettle_transactions (txn_ts vs settle_date)"
+      ],
+      "hint_skeleton": "SELECT ROUND(SUM(amount_chf)) AS charges_ordered_june,\n       ROUND(SUM(CASE WHEN <settled in June> THEN amount_chf END)) AS of_which_settled_june\nFROM paysettle_transactions\nWHERE type='charge' AND <ordered in June>",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "row": {
+        "charges_ordered_june": 153778,
+        "of_which_settled_june": 126004
+       },
+       "tol": 3
+      }
+     },
+     {
+      "id": "t1e5",
+      "goal": "Assemble the bridge",
+      "questions": [
+       "Write the whole story as one numbered list, from gross 178k down to net settled 150k. Does every franc have a name?",
+       "Where do the PSP fees belong \u2014 a revenue deduction, or operating cost? Defend your answer to a CFO.",
+       "Sanity check: your line 11 should land on Finance's number. If it doesn't \u2014 which step leaks?"
+      ],
+      "hint_tables": [
+       "everything from steps 1\u20134"
+      ],
+      "hint_skeleton": "-- One approach: compute each step in a CTE, then present them as\n-- SELECT * FROM (VALUES ('1  Gross \u2026', <value>), ('2  \u2212 never paid \u2026', <value>), \u2026) AS bridge(step, chf)\n-- The exemplary solution page shows the full worked bridge.",
+      "starter": "-- your SQL here\n",
+      "expect": {}
+     }
+    ]
+   }
   },
   {
    "id": "task2",
@@ -200,16 +311,18 @@
     },
     {
      "id": "t2c4",
-     "title": "YOUR TURN: the customer join \u2014 naive vs. normalized",
-     "sql": "-- Step 1 (run as-is): how many SubFlow customers have NO exact e-mail match in ShopCloud?\nSELECT COUNT(*) AS unmatched_naive FROM subflow_customers f\nWHERE NOT EXISTS (SELECT 1 FROM shopcloud_customers s WHERE s.email = f.email)\n-- Step 2 (your turn): apply snippet S2's normalization to BOTH sides. How many remain unmatched?",
+     "title": "The customer join \u2014 naive vs. normalized, side by side",
+     "sql": "WITH sc AS (\n  SELECT regexp_replace(split_part(lower(trim(email)),'@',1), '\\+.*$', '') || '@' || split_part(lower(trim(email)),'@',2) AS e_norm\n  FROM shopcloud_customers\n), sf AS (\n  SELECT email,\n         regexp_replace(split_part(lower(trim(email)),'@',1), '\\+.*$', '') || '@' || split_part(lower(trim(email)),'@',2) AS e_norm\n  FROM subflow_customers\n)\nSELECT (SELECT COUNT(*) FROM subflow_customers f\n        WHERE NOT EXISTS (SELECT 1 FROM shopcloud_customers s WHERE s.email = f.email)) AS unmatched_naive,\n       (SELECT COUNT(*) FROM sf WHERE e_norm NOT IN (SELECT e_norm FROM sc)) AS unmatched_normalized",
      "expect": {
-      "scalar": 1241,
-      "tol": 0,
-      "after_normalization": 0
+      "row": {
+       "unmatched_naive": 1241,
+       "unmatched_normalized": 0
+      },
+      "tol": 0
      },
-     "note": "The punchline: 1,241 \u2192 0. The systems never shared a key, but disciplined normalization rebuilds one. Furrer's manual file (70% coverage, ~3% wrong) was heroics standing in for this one query.",
+     "note": "The punchline: 1,241 \u2192 0. Naive exact match fails on case, whitespace and +alias variants; snippet S2's normalization (lower + trim + strip the +alias) rebuilds the key the systems never shared. Furrer's manual file (70% coverage, ~3% wrong) was heroics standing in for this one query.",
      "kind": "table",
-     "todo": true
+     "todo": false
     },
     {
      "id": "t2c5",
@@ -265,7 +378,123 @@
      "kind": "table",
      "todo": false
     }
-   ]
+   ],
+   "solution_intro": "Why a census? Because 'the data is dirty' convinces nobody and fixes nothing. Counted, each defect becomes a fact with a size, a mechanism, and an owner: duplicate imports from script re-runs, bundle lines the ERP never learned to explode, mojibake from a broken import path, a customer key that exists in no system, and renewals billed but never shipped. The census carries the argument: the data defects and December's physical errors are the same defects \u2014 and the missing customer key (D2) is the meta-defect, because it is WHY nobody could triage the others for two years. Rebuilding it takes one disciplined normalization, not a project.",
+   "exercise": {
+    "mission": "Doc 4 calls it 'weigh the dirt': find each kind of data defect in the export, count it, rank by business impact, and connect it to December's error categories. Nothing here is random \u2014 every defect has a mechanism, and the export lets you prove it.",
+    "steps": [
+     {
+      "id": "t2e1",
+      "goal": "Orders the script wrote twice",
+      "questions": [
+       "Doc 2: when the nightly import fails, 'we re-run it'. If a webshop order got imported twice, what would that look like in the ERP orders table?",
+       "Which column would betray the duplicate \u2014 and why does the ERP order number NOT help?"
+      ],
+      "hint_tables": [
+       "erp_orders (source_ref)",
+       "snippet S4"
+      ],
+      "hint_skeleton": "SELECT <the reference column>, COUNT(*) AS copies\nFROM erp_orders WHERE <reference not empty>\nGROUP BY 1 HAVING COUNT(*) > 1",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "row_count": 364,
+       "tol": 0
+      }
+     },
+     {
+      "id": "t2e2",
+      "goal": "Article lines the ERP has never heard of",
+      "questions": [
+       "The packing floor picks ERP article lines. What happens to a webshop BUNDLE if the ERP has no component mapping for it?",
+       "Where would a foreign SKU string surface \u2014 and how do you find item lines that match no article master record?"
+      ],
+      "hint_tables": [
+       "erp_order_items",
+       "erp_articles",
+       "webshop_bundle_components"
+      ],
+      "hint_skeleton": "SELECT art_no, COUNT(*) AS lines\nFROM erp_order_items\nWHERE art_no NOT IN (SELECT art_no FROM <the article master>)\nGROUP BY 1 ORDER BY 2 DESC",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "rows_contain": [
+        {
+         "art_no": "WS-XMAS-BOX",
+         "lines": 2049
+        }
+       ],
+       "tol": 0
+      }
+     },
+     {
+      "id": "t2e3",
+      "goal": "Names the import mangled",
+      "questions": [
+       "Address labels are printed from ERP master data. If an import path garbles umlauts (\u00e4 becomes \u00c3\u00a4), which table and which columns carry the damage?",
+       "How many customer records are affected \u2014 and what share of the master is that?"
+      ],
+      "hint_tables": [
+       "erp_customers (name, street, city)"
+      ],
+      "hint_skeleton": "SELECT COUNT(*) AS mojibake_rows\nFROM erp_customers\nWHERE name LIKE '%\u00c3%' OR <the other two columns too>",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "row": {
+        "mojibake_rows": 3157
+       },
+       "tol": 0
+      }
+     },
+     {
+      "id": "t2e4",
+      "goal": "The customer key that doesn't exist",
+      "questions": [
+       "Subscriptions live in SubFlow, orders in ShopCloud, fulfillment in the ERP \u2014 three different customer IDs. Check the documentation page: what is the ONLY attribute all three share?",
+       "Try the naive route first: how many SubFlow customers have NO exact e-mail match in ShopCloud?",
+       "Now normalize both sides (snippet S2: lower + trim + strip the +alias). How many remain unmatched \u2014 and what does that number mean for Furrer's manual mapping file?"
+      ],
+      "hint_tables": [
+       "subflow_customers",
+       "shopcloud_customers",
+       "snippet S2"
+      ],
+      "hint_skeleton": "-- naive:\nSELECT COUNT(*) AS unmatched_naive FROM subflow_customers f\nWHERE NOT EXISTS (SELECT 1 FROM shopcloud_customers s WHERE s.email = f.email)\n-- then rebuild it with S2's normalization on BOTH sides",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "scalar": 1241,
+       "tol": 0,
+       "after_normalization": 0
+      }
+     },
+     {
+      "id": "t2e5",
+      "goal": "Billed, but never shipped",
+      "questions": [
+       "A subscriber is charged; the system believes everything is fine; nothing leaves the building. Which log would even show this?",
+       "What marks an incident that has NO corresponding ERP order \u2014 and how many such incidents are there per month?"
+      ],
+      "hint_tables": [
+       "packing_error_log (category, erp_order_no)"
+      ],
+      "hint_skeleton": "SELECT strftime(CAST(error_date AS DATE),'%Y-%m') AS month,\n       SUM(CASE WHEN <no ERP order> THEN 1 ELSE 0 END) AS missed_shipments\nFROM packing_error_log WHERE category = '<which category?>'\nGROUP BY 1 ORDER BY 1",
+      "starter": "-- your SQL here\n",
+      "expect": {}
+     },
+     {
+      "id": "t2e6",
+      "goal": "Rank the census",
+      "questions": [
+       "You now hold five counted defects. Rank them by business impact \u2014 which ordering do you defend, by count, by francs, or by what they block?",
+       "Map each defect to a December error category (Doc 4 table). Which defect explains which physical error \u2014 and which defect explains why nobody could SEE the others?"
+      ],
+      "hint_tables": [
+       "your results from steps 1\u20135"
+      ],
+      "hint_skeleton": "-- No new SQL required \u2014 assemble your counts. The exemplary solution page shows the census, ranked and mapped.",
+      "starter": "-- your SQL here\n",
+      "expect": {}
+     }
+    ]
+   }
   },
   {
    "id": "task3",
@@ -324,18 +553,18 @@
     },
     {
      "id": "t3c3",
-     "title": "YOUR TURN: the October yardstick",
-     "sql": "-- Compute October's mean daily rate and an upper band = mean + 3\u00d7 the standard deviation of October's daily rates.\n-- Template:\n-- SNIPPET workday_map: maps every calendar date to its ship day (next workday; holidays: Jan 1, Dec 25/26)\nWITH cal AS (\n  SELECT CAST(t.d AS DATE) AS d\n  FROM generate_series(DATE '2024-11-01', DATE '2026-04-30', INTERVAL 1 DAY) t(d)\n), wd AS (\n  SELECT d FROM cal\n  WHERE isodow(d) <= 5 AND strftime(d, '%m-%d') NOT IN ('01-01','12-25','12-26')\n), workday_map AS (\n  SELECT c.d, (SELECT MIN(w.d) FROM wd w WHERE w.d >= c.d) AS ship_day FROM cal c\n),\nship AS (\n  SELECT m.ship_day AS d, COUNT(*) AS shipped\n  FROM shopcloud_orders o JOIN workday_map m ON CAST(o.order_ts AS DATE) = m.d\n  WHERE o.status = 'placed' GROUP BY 1\n), err AS (\n  SELECT CAST(error_date AS DATE) AS d, COUNT(*) AS errors FROM packing_error_log GROUP BY 1\n)\nSELECT s.d, COALESCE(e.errors,0) AS errors, s.shipped,\n       ROUND(100.0*COALESCE(e.errors,0)/s.shipped, 2) AS rate_pct\nFROM ship s LEFT JOIN err e USING (d)\nWHERE s.d BETWEEN DATE '2025-10-01' AND DATE '2025-10-31'\n-- now aggregate: AVG(rate_pct), STDDEV_POP(rate_pct), AVG + 3*STDDEV_POP  \u2192 your yardstick",
+     "title": "The October yardstick, computed",
+     "sql": "-- SNIPPET workday_map: maps every calendar date to its ship day (next workday; holidays: Jan 1, Dec 25/26)\nWITH cal AS (\n  SELECT CAST(t.d AS DATE) AS d\n  FROM generate_series(DATE '2024-11-01', DATE '2026-04-30', INTERVAL 1 DAY) t(d)\n), wd AS (\n  SELECT d FROM cal\n  WHERE isodow(d) <= 5 AND strftime(d, '%m-%d') NOT IN ('01-01','12-25','12-26')\n), workday_map AS (\n  SELECT c.d, (SELECT MIN(w.d) FROM wd w WHERE w.d >= c.d) AS ship_day FROM cal c\n),\nship AS (\n  SELECT m.ship_day AS d, COUNT(*) AS shipped\n  FROM shopcloud_orders o JOIN workday_map m ON CAST(o.order_ts AS DATE) = m.d\n  WHERE o.status = 'placed' GROUP BY 1\n), err AS (\n  SELECT CAST(error_date AS DATE) AS d, COUNT(*) AS errors FROM packing_error_log GROUP BY 1\n), daily AS (\n  SELECT s.d, 100.0*COALESCE(e.errors,0)/s.shipped AS rate_pct\n  FROM ship s LEFT JOIN err e USING (d)\n  WHERE s.d BETWEEN DATE '2025-10-01' AND DATE '2025-10-31'\n)\nSELECT ROUND(AVG(rate_pct),2) AS mean_pct,\n       ROUND(AVG(rate_pct)+3*STDDEV_POP(rate_pct),2) AS ucl_pct\nFROM daily",
      "expect": {
-      "baseline": {
+      "row": {
        "mean_pct": 3.79,
        "ucl_pct": 11.78
       },
       "tol": 0.1
      },
-     "note": "A band built from the calm period. Any later day above it is not 'normal breathing'.",
+     "note": "A band built from the calm period: October's mean plus three times October's day-to-day wobble. Any later day above it is not 'normal breathing'. Why 3\u00d7? Inside the band is what this process does anyway; above it, something happened.",
      "kind": "table",
-     "todo": true
+     "todo": false
     },
     {
      "id": "t3c4",
@@ -413,7 +642,116 @@
      "kind": "table",
      "todo": false
     }
-   ]
+   ],
+   "solution_intro": "Keller's question has two halves, and both need the same discipline. 'Has it changed?' \u2014 compare like with like: errors per SHIPPED order (the correct denominator, snippet S1), monthly first, then daily, because averages hide storms. 'Is it stable?' \u2014 build a yardstick from a calm period (October: mean + 3\u00d7 its day-to-day wobble) and count excursions: 10 of 62 storm days above the line, 0 of 32 after the fixes. Lower AND steadier is the definition of a process under control. The third answer is the honest one: April vs February OTIF (95.8 vs 96.1) cannot be judged from two monthly points \u2014 saying so, and naming the mechanism that WOULD answer it, is the finding.",
+   "exercise": {
+    "mission": "Keller asks: has the process genuinely changed since February \u2014 and is it stable, or did we just have two lucky months? Then Winter's needle: OTIF was 96.1 in February, 95.8 in April. Prove your answers from the data; where the data cannot answer, say exactly that.",
+    "steps": [
+     {
+      "id": "t3e1",
+      "goal": "The monthly error rate, on the correct denominator",
+      "questions": [
+       "The error log starts Oct 1 \u2014 what happened before that, and what does it mean for your baseline?",
+       "A rate needs a denominator. Which orders belong in it \u2014 and if an order is placed on Saturday, which day's WORK is it? (snippet S1 exists for exactly this.)",
+       "Compute the monthly rate Oct\u2013Mar. Which months stand out?"
+      ],
+      "hint_tables": [
+       "packing_error_log",
+       "shopcloud_orders",
+       "snippet S1 (workday_map)"
+      ],
+      "hint_skeleton": "-- start from snippet S1, then:\n-- ship: orders per ship-day month (status='placed', order date mapped via workday_map)\n-- err:  all logged errors per calendar month\n-- rate: 100.0 * errors / shipped, per month, from '2025-10'",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "monthly": {
+        "2025-10": 3.5,
+        "2025-11": 5.6,
+        "2025-12": 6.5,
+        "2026-01": 6.2,
+        "2026-02": 4.7,
+        "2026-03": 4.0
+       },
+       "tol": 0.15
+      }
+     },
+     {
+      "id": "t3e2",
+      "goal": "The daily series (see the storm)",
+      "questions": [
+       "Monthly averages hide the day-to-day truth. Build the DAILY rate per ship day from Oct 1 onward.",
+       "Run it, then switch the result to the Line viz: what do you see around late November \u2014 and around mid-February?"
+      ],
+      "hint_tables": [
+       "snippet S1",
+       "packing_error_log",
+       "shopcloud_orders"
+      ],
+      "hint_skeleton": "-- per ship day d: errors(d) / shipped(d) \u2014 snippet S1 gives you the ship-day mapping;\n-- SELECT s.d, \u2026, ROUND(100.0*errors/shipped,2) AS rate_pct \u2026 WHERE s.d >= DATE '2025-10-01' ORDER BY s.d",
+      "starter": "-- your SQL here\n",
+      "expect": {}
+     },
+     {
+      "id": "t3e3",
+      "goal": "Build the October yardstick",
+      "questions": [
+       "October is calm. Turn that calm into a measuring stick: October's mean daily rate plus 3\u00d7 the standard deviation of October's daily rates.",
+       "Why three times the wobble \u2014 what claim are you making about a day that lands ABOVE such a line?"
+      ],
+      "hint_tables": [
+       "your daily series from step 2, restricted to October"
+      ],
+      "hint_skeleton": "-- aggregate your October daily rates:\nSELECT ROUND(AVG(rate_pct),2) AS mean_pct,\n       ROUND(AVG(rate_pct)+3*STDDEV_POP(rate_pct),2) AS ucl_pct\nFROM <your October daily series>",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "row": {
+        "mean_pct": 3.79,
+        "ucl_pct": 11.78
+       },
+       "tol": 0.1
+      }
+     },
+     {
+      "id": "t3e4",
+      "goal": "Count the excursions, per phase",
+      "questions": [
+       "Hold every later day against your October yardstick. Count days above it in the storm (Nov 1 \u2013 Jan 31) and after the fixes (Feb 15 onward).",
+       "What is the honest definition of 'the process changed' \u2014 a lower average, or fewer excursions AND steadier days?"
+      ],
+      "hint_tables": [
+       "your daily series + your yardstick from step 3"
+      ],
+      "hint_skeleton": "-- label phases and count: keep these exact phase names for the checker \u2014\nSELECT CASE WHEN d BETWEEN DATE '2025-11-01' AND DATE '2026-01-31' THEN 'Nov-Jan (the storm)'\n            WHEN d >= DATE '2026-02-15' THEN 'post-fix (Feb 15+)' ELSE 'other' END AS phase,\n       SUM(CASE WHEN rate_pct > <your ucl> THEN 1 ELSE 0 END) AS days_above_yardstick,\n       COUNT(*) AS days\nFROM <your daily series> GROUP BY 1 ORDER BY 1",
+      "starter": "-- your SQL here\n",
+      "expect": {
+       "above": {
+        "peakJan": [
+         10,
+         62
+        ],
+        "post": [
+         0,
+         32
+        ]
+       },
+       "tol": 1
+      }
+     },
+     {
+      "id": "t3e5",
+      "goal": "Write Keller's answer",
+      "questions": [
+       "Four sentences: (1) Has it changed \u2014 by how much, mean and spread? (2) Is it stable \u2014 what do the excursion counts say? (3) OTIF 96.1 \u2192 95.8: can two monthly points answer Winter \u2014 and if not, what exactly would? (4) What does a stable ~4% rate imply for next December's volume?",
+       "Which of your four sentences is the one where honesty IS the finding?"
+      ],
+      "hint_tables": [
+       "everything above"
+      ],
+      "hint_skeleton": "-- No new SQL required. Draft the verdict; the exemplary solution page holds the canonical wording.",
+      "starter": "-- your SQL here\n",
+      "expect": {}
+     }
+    ]
+   }
   }
  ],
  "bonus": {
@@ -452,8 +790,8 @@
    },
    {
     "id": "b3",
-    "title": "YOUR TURN: the plateau yardstick",
-    "sql": "-- Build the band from the stable plateau (weeks from Feb 2 onward): mean \u00b1 3\u00d7 the standard deviation of weekly otif_pct.\n-- Then flag every week outside it. Template:\nSELECT ROUND(AVG(otif_pct),2) AS mean_pct,\n       ROUND(AVG(otif_pct)-3*STDDEV_POP(otif_pct),2) AS band_lo,\n       ROUND(AVG(otif_pct)+3*STDDEV_POP(otif_pct),2) AS band_hi\nFROM winter_otif_weekly WHERE week_start >= '2026-02-02'\n-- now: which weeks (if any) fall outside [band_lo, band_hi]?",
+    "title": "The plateau yardstick, computed",
+    "sql": "SELECT ROUND(AVG(otif_pct),2) AS mean_pct,\n       ROUND(AVG(otif_pct)-3*STDDEV_POP(otif_pct),2) AS band_lo,\n       ROUND(AVG(otif_pct)+3*STDDEV_POP(otif_pct),2) AS band_hi\nFROM winter_otif_weekly WHERE week_start >= '2026-02-02'",
     "expect": {
      "row": {
       "band_lo": 93.79,
@@ -461,9 +799,9 @@
      },
      "tol": 0.05
     },
-    "note": "Weekly \u03c3 \u2248 0.73 pp \u2014 one week normally moves more than the 0.3 pp the two monthly points differ by.",
+    "note": "The band from the stable plateau (Feb 2 onward): mean \u00b1 3\u00d7 the weekly standard deviation. Weekly \u03c3 \u2248 0.73 pp \u2014 one week normally moves more than the 0.3 pp the two monthly points differ by.",
     "kind": "table",
-    "todo": true
+    "todo": false
    }
   ],
   "milestones": [],
@@ -483,7 +821,85 @@
     "kind": "chart:control",
     "todo": false
    }
-  ]
+  ],
+  "solution_intro": "The bonus closes the loop on honesty. Task 3's verdict said: two monthly points cannot answer Winter \u2014 the mechanism that could is a weekly series plus the same yardstick method. Winter sent sixteen weeks. The plateau band (Feb 2 onward, mean \u00b1 3\u03c3) puts April's weakest week comfortably INSIDE normal variation \u2014 'it is slipping again' would have been a wrong guess. The only points outside the band are January's, below it, and they are the recovery becoming visible. Method transferred; question answered in one sentence.",
+  "exercise": {
+   "mission": "You told the room two monthly points cannot carry a verdict. Winter sent sixteen weekly ones. Apply your own yardstick method and answer her in one sentence: is April a deterioration signal?",
+   "steps": [
+    {
+     "id": "be1",
+     "goal": "Look before you compute",
+     "questions": [
+      "Sixteen rows just arrived by e-mail. What columns did Winter send, which weeks are covered \u2014 and do you SEE a pattern before any math? (Run it, then try the Line viz on otif_pct.)"
+     ],
+     "hint_tables": [
+      "winter_otif_weekly"
+     ],
+     "hint_skeleton": "SELECT * FROM winter_otif_weekly ORDER BY week_start",
+     "starter": "-- your SQL here\n",
+     "expect": {
+      "row_count": 16,
+      "tol": 0
+     }
+    },
+    {
+     "id": "be2",
+     "goal": "Reproduce her two monthly points",
+     "questions": [
+      "February 96.1 and April 95.8 must fall out of the weekly file \u2014 otherwise you and Winter are talking about different data.",
+      "Convention: a week belongs to the month of its Thursday. How do you shift a Monday week_start to decide the month?"
+     ],
+     "hint_tables": [
+      "winter_otif_weekly"
+     ],
+     "hint_skeleton": "SELECT strftime(CAST(week_start AS DATE) + INTERVAL <?> DAY, '%Y-%m') AS month,\n       ROUND(100.0*SUM(otif_deliveries)/SUM(deliveries),2) AS otif_pct\nFROM winter_otif_weekly GROUP BY 1 ORDER BY 1",
+     "starter": "-- your SQL here\n",
+     "expect": {
+      "monthly": {
+       "2026-01": 94.71,
+       "2026-02": 96.13,
+       "2026-03": 96.0,
+       "2026-04": 95.82
+      },
+      "tol": 0.05
+     }
+    },
+    {
+     "id": "be3",
+     "goal": "The plateau yardstick",
+     "questions": [
+      "Which weeks form the stable plateau \u2014 and why do January's weeks NOT belong in the baseline?",
+      "Build mean \u00b1 3\u03c3 from the plateau weeks. Where does April's weakest week sit relative to the band? And January's?"
+     ],
+     "hint_tables": [
+      "winter_otif_weekly (week_start >= '2026-02-02')"
+     ],
+     "hint_skeleton": "SELECT ROUND(AVG(otif_pct),2) AS mean_pct,\n       ROUND(AVG(otif_pct)-3*STDDEV_POP(otif_pct),2) AS band_lo,\n       ROUND(AVG(otif_pct)+3*STDDEV_POP(otif_pct),2) AS band_hi\nFROM winter_otif_weekly WHERE <plateau weeks only>",
+     "starter": "-- your SQL here\n",
+     "expect": {
+      "row": {
+       "band_lo": 93.79,
+       "band_hi": 98.15
+      },
+      "tol": 0.05
+     }
+    },
+    {
+     "id": "be4",
+     "goal": "One sentence to Winter",
+     "questions": [
+      "Write it: is 95.8 vs 96.1 a signal or noise \u2014 and what, if anything, IS visible in the sixteen weeks?",
+      "Bonus honesty check: what would your sentence have been if you had guessed from the two monthly points alone?"
+     ],
+     "hint_tables": [
+      "your band from step 3"
+     ],
+     "hint_skeleton": "-- No new SQL required \u2014 the exemplary solution page holds the canonical sentence.",
+     "starter": "-- your SQL here\n",
+     "expect": {}
+    }
+   ]
+  }
  },
  "detection_queries": [
   {

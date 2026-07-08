@@ -158,12 +158,27 @@ async function showResult(container, rows, kind) {
     const viewer = document.createElement("perspective-viewer");
     viewer.setAttribute("theme", "Pro Light");
     viewer.style.height = Math.min(70 + rows.length * 22, 420) + "px";
-    container.append(viewer);
+    container.append(vizBar(viewer), viewer);
     const table = await psWorker.table(rows);
     await viewer.load(table);
   } else {
     container.append(plainTable(rows));
   }
+}
+
+// quick viz presets on every result — one click from grid to chart, ⚙ opens the field config
+function vizBar(viewer) {
+  const bar = el("div", "vizbar");
+  for (const [label, plugin] of [["Grid", "Datagrid"], ["Bar", "Y Bar"], ["Line", "Y Line"], ["Heatmap", "Heatmap"]]) {
+    const b = el("button", "viz", label);
+    b.onclick = async () => { try { await viewer.restore({ plugin }); } catch (e) { console.warn(e); } };
+    bar.append(b);
+  }
+  const cfg = el("button", "viz cfg", "⚙ fields");
+  cfg.title = "Open the viewer's field configuration — drag columns to group, split, filter";
+  cfg.onclick = () => viewer.toggleConfig();
+  bar.append(cfg);
+  return bar;
 }
 
 function plainTable(rows, cap = 500) {
@@ -390,6 +405,8 @@ function gotoCell(cid) {
   const vid = cid.startsWith("doc-") ? "docs" : viewOfCell(cid);
   if (!vid) return;
   show(vid);
+  // solution cells (t1c1, t2m1, bx1 …) live on the solution tab; exercise steps (t1e1, be2 …) on the exercise tab
+  if (TABSEL[vid]) TABSEL[vid](/^(t\d|b)e\d/.test(cid) ? "x" : "s");
   const card = document.getElementById(cid);
   if (card) {
     if (card.tagName === "DETAILS") card.open = true;
@@ -419,15 +436,18 @@ function buildStart(node) {
     <ol class="howto">
       <li><b>Start with the data documentation</b> (next page): the system landscape, the ER model, and what
         every table and column means. That is your baseline — analysts read the map before driving.</li>
-      <li>Each task page is a sequence of <b>SQL cells</b>. <span class="chip chip-run">▶ ready to run</span> cells are
-        prepared evidence — run them and read the result. <span class="chip chip-todo">✍ YOUR TURN</span> cells are
-        deliberately incomplete: follow the instructions in the SQL comments and write the missing piece yourself.</li>
+      <li>Each task opens on its <b>✏ Exercise</b> page: a mission, guided steps with questions
+        (<span class="chip chip-todo">✍ your move</span>), and empty SQL cells that are yours to fill.
+        Every step offers two hints on demand — <i>where to look</i>, then a <i>SQL skeleton</i> — and a
+        <b>free-draw area</b> at the bottom for your own questions to the data.</li>
       <li>Every cell is editable — change anything, break nothing. The data is loaded read-only in your browser;
-        <b>reload = clean reset</b>.</li>
+        <b>reload = clean reset</b>. Every result flips Grid → Bar → Line → Heatmap with one click; <b>⚙ fields</b>
+        opens the full pivot configuration.</li>
       <li><b>Check my result</b> compares <i>your</i> output against the canonical expectation and tells you in
         plain words whether you are there yet. It checks your work, not the app.</li>
-      <li>Stuck? Each task has <b>Milestones</b> (one honest step at a time) and a <b>Canonical solution</b>
-        (the full worked path). Opening them is your call — nothing is locked.</li>
+      <li>The <b>✓ Exemplary solution</b> tab of each task holds the fully worked path — the why, the queries,
+        the charts — plus Milestones and the Canonical solution. Opening it is your call; nothing is locked,
+        and peeking spoils nothing.</li>
       <li>Working with an AI assistant is allowed and encouraged: the <b>“Copy schema for your AI”</b> button
         (top right) puts every table definition on your clipboard.</li>
     </ol>
@@ -506,18 +526,86 @@ function buildDocs(node) {
 }
 
 // ---------- views: tasks / bonus / debrief / explore ----------
+const TABSEL = {}; // task view id -> tab selector fn ("x" = exercise, "s" = solution)
+
 function buildTask(node, t) {
   const idx = t.id.replace("task", "");
   node.append(el("p", "purpose", `<b>For:</b> Doc 4, Task ${idx}. ${t.framing}`));
-  for (const c of t.cells) node.append(cellCard(c));
-  if (t.milestones?.length) node.append(batteries("Milestones — one honest step at a time (T1)", t.milestones));
-  if (t.canonical?.length) node.append(batteries("Canonical solution — the full worked path (T2). Opening it is your call.", t.canonical, true));
+  buildTabbed(node, t);
 }
 
 function buildBonus(node, b) {
   node.append(el("p", "purpose", `<b>For:</b> Doc 4b (Winter's e-mail). <b>When:</b> after Task 3 — or whenever curiosity wins; peeking spoils nothing. ${b.framing}`));
-  for (const c of b.cells) node.append(cellCard(c));
-  if (b.canonical?.length) node.append(batteries("Canonical solution (T2)", b.canonical, true));
+  buildTabbed(node, b);
+}
+
+function buildTabbed(node, t) {
+  const tabs = el("div", "subtabs");
+  const bx = el("button", "subtab active", "✏ Exercise");
+  const bs = el("button", "subtab", "✓ Exemplary solution");
+  tabs.append(bx, bs);
+  const px = el("div", "pane active"), ps = el("div", "pane");
+  let solBuilt = false;
+  const sel = (which) => {
+    bx.classList.toggle("active", which === "x"); bs.classList.toggle("active", which === "s");
+    px.classList.toggle("active", which === "x"); ps.classList.toggle("active", which === "s");
+    if (which === "s" && !solBuilt) { solBuilt = true; buildSolution(ps, t); }
+  };
+  bx.onclick = () => sel("x"); bs.onclick = () => sel("s");
+  TABSEL[t.id] = sel;
+  node.append(tabs, px, ps);
+  buildExercise(px, t);
+}
+
+function buildExercise(pane, t) {
+  pane.append(el("p", "mission", `<b>Mission:</b> ${t.exercise.mission}`));
+  t.exercise.steps.forEach((s, i) => pane.append(stepCard(s, i)));
+  const fd = el("div", "freedraw");
+  fd.append(el("h3", null, "Free draw — your own questions to the data"),
+            el("p", "purpose", "Empty cells, full engine: any SQL against any of the 18 tables, with the same run / viz / pivot support. Nothing you do here can break anything."));
+  let n = 1;
+  const add = el("button", "cta", "+ add another scratch cell");
+  fd.append(scratchCell(t.id, n), add);
+  add.onclick = () => fd.insertBefore(scratchCell(t.id, ++n), add);
+  pane.append(fd);
+}
+
+function buildSolution(pane, t) {
+  if (t.solution_intro) pane.append(el("p", "sol-intro", t.solution_intro));
+  for (const c of t.cells) pane.append(cellCard(c));
+  if (t.milestones?.length) pane.append(batteries("Milestones — one honest step at a time (T1)", t.milestones));
+  if (t.canonical?.length) pane.append(batteries("Canonical solution — the full worked path (T2)", t.canonical, true));
+}
+
+function stepCard(s, i) {
+  const card = el("div", "cell exstep");
+  card.id = s.id;
+  card.append(el("h4", null, `Step ${i + 1} — ${s.goal} <span class="chip chip-todo">✍ your move</span>`));
+  card.append(el("ul", "questions", s.questions.map((q) => `<li>${q}</li>`).join("")));
+  const hints = el("div", "hintbar");
+  const r1 = el("div", "hint-reveal"); r1.hidden = true;
+  r1.innerHTML = "<b>Where to look:</b> " + s.hint_tables.map((x) => `<code>${x}</code>`).join(" · ");
+  const h1 = el("button", "hint", "💡 Hint — where to look");
+  h1.onclick = () => { r1.hidden = false; h1.disabled = true; };
+  const r2 = el("div", "hint-reveal"); r2.hidden = true;
+  const h2 = el("button", "hint", "💡 Hint — SQL skeleton");
+  hints.append(h1, h2);
+  card.append(hints, r1, r2);
+  const runner = attachRunner(card, s.starter, s.expect, null);
+  r2.append(el("pre", null, escapeHtml(s.hint_skeleton)));
+  const use = el("button", "mini", "Copy skeleton into the cell");
+  use.onclick = () => { runner.ta.value = s.hint_skeleton + "\n"; runner.ta.focus(); };
+  r2.append(use);
+  h2.onclick = () => { r2.hidden = false; h2.disabled = true; };
+  return card;
+}
+
+function scratchCell(prefix, n) {
+  const card = el("div", "cell scratch");
+  card.id = `${prefix}-scratch-${n}`;
+  card.append(el("h4", null, `Scratch ${n} <span class="chip chip-free">free draw</span>`));
+  attachRunner(card, "-- anything goes\n", null, null);
+  return card;
 }
 
 function buildDebrief(node) {
@@ -557,15 +645,9 @@ function batteries(label, entries, canonical = false) {
   return d;
 }
 
-function cellCard(c) {
-  const card = el("div", "cell" + (c.todo ? " todo" : ""));
-  card.id = c.id;
-  const runnable = /\bSELECT\b/i.test(c.sql);
-  const chip = c.todo ? '<span class="chip chip-todo">✍ YOUR TURN</span>'
-    : runnable ? '<span class="chip chip-run">▶ ready to run</span>' : "";
-  card.append(el("h4", null, `${c.id} · ${c.title} ${chip}`));
-  if (c.todo) card.append(el("p", "todo-hint", "This cell is deliberately incomplete — follow the instructions in the SQL comments, edit the query, then run it."));
-  const ta = el("textarea"); ta.value = c.sql; ta.rows = Math.min(Math.max(c.sql.split("\n").length + 1, 4), 24); ta.spellcheck = false;
+// shared cell machinery: editable SQL + run + result (with viz presets) + optional live check
+function attachRunner(card, initialSQL, expect, kind) {
+  const ta = el("textarea"); ta.value = initialSQL; ta.rows = Math.min(Math.max(initialSQL.split("\n").length + 1, 4), 24); ta.spellcheck = false;
   const bar = el("div", "cellbar");
   const run = el("button", "run", "▶ Run");
   const status = el("span", "status", "");
@@ -574,16 +656,16 @@ function cellCard(c) {
   const verdict = el("div", "verdict-box");
   let lastRows = null;
   let check = null;
-  if (hasMachineExpect(c.expect)) {
+  if (hasMachineExpect(expect)) {
     check = el("button", "check", "Check my result");
     check.hidden = true;
-    check.title = "Compares YOUR last result with the canonical expectation for this cell";
+    check.title = "Compares YOUR last result with the canonical expectation for this step";
     check.onclick = () => {
-      const { ok, why } = checkExpect(c.expect, lastRows);
+      const { ok, why } = checkExpect(expect, lastRows);
       verdict.className = "verdict-box " + (ok ? "ok" : "no");
       verdict.innerHTML = ok
         ? `✓ Matches the expected result.${why ? " <i>" + why + "</i>" : ""}`
-        : `✗ Not the expected result yet — ${why}. Re-read the cell note, adjust, run again.`;
+        : `✗ Not the expected result yet — ${why}. Adjust and run again (hints are there if you want them).`;
     };
     bar.append(check);
   }
@@ -594,7 +676,7 @@ function cellCard(c) {
       const res = await runSQL(ta.value);
       const rows = rowsFromArrow(res);
       lastRows = rows;
-      await showResult(out, rows, c.kind);
+      await showResult(out, rows, kind);
       status.textContent = `${rows.length} rows · ${(performance.now() - t0).toFixed(0)} ms`;
       if (check) { check.hidden = false; }
       verdict.className = "verdict-box"; verdict.innerHTML = "";
@@ -602,6 +684,18 @@ function cellCard(c) {
     run.disabled = false;
   };
   card.append(ta, bar, out, verdict);
+  return { ta };
+}
+
+function cellCard(c) {
+  const card = el("div", "cell" + (c.todo ? " todo" : ""));
+  card.id = c.id;
+  const runnable = /\bSELECT\b/i.test(c.sql);
+  const chip = c.todo ? '<span class="chip chip-todo">✍ YOUR TURN</span>'
+    : runnable ? '<span class="chip chip-run">▶ ready to run</span>' : "";
+  card.append(el("h4", null, `${c.id} · ${c.title} ${chip}`));
+  if (c.todo) card.append(el("p", "todo-hint", "This cell is deliberately incomplete — follow the instructions in the SQL comments, edit the query, then run it."));
+  attachRunner(card, c.sql, c.expect, c.kind);
   if (c.note) card.append(el("p", "note", c.note));
   return card;
 }
