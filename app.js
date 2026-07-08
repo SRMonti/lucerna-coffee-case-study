@@ -112,10 +112,27 @@ async function loadTable(t, required) {
 
 // ---------- result plumbing ----------
 function rowsFromArrow(table) {
+  // apache-arrow ≥14 (duckdb-wasm bundles ^17) yields DATE/TIMESTAMP values as epoch-ms
+  // numbers, not Date objects — detect temporal columns via the schema (Type.Date=8,
+  // Type.Timestamp=10) and map them back to readable strings.
+  const temporal = new Map(
+    table.schema.fields
+      .filter((f) => f.type.typeId === 8 || f.type.typeId === 10)
+      .map((f) => [f.name, f.type.typeId])
+  );
+  const fmt = (v, typeId) => {
+    const d = v instanceof Date ? v : new Date(Number(v));
+    if (Number.isNaN(d.getTime())) return v;
+    const iso = d.toISOString();
+    return typeId === 8 ? iso.slice(0, 10) : iso.slice(0, 19).replace("T", " ");
+  };
   const rows = table.toArray().map((r) => {
     const o = {};
     for (const [k, v] of Object.entries(r.toJSON ? r.toJSON() : r)) {
-      o[k] = typeof v === "bigint" ? Number(v) : v instanceof Date ? v.toISOString().slice(0, 10) : v;
+      o[k] = v == null ? v
+        : temporal.has(k) ? fmt(v, temporal.get(k))
+        : typeof v === "bigint" ? Number(v)
+        : v instanceof Date ? v.toISOString().slice(0, 10) : v;
     }
     return o;
   });
