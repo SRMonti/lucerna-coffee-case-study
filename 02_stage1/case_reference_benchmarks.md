@@ -3,7 +3,7 @@
 
 *Companion to the Lucerna Coffee AG case. Use it to put the figures you encounter into perspective.*
 
-**How to read this sheet.** The ranges below are indicative orientation values, compiled and rounded from publicly available industry benchmark publications (verified July 2026). Real benchmarks vary by market, segment, company size, and year — treat these as a compass, not a court ruling. This sheet deliberately contains **no figures from the case**: comparing is your job. Definitions of all terms are in the case document appendices.
+**How to read this sheet.** The ranges below are indicative orientation values, compiled and rounded from publicly available industry benchmark publications (verified at the time of compilation). Real benchmarks vary by market, segment, company size, and year — treat these as a compass, not a court ruling. This sheet deliberately contains **no figures from the case**: comparing is your job. Definitions of all terms are in the case document appendices.
 
 ---
 
@@ -39,4 +39,4 @@
 
 ---
 
-*Compiled for classroom use with the Lucerna Coffee AG case. Ranges rounded; sources: publicly available industry benchmark reports and surveys (fulfillment/supply-chain KPI studies, subscription-commerce benchmark reports, B2B receivables and financial-close surveys), sanity-checked July 2026. Not investment, audit, or market-research grade.*
+*Compiled for classroom use with the Lucerna Coffee AG case. Ranges rounded; sources: publicly available industry benchmark reports and surveys (fulfillment/supply-chain KPI studies, subscription-commerce benchmark reports, B2B receivables and financial-close surveys), sanity-checked at compilation. Not investment, audit, or market-research grade.*

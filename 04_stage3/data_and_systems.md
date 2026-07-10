@@ -1,7 +1,7 @@
 # Data & systems — the Lucerna Coffee AG sandbox
 
-*Data landscape & export documentation. Period: November 2024 – March 2026 (17 months of
-D2C operation). As of April 2026 — the export the CFO's BI sandbox received.*
+*Data landscape & export documentation. Period: November Y-1 – March Y1 (17 months of
+D2C operation). As of April Y1 — the export the CFO's BI sandbox received.*
 
 > "One export per source system, exactly as the systems produced it. Nothing has been
 > cleaned, *so that we can finally see what is actually there.*" — A. Keller, CFO
@@ -10,7 +10,7 @@ This page shows the **intended design** of the systems that feed the sandbox and
 itself: how the source systems connect, and how the exported tables relate. It is the reference
 map for the tasks — the two diagrams below are ordinary Mermaid, rendered by GitHub directly.
 
-## System landscape and data flows (as of April 2026)
+## System landscape and data flows (as of April Y1)
 
 Solid boxes are source-system exports; dashed boxes are people / manual channels. Every arrow is
 a documented interface.
@@ -198,7 +198,7 @@ erDiagram
 
 Eighteen tables — one per exported object, plus Winter's e-mailed OTIF series (flagged in its
 own section below) — in the order of the ER model above. Row counts are those of the April
-2026 export. Under **Keys**, PK marks the primary key, FK an exported key
+Y1 export. Under **Keys**, PK marks the primary key, FK an exported key
 relation, and ~FK a reference by convention — a free-text or best-effort link that is not
 guaranteed to resolve (the dashed relationships in the diagram).
 
@@ -220,7 +220,7 @@ ever ordered.
 
 ### shopcloud_orders
 
-ShopCloud's order header export. Since the 2025 order-model consolidation, ShopCloud holds
+ShopCloud's order header export. Since the order-model consolidation, ShopCloud holds
 EVERY order: web checkout orders and the orders SubFlow-Billing creates for paid subscription
 renewals — `order_channel` tells them apart.
 
@@ -234,7 +234,7 @@ renewals — `order_channel` tells them apart.
 | `customer_id` | VARCHAR | Ordering customer (ShopCloud account). |
 | `order_ts` | TIMESTAMP | Order timestamp (when the order was placed in the shop). |
 | `order_channel` | VARCHAR | `web` = checkout order · `subscription` = order created by SubFlow-Billing for a paid renewal. |
-| `status` | VARCHAR | `placed` = confirmed for fulfilment · `payment_failed` · `cancelled` · `test` (internal). Only `placed` orders proceed to fulfilment; the other statuses remain in the export. |
+| `status` | VARCHAR | `placed` = confirmed for fulfillment · `payment_failed` · `cancelled` · `test` (internal). Only `placed` orders proceed to fulfillment; the other statuses remain in the export. |
 | `gross_amount_chf` | DOUBLE | Gross order value in CHF at order time — before refunds, and present for non-shipped statuses too. |
 
 ### shopcloud_order_items
@@ -256,7 +256,7 @@ while the ERP works in component articles.
 
 ### webshop_skus
 
-The shop's sales catalogue. Bundles are marketing articles that physically consist of ERP
+The shop's sales catalog. Bundles are marketing articles that physically consist of ERP
 articles.
 
 - **Grain:** one row per webshop SKU
@@ -267,15 +267,15 @@ articles.
 |---|---|---|
 | `webshop_sku` | VARCHAR | Webshop SKU code (`WS-…`). |
 | `name` | VARCHAR | Product name as shown in the shop. |
-| `is_bundle` | BOOLEAN | `true` = bundle/set that must be exploded into ERP articles for fulfilment. |
+| `is_bundle` | BOOLEAN | `true` = bundle/set that must be exploded into ERP articles for fulfillment. |
 
 ### webshop_bundle_components
 
 The translation table the nightly import uses to explode bundles into ERP article lines.
 Maintained by hand; component rows exist only where they were set up when a bundle went live,
 and the list has historically lagged bundle launches — gaps were possible before the new-SKU
-go-live checklist took effect (in force from 1 February 2026, part of the January 2026
-stabilisation programme). A bundle without
+go-live checklist took effect (in force from 1 February Y1, part of the January Y1
+stabilization program). A bundle without
 component rows here cannot be translated at import time.
 
 - **Grain:** one row per (bundle, component article)
@@ -324,7 +324,7 @@ and 4W (every four weeks, CHF 29.90).
 ### subflow_renewals
 
 SubFlow-Billing's renewal billing export. Each PAID renewal triggers the webhook that creates
-the fulfilment order in ShopCloud; the resulting order ID is not exported here — nor anywhere
+the fulfillment order in ShopCloud; the resulting order ID is not exported here — nor anywhere
 else.
 
 - **Grain:** one row per renewal billing attempt cycle
@@ -341,7 +341,7 @@ else.
 
 ### erp_articles
 
-proMERA-ERP's fulfilment-relevant article master (roastery products; German-language names).
+proMERA-ERP's fulfillment-relevant article master (roastery products; German-language names).
 
 - **Grain:** one row per ERP article
 - **Keys:** PK `art_no`; no foreign keys
@@ -357,7 +357,7 @@ proMERA-ERP's fulfilment-relevant article master (roastery products; German-lang
 
 proMERA-ERP's customer records — written by the nightly import for D2C customers (plus the
 wholesale accounts), with name and address exactly as the import stored them. Values containing
-umlauts may appear garbled (e.g. `Ã¤` where `ä` was meant) — a long-standing artefact of the
+umlauts may appear garbled (e.g. `Ã¤` where `ä` was meant) — a long-standing artifact of the
 import path.
 
 - **Grain:** one row per ERP customer record
@@ -446,8 +446,8 @@ attribution basis.
 
 ### packing_error_log
 
-The packing team's incident log. Digital from 1 October 2025; before that a paper sheet that
-was never digitised, so the exported history simply starts there. Incidents can surface at
+The packing team's incident log. Digital from 1 October Y0; before that a paper sheet that
+was never digitized, so the exported history simply starts there. Incidents can surface at
 packing, at the carrier, or via the customer.
 
 - **Grain:** one row per detected error incident
@@ -481,7 +481,7 @@ Customer-service complaint records across channels.
 ### manual_customer_map
 
 Daniel Furrer's personal working file linking the three customer ID schemes, maintained by hand
-"since about February 2025, because something kept not adding up". Best-effort and partial, not
+"since about February Y0, because something kept not adding up". Best-effort and partial, not
 authoritative: not every customer is mapped, and a link is only as good as the stated
 confidence.
 
@@ -498,8 +498,8 @@ confidence.
 
 ### winter_otif_weekly
 
-P. Winter's weekly wholesale delivery-performance report, institutionalised with the
-January 2026 stabilisation programme. It arrives in Controlling as an e-mail attachment and is
+P. Winter's weekly wholesale delivery-performance report, institutionalized with the
+January Y1 stabilization program. It arrives in Controlling as an e-mail attachment and is
 NOT part of the sandbox export zip; the sandbox carries it as a table of its own because it
 will join the analysis later.
 
@@ -522,18 +522,18 @@ Ten documented interfaces — one per arrow in the system-landscape diagram, in 
 
 - **What moves:** the day's `placed` orders, copied into `erp_orders` / `erp_order_items`; on the way, webshop SKUs are translated into ERP articles via the bundle component list, and D2C customer records are written to the ERP customer master.
 - **Mechanism & cadence:** freelancer-built batch job, runs every night.
-- **As documented:** "mostly works", per the team. A failed night is re-run manually the next morning; a night that failed part-way and was then re-run from the beginning can write the orders imported before the crash a second time. Umlauts in names and addresses can arrive garbled on this path. A webshop SKU with no component mapping cannot be translated and is written through as-is. The script was made idempotent, with daily import monitoring, on 15 February 2026.
+- **As documented:** "mostly works", per the team. A failed night is re-run manually the next morning; a night that failed part-way and was then re-run from the beginning can write the orders imported before the crash a second time. Umlauts in names and addresses can arrive garbled on this path. A webshop SKU with no component mapping cannot be translated and is written through as-is. The script was made idempotent, with daily import monitoring, on 15 February Y1.
 
 ### 2 · SubFlow-Billing → ShopCloud — "Renewal → order webhook"
 
-- **What moves:** for each successfully billed renewal, a subscription-channel order is created in ShopCloud, so renewals reach fulfilment like any other order.
+- **What moves:** for each successfully billed renewal, a subscription-channel order is created in ShopCloud, so renewals reach fulfillment like any other order.
 - **Mechanism & cadence:** webhook; fires once per paid renewal, on the subscription's 2- or 4-weekly schedule.
-- **As documented:** the link between renewal and order is not part of any export — neither SubFlow's nor ShopCloud's. At this boundary, customers have received two boxes for one renewal, and others nothing while the systems believed a shipment had happened; the boundary was part of the February 2026 integration work.
+- **As documented:** the link between renewal and order is not part of any export — neither SubFlow's nor ShopCloud's. At this boundary, customers have received two boxes for one renewal, and others nothing while the systems believed a shipment had happened; the boundary was part of the February Y1 integration work.
 
 ### 3 · proMERA-ERP → Packing floor — "Pick lists"
 
 - **What moves:** printed pick lists of article positions (`erp_order_items`) that drive picking, packing and shipping.
-- **Mechanism & cadence:** printed from ERP orders for each fulfilment day.
+- **Mechanism & cadence:** printed from ERP orders for the day of fulfillment.
 - **As documented:** the floor picks what the ERP order says — whatever the import wrote reaches the floor as written, and lines the import could not translate had to be resolved by hand on the floor.
 
 ### 4 · ShopCloud → PaySettle — "Web checkout payments"
@@ -552,7 +552,7 @@ Ten documented interfaces — one per arrow in the system-landscape diagram, in 
 
 - **What moves:** all settled transactions — charges, refunds, chargebacks and fees.
 - **Mechanism & cadence:** one CSV per settlement day (`settlement_YYYYMMDD.csv`) into a shared mailbox, processed by hand in Finance; the export preserves each row's source file name.
-- **As documented:** settlement lags the payment by two to five business days, crossing month boundaries. The manual mailbox process fell behind under the December 2025 peak; the queue was worked down again during Q1 2026.
+- **As documented:** settlement lags the payment by two to five business days, crossing month boundaries. The manual mailbox process fell behind under the December Y0 peak; the queue was worked down again during Q1 Y1.
 
 ### 7 · Agency dashboards (3) → Marketing — "Monthly performance reports"
 
@@ -563,17 +563,17 @@ Ten documented interfaces — one per arrow in the system-landscape diagram, in 
 ### 8 · Packing floor → Controlling — "Packing error log"
 
 - **What moves:** one row per detected error incident — category, date, detector, and the affected ERP order where there is one.
-- **Mechanism & cadence:** continuous incident log kept by the packing team; digital from 1 October 2025.
-- **As documented:** before October 2025 the log was a paper sheet that was never digitised — the exported history simply starts there. The log records detected errors only, and detection may happen downstream, at the carrier or via the customer.
+- **Mechanism & cadence:** continuous incident log kept by the packing team; digital from 1 October Y0.
+- **As documented:** before October Y0 the log was a paper sheet that was never digitized — the exported history simply starts there. The log records detected errors only, and detection may happen downstream, at the carrier or via the customer.
 
 ### 9 · D. Furrer (Controlling) → Controlling — "Customer mapping file"
 
 - **What moves:** a hand-maintained working file linking the three customer ID schemes (`SF-…` ↔ `CUST-…` ↔ `K-…`), with Furrer's own confidence per link.
-- **Mechanism & cadence:** one personal Excel file, kept "since about February 2025, because something kept not adding up"; updated as his reconciliation work requires.
+- **Mechanism & cadence:** one personal Excel file, kept "since about February Y0, because something kept not adding up"; updated as his reconciliation work requires.
 - **As documented:** best-effort, not authoritative — coverage is partial and each link is only as good as its stated confidence.
 
 ### 10 · Sales B2B (P. Winter) → Controlling — "Weekly OTIF report (e-mail)"
 
 - **What moves:** weekly wholesale delivery performance — deliveries due, deliveries made on time and in full, and the OTIF percentage.
-- **Mechanism & cadence:** weekly e-mail attachment, institutionalised after the January 2026 stabilisation programme.
+- **Mechanism & cadence:** weekly e-mail attachment, institutionalized after the January Y1 stabilization program.
 - **As documented:** this report is NOT part of the sandbox export zip — it arrives in the Controlling mailbox as Winter's attachment. The sandbox carries it as a table of its own (`winter_otif_weekly`) because it will join the analysis later.
