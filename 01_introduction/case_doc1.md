@@ -1,4 +1,4 @@
-# FALLDOKUMENT 1
+# FALLSTUDIE: TEIL 1
 # Lucerna Coffee AG: Dreissig Prozent
 
 *Alle Unternehmen, Personen, Marken und Systeme in diesem Fall sind fiktiv. Jegliche Ähnlichkeit mit realen Einheiten ist rein zufällig. Zahlen dienen der Veranschaulichung.*

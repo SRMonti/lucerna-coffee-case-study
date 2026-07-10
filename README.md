@@ -39,7 +39,7 @@ spätere Dokumente enthüllen, wie sich die frühere Situation entwickelt hat.
 
 ## Editionen
 
-- **`main`** (dieser Branch) — nur die Falldokumente. Lesen Sie dies, wenn Sie Student sind.
+- **`main`** (dieser Branch) — nur die Arbeitsdokumente der Fallstudie. Lesen Sie dies, wenn Sie Student sind.
 - **`model-answer`** — die Dozenten-Edition: die gleiche Struktur mit einer kanonischen Musterlösung, die in jeder Phase eingeschoben ist. Öffnen Sie diese erst, nachdem Sie die Arbeit erledigt haben.
 - **`wasm-app`** — eine eigenständige, browserbasierte Edition der Daten-Sandbox des Falls
   (keine Installation nötig; die Daten werden mitgeliefert).

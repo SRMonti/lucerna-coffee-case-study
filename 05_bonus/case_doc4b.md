@@ -1,9 +1,9 @@
-# FALLDOKUMENT 4b (BONUS)
+# FALLSTUDIE: TEIL 4b (BONUS)
 # Lucerna Coffee AG: Sechzehn Wochen
 
 *Alle Unternehmen, Personen, Marken und Systeme in diesem Fall sind fiktiv. Jegliche Ähnlichkeit mit realen Einheiten ist rein zufällig. Zahlen dienen der Veranschaulichung.*
 
-*Diese halbe Seite schliesst den Fall ab. Sie folgt auf Falldokument 4; "Y1" ist das aktuelle Falljahr. Lesezeit: 2 Minuten.*
+*Diese halbe Seite schliesst die Fallstudie ab. Sie folgt auf Teil 4; "Y1" ist das aktuelle Falljahr. Lesezeit: 2 Minuten.*
 
 ---
 
@@ -39,4 +39,4 @@ Wenden Sie dieselbe Yardstick-Methode, die Sie bei der Fehlerrate genutzt haben,
 | `otif_deliveries` | Davon pünktlich und vollständig |
 | `otif_pct` | Der wöchentliche OTIF-Prozentsatz |
 
-*Alle Begriffe aus den Anhängen der Falldokumente 1–4 gelten weiterhin. Die Datei ist Winters eigener Bericht — sie war nie Teil des BI-Sandbox-Exports.*
+*Alle Begriffe aus den Anhängen der Teile 1–4 gelten weiterhin. Die Datei ist Winters eigener Bericht — sie war nie Teil des BI-Sandbox-Exports.*

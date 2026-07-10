@@ -1,9 +1,9 @@
-# FALLDOKUMENT 2
+# FALLSTUDIE: TEIL 2
 # Lucerna Coffee AG: Ihre erste Woche
 
 *Alle Unternehmen, Personen, Marken und Systeme in diesem Fall sind fiktiv. Jegliche Ähnlichkeit mit realen Einheiten ist rein zufällig. Zahlen dienen der Veranschaulichung.*
 
-*Dieses Dokument führt Falldokument 1 fort. Datumsangaben verwenden dieselbe Konvention: "Y0" ist das aktuelle Jahr des Falls.*
+*Dieser Teil führt Teil 1 fort. Datumsangaben verwenden dieselbe Konvention: "Y0" ist das aktuelle Jahr des Falls.*
 
 *Lesezeit: ca. 7–8 Minuten. Sie werden die Aufgabe am Ende dieses Dokuments bearbeiten.*
 
@@ -88,4 +88,4 @@ Wählen Sie die kritischste kaputte Zahl aus Aufgabe 1 und entwerfen Sie deren R
 - **Chargeback** — eine Zahlung, die von der Bank des Karteninhabers nach einer Reklamation zwangsweise rückgängig gemacht wird (Kreditkartenrückbuchung).
 - **Data Reconciliation (Datenabstimmung)** — die Verifizierung, dass derselbe Geschäftsfakt (z.B. Juni-Umsatz) über unabhängige Systeme hinweg übereinstimmt.
 
-*(Die Begriffe aus dem Anhang von Falldokument 1 gelten weiterhin.)*
+*(Die Begriffe aus dem Anhang von Teil 1 gelten weiterhin.)*
