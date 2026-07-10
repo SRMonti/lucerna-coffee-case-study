@@ -1,0 +1,31 @@
+{
+  "anchor_year": 2025,
+  "generated_rows": {
+    "erp_orders": 145368,
+    "packing_error_log": 4406,
+    "paysettle_transactions": 295625,
+    "shopcloud_orders": 172115,
+    "subflow_renewals": 118927
+  },
+  "seed": 20260707,
+  "sha256": {
+    "agency_reports.csv": "e7ac40b3f672cceb4ee8b934cacdbb9f595dd15187339a1385460dd927bd569c",
+    "complaints.csv": "ea9906f5f9a1fa8b1359bc55e49317820e9fe954abfc2472d881bbfbe00a806d",
+    "erp_articles.csv": "f2b8504080c18258a6904292986d1384a736c567bd9313c0783b014c56daf050",
+    "erp_customers.csv": "2c0b88043b22f3e726e4e44668f70ba2be53b021a6818e7c31f18b038884a71b",
+    "erp_order_items.csv": "4dd3f41926380937ddbd0e46b3b2ed1848e584ce060bce50d57f4f7851cd2c9c",
+    "erp_orders.csv": "11d8bf27c23576f5636d2dfb53e7b87bf211d321dec2ab83519024ddf116a205",
+    "manual_customer_map.csv": "6bbcaaa95da56a5d35fbab1cd6589d662f5093bf58146ac7ab4c39d7e6144afb",
+    "packing_error_log.csv": "7dd2345f0209a1fd26521e87bf63476fea7ed367567c3ce0025e15970a83f564",
+    "paysettle_transactions.csv": "657c62191808435f677ac192bb690d9f5daebdb717d5f832371fd56aac763111",
+    "shopcloud_customers.csv": "f716d069a29e21b1629aed127bba6350eb0d24198e60b5d5adb420970efad379",
+    "shopcloud_order_items.csv": "a010477a807838bfc0114d889a711c00f9831391c66b14dba25e51518fe131e8",
+    "shopcloud_orders.csv": "5a2c5b5531957b20a41b44960514f50d1caf6192de876cbae6a9f9a348b52a41",
+    "subflow_customers.csv": "d79af8ec56716e235bfc94b0569af2fe74e9d4f0e5b7866ef7dda457a4d06fbe",
+    "subflow_renewals.csv": "f8718d14c022876961b4295c2dff5342ecd0a4bf3ea06b61b58bc4e143d54567",
+    "subflow_subscriptions.csv": "6bbe3b814c383573421dc75c647ffa8f257fcd35502c7b81cd3691bb8473b1af",
+    "webshop_bundle_components.csv": "ca61f2f3599d4cbe7f86fd75714c517ac404d1e1df986524ffca8bb7b7ca4621",
+    "webshop_skus.csv": "dfad3c61bdc7067a3d116db49c63971cd4b3bc1869461bff1e5c922e157ba4f3"
+  },
+  "spec_version": "1.0"
+}

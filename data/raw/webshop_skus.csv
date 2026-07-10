@@ -1,0 +1,19 @@
+webshop_sku,name,is_bundle
+WS-1001,ART-1001,false
+WS-1002,ART-1002,false
+WS-1003,ART-1003,false
+WS-1004,ART-1004,false
+WS-1005,ART-1005,false
+WS-1006,ART-1006,false
+WS-1007,ART-1007,false
+WS-1008,ART-1008,false
+WS-1009,ART-1009,false
+WS-1010,ART-1010,false
+WS-1011,ART-1011,false
+WS-1012,ART-1012,false
+WS-1013,ART-1013,false
+WS-1014,ART-1014,false
+WS-DISCOVERY-SET,Discovery Set,true
+WS-STARTER-DUO,Starter Duo,true
+WS-XMAS-BOX,Xmas Box,true
+WS-BARISTA-SET,Barista Set,true
