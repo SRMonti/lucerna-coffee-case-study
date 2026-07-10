@@ -1,14 +1,3 @@
-# 02 — Stage 1: Your first week
+# 02 — Phase 1: Ihre erste Woche
 
-It is June of Y0, seven months after the webshop launch, and you have just joined as
-Senior Manager Business Transformation & Controlling — reporting to the CFO, with no
-direct reports and a mandate to make the D2C expansion steerable. **`case_doc2.md`**
-walks you through your first week: five days of meetings in which the channel's numbers
-turn out to exist everywhere and agree nowhere. Marketing reports one revenue figure,
-finance settles on another; the agencies' advertising claims look impressive until you
-add them up; and some of the most basic questions — what does a customer cost to
-acquire, how many subscribers cancel — have no answer at all. The document ends with
-your Stage 1 assignment. **`case_reference_benchmarks.md`** is a companion reference
-sheet of indicative industry benchmark ranges; it contains no case figures — putting
-Lucerna's numbers into perspective is your job — and it remains useful through all later
-stages.
+Es ist Juni im Jahr Y0, sieben Monate nach dem Start des Webshops, und Sie haben gerade als Senior Manager Business Transformation & Controlling angefangen — direkt dem CFO unterstellt, ohne direkte Unterstellte und mit dem Auftrag, die D2C-Expansion steuerbar zu machen. **`case_doc2.md`** führt Sie durch Ihre erste Woche: fünf Tage voller Meetings, in denen sich herausstellt, dass die Zahlen des Kanals überall existieren und nirgends übereinstimmen. Das Marketing meldet eine Umsatzzahl, die Finanzabteilung einigt sich auf eine andere; die Behauptungen der Agenturen zur Werbung sehen beeindruckend aus, bis man sie zusammenzählt; und auf einige der grundlegendsten Fragen — was kostet es, einen Kunden zu akquirieren, wie viele Abonnenten kündigen — gibt es überhaupt keine Antwort. Das Dokument endet mit Ihrer Aufgabe für Phase 1. **`case_reference_benchmarks.md`** ist ein begleitendes Referenzblatt mit indikativen Branchen-Benchmark-Spannen; es enthält keine Zahlen aus dem Fall — die Zahlen von Lucerna ins Verhältnis zu setzen, ist Ihr Job — und es bleibt durch alle späteren Phasen hindurch nützlich.

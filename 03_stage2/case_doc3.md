@@ -1,116 +1,116 @@
-# CASE DOCUMENT 3
-# Lucerna Coffee AG: A Different Kind of Conversation
+# FALLDOKUMENT 3
+# Lucerna Coffee AG: Ein etwas anderes Gespräch
 
-*All companies, persons, brands, and systems in this case are fictional. Any resemblance to real entities is coincidental. Figures are illustrative.*
+*Alle Unternehmen, Personen, Marken und Systeme in diesem Fall sind fiktiv. Jegliche Ähnlichkeit mit realen Einheiten ist rein zufällig. Zahlen dienen der Veranschaulichung.*
 
-*This document continues Case Documents 1 and 2. "Y0" is the year in which the case opened; it is now December of Y0 — six months after your first week.*
+*Dieses Dokument führt Falldokument 1 und 2 fort. "Y0" ist das Jahr, in dem der Fall begann; es ist nun Dezember von Y0 — sechs Monate nach Ihrer ersten Woche.*
 
-*Reading time: approx. 9–10 minutes. You will work on the assignment at the end of this document.*
-
----
-
-## What the autumn brought
-
-The work you led in the summer held. By September, the company had — for the first time — one written definition of D2C revenue: net settled receipts, after refunds, failed payments, and chargebacks, attributed to the month of the order. Marketing's gross figure still existed, but it was labeled for what it was, and nobody confused the two anymore. Every Tuesday, a one-page channel report — orders, net revenue, subscribers, cancellations, spend, open issues — went from Daniel Furrer's desk to Keller, Petrov, and Sanders; people had started calling it "the Tuesday page."
-
-The first honest customer-acquisition figure had been sobering: roughly CHF 38 per new customer. But once a written measurement agreement with the three agencies anchored attribution to actual settled payments and removed the double counting, Petrov could finally see which spend worked. He reallocated. By November, acquisition cost stood near CHF 29 — and the board, seeing a channel that could at last be steered, approved a higher advertising budget for the gift season: CHF 138,000 for December alone. Subscriber cancellations, measured monthly since July, had come down from about 7% to 5.5%.
-
-Nothing about the machinery had changed — the nightly script, the shared mailbox, the three sets of customer IDs were all still there. But the numbers were trustworthy now, and the numbers said: grow. So the company grew.
-
-## The peak
-
-Orders climbed from 6,900 in September to 8,200 in October, 12,600 in November, and roughly 16,000 in December — about 762 per working day against a pouch-packing line built for 600 on a single shift (Exhibit B). Production answered the only way it could on short notice: a partial second shift, Saturdays, and eight temporary workers hired through an agency. There was no training program to put the temps through, because there was nothing written down to train them from; experienced packers showed them, between their own orders, how things were done.
-
-December's net revenue would come in around CHF 430,000 — nearly triple June. On the Tuesday page, almost every line pointed the right way. Almost.
-
-## On the packing floor
-
-You spend the second Monday of December on the floor with Rolf Baumann. The pouch line runs without pause; the wholesale area, usually a choreography of pallets, is half-buried under parcel staging. Baumann shows you the day's error log without commentary. Wrong items picked — a 250-gram Ethiopian instead of the espresso blend, one bag of a four-bag set missing. The webshop sells bundles, he explains; the "Discovery Set," the December gift box. The ERP knows only individual articles. At the end of the packing station hangs a laminated sheet, printed in October, that tells packers which webshop bundle explodes into which articles. The December gift box is not on it — it was added to the shop in November. "Give me people who know our coffees and a list that is current," Baumann says, "and I will give you half your error rate back. Give me temps and a laminated sheet from October, and this is what you get." He is not angry with the temps. He is not even angry with you. He has simply stopped saying "I told you so" out loud.
-
-## In finance
-
-Furrer has a different collection. The nightly import script from ShopCloud fails once or twice a week under December volume; when it fails, someone re-runs it in the morning. The script does not know what it has already imported. Some mornings, the re-run creates the day's orders a second time — and because subscription renewals from SubFlow-Billing carry customer IDs that match neither ShopCloud's nor the ERP's, nobody can quickly tell a duplicated order from a legitimate second shipment. Some customers received two boxes and were charged once; some received one and were charged twice; a few received nothing while the system believed otherwise.
-
-The mailbox holds the rest: settlement files partially processed, refunds waiting on manual matching. At the December count, about 1,200 refund and credit cases sit open — roughly CHF 38,000 — the oldest from seven weeks ago. Days sales outstanding has drifted from 41 to 47; November's close took fourteen working days. "The Tuesday page is accurate," Furrer says. "That's the strange part. We finally know exactly how bad it is."
-
-## The service desk
-
-Sanders' team of six now has two people doing nothing but complaints — about 400 in December, three times the summer rate per thousand orders. The A/B tests have stopped; the roadmap has stopped. "We built a webshop," she says, "and now we are a company that answers emails about the webshop."
-
-## The conversation
-
-It arrives in week 50. A delivery truck for one of the ten largest OCS accounts leaves four hours late because the loading zone is congested with parcel staging. In week 51, a HoReCa customer's Christmas order arrives short by two positions. Both messages reach Petra Winter within hours, and Winter's message reaches you within minutes: the conversation she promised in June. She is not loud. She has the numbers — wholesale delivery performance, 96.5% for years, now at 93.1% (Exhibit A) — and she has the board's own strategy statement. She quotes its third clause from memory, word for word: *"… without compromising delivery performance to our wholesale customers."* "That clause," she says, "is the condition under which I supported this strategy. It is being broken. I expect it to stop being broken."
-
-The board schedules a special session for mid-January. Keller stops by your desk on the evening of December 19th. "In June I had numbers I couldn't defend and a business that worked," she says. "Now I have numbers I trust and a business that doesn't. The board wants options in January. Bring me options."
+*Lesezeit: ca. 9–10 Minuten. Sie werden die Aufgabe am Ende dieses Dokuments bearbeiten.*
 
 ---
 
-## Your assignment (Stage 2)
+## Was der Herbst brachte
 
-Work through the three tasks below. There is no prescribed method and no prescribed tool — use whatever you judge effective, and work alone or in groups as you prefer. Prepare each result for a short plenary presentation (one page or one flipchart per task).
+Die Arbeit, die Sie im Sommer geleitet haben, hat Bestand. Bis September hatte das Unternehmen — zum ersten Mal — eine einzige schriftliche Definition von D2C-Umsatz: netto abgerechnete Zahlungseingänge nach Erstattungen, fehlgeschlagenen Zahlungen und Chargebacks, zugeordnet zum Monat der Bestellung. Die Bruttozahl des Marketings existierte immer noch, war aber als das gekennzeichnet, was sie war, und niemand verwechselte die beiden mehr. Jeden Dienstag ging ein einseitiger Kanal-Bericht — Bestellungen, Netto-Umsatz, Abonnenten, Kündigungen, Ausgaben, offene Pendenzen — von Daniel Furrers Schreibtisch an Keller, Petrov und Sanders; die Leute hatten begonnen, es "die Dienstags-Seite" zu nennen.
 
-**Task 1 — Map the flow.**
-Sketch the D2C order-to-cash process end to end as it *actually* runs — from click to cash, across systems, departments, and manual steps. Mark where each December error type originates and where it is detected.
+Die erste ehrliche Zahl zu den Kundenakquisitionskosten war ernüchternd gewesen: rund CHF 38 pro neuem Kunden. Aber sobald eine schriftliche Messvereinbarung mit den drei Agenturen die Attribution an tatsächlich abgerechneten Zahlungen verankerte und die Doppelzählungen beseitigte, konnte Petrov endlich sehen, welche Ausgaben funktionierten. Er schichtete um. Bis November lagen die Akquisitionskosten bei etwa CHF 29 — und der Verwaltungsrat, der einen Kanal sah, der nun endlich steuerbar war, bewilligte ein höheres Werbebudget für das Weihnachtsgeschäft: CHF 138'000 allein für den Dezember. Die Kündigungen der Abonnenten, seit Juli monatlich gemessen, waren von etwa 7 % auf 5.5 % gesunken.
 
-**Task 2 — Attack what matters.**
-Determine which error categories weigh most (Exhibit C). For the heaviest, trace the root causes using the case facts, propose countermeasures — and define the standard (documented, trainable procedure) that keeps each fix fixed.
+An der Maschinerie hatte sich nichts geändert — das nächtliche Skript, das gemeinsame Postfach, die drei verschiedenen Sets an Kunden-IDs waren alle noch da. Aber die Zahlen waren jetzt vertrauenswürdig, und die Zahlen sagten: Wachsen. Also wuchs das Unternehmen.
 
-**Task 3 — Protect the promise.**
-Design the options Keller can bring to the board: how wholesale delivery performance returns above 96% while D2C continues to grow. Name the limiting factor you would address first and the sequence that follows, who must cooperate and what each gains, and how you will verify recovery within six weeks.
+## Die Spitze
+
+Die Bestellungen stiegen von 6'900 im September auf 8'200 im Oktober, 12'600 im November und rund 16'000 im Dezember — etwa 762 pro Arbeitstag, für eine Beutellinie, die für 600 im Einschichtbetrieb ausgelegt war (Exhibit B). Die Produktion reagierte so, wie sie es kurzfristig als Einziges konnte: eine teilweise zweite Schicht, Samstage und acht temporäre Mitarbeitende, die über eine Agentur eingestellt wurden. Es gab kein Trainingsprogramm, das die Temporären durchlaufen konnten, denn es gab nichts Schriftliches, wonach man sie hätte trainieren können; erfahrene Packer zeigten ihnen zwischen ihren eigenen Bestellungen, wie es gemacht wird.
+
+Der Netto-Umsatz im Dezember würde bei etwa CHF 430'000 liegen — fast das Dreifache vom Juni. Auf der Dienstags-Seite zeigte fast jede Zeile in die richtige Richtung. Fast jede.
+
+## An der Abpackstation
+
+Sie verbringen den zweiten Montag im Dezember auf dem Shopfloor mit Rolf Baumann. Die Beutellinie läuft ohne Pause; der Grosshandelsbereich, normalerweise eine Choreografie aus Paletten, ist halb unter der Paketbereitstellung begraben. Baumann zeigt Ihnen unkommentiert das Fehlerprotokoll des Tages. Falsche Artikel kommissioniert — ein 250-Gramm-Äthiopien anstelle der Espresso-Mischung, ein Beutel in einem Vierer-Set fehlt. Der Webshop verkauft Bundles, erklärt er; das "Discovery Set", die Dezember-Geschenkbox. Das ERP kennt nur einzelne Artikel. Am Ende der Packstation hängt ein einlaminiertes Blatt, gedruckt im Oktober, das den Packern sagt, welches Webshop-Bundle sich in welche Artikel auflöst. Die Dezember-Geschenkbox ist nicht darauf — sie wurde dem Shop im November hinzugefügt. "Geben Sie mir Leute, die unsere Kaffees kennen, und eine Liste, die aktuell ist", sagt Baumann, "und ich gebe Ihnen die Hälfte Ihrer Fehlerrate zurück. Geben Sie mir Temporäre und ein einlaminiertes Blatt vom Oktober, und das ist, was Sie bekommen." Er ist nicht wütend auf die Temporären. Er ist nicht einmal wütend auf Sie. Er hat lediglich aufgehört, "Ich hab's Ihnen ja gesagt" laut auszusprechen.
+
+## In der Finanzabteilung
+
+Furrer hat eine andere Sammlung. Das nächtliche Import-Skript von ShopCloud schlägt unter dem Dezember-Volumen ein- oder zweimal pro Woche fehl; wenn es fehlschlägt, startet es am Morgen jemand neu. Das Skript weiss nicht, was es bereits importiert hat. An manchen Morgen erstellt der Neustart die Bestellungen des Tages ein zweites Mal — und da Abo-Erneuerungen aus SubFlow-Billing Kunden-IDs tragen, die weder mit denen von ShopCloud noch mit dem ERP übereinstimmen, kann niemand auf die Schnelle eine duplizierte Bestellung von einer legitimen zweiten Lieferung unterscheiden. Einige Kunden erhielten zwei Boxen und wurden einmal belastet; einige erhielten eine und wurden zweimal belastet; ein paar erhielten nichts, während das System vom Gegenteil ausging.
+
+Das Postfach birgt den Rest: teilweise verarbeitete Abrechnungsdateien, Rückerstattungen, die auf manuelle Zuordnung warten. Bei der Zählung im Dezember sind etwa 1'200 Erstattungs- und Gutschriftsfälle offen — rund CHF 38'000 —, der älteste von vor sieben Wochen. Die Days Sales Outstanding (DSO) sind von 41 auf 47 gestiegen; der November-Abschluss dauerte vierzehn Arbeitstage. "Die Dienstags-Seite ist akkurat", sagt Furrer. "Das ist der seltsame Teil. Wir wissen jetzt endlich genau, wie schlimm es ist."
+
+## Der Service Desk
+
+Sanders' sechsköpfiges Team hat nun zwei Personen, die nichts anderes als Reklamationen bearbeiten — etwa 400 im Dezember, dreimal so viele pro Tausend Bestellungen wie im Sommer. Die A/B-Tests haben gestoppt; die Roadmap hat gestoppt. "Wir haben einen Webshop gebaut", sagt sie, "und jetzt sind wir eine Firma, die E-Mails über den Webshop beantwortet."
+
+## Das Gespräch
+
+Es passiert in Woche 50. Ein Lieferlastwagen für einen der zehn grössten OCS-Kunden fährt mit vier Stunden Verspätung ab, weil die Ladezone mit Paketbereitstellungen blockiert ist. In Woche 51 wird die Weihnachtsbestellung eines HoReCa-Kunden mit zwei fehlenden Positionen geliefert. Beide Meldungen erreichen Petra Winter innerhalb von Stunden, und Winters Nachricht erreicht Sie innerhalb von Minuten: das Gespräch, das sie im Juni versprochen hatte. Sie wird nicht laut. Sie hat die Zahlen — Lieferperformance im Grosshandel, über Jahre bei 96.5 %, jetzt bei 93.1 % (Exhibit A) — und sie hat das Strategie-Statement der Geschäftsleitung selbst. Sie zitiert dessen dritte Klausel aus dem Gedächtnis, Wort für Wort: *"...ohne die Lieferperformance für unsere Grosshandelskunden zu beeinträchtigen."* "Diese Klausel", sagt sie, "ist die Bedingung, unter der ich diese Strategie unterstützt habe. Sie wird gebrochen. Ich erwarte, dass sie nicht mehr gebrochen wird."
+
+Der Verwaltungsrat beraumt eine Sondersitzung für Mitte Januar an. Keller kommt am Abend des 19. Dezember an Ihrem Schreibtisch vorbei. "Im Juni hatte ich Zahlen, die ich nicht verteidigen konnte, und ein Geschäft, das funktionierte", sagt sie. "Jetzt habe ich Zahlen, denen ich vertraue, und ein Geschäft, das nicht funktioniert. Der Verwaltungsrat will im Januar Optionen. Bringen Sie mir Optionen."
 
 ---
 
-## Exhibit A — Key figures: June vs. December Y0
+## Ihre Aufgabe (Phase 2)
 
-| Measure | June | December |
+Bearbeiten Sie die drei untenstehenden Aufgaben. Es gibt keine vorgeschriebene Methode und kein vorgeschriebenes Tool — nutzen Sie, was Sie für effektiv halten, und arbeiten Sie allein oder in Gruppen, wie Sie bevorzugen. Bereiten Sie jedes Ergebnis für eine kurze Präsentation im Plenum vor (eine Seite oder ein Flipchart pro Aufgabe).
+
+**Aufgabe 1 — Den Fluss kartieren.**
+Skizzieren Sie den End-to-End-Prozess von der D2C-Bestellung bis zum Zahlungseingang (Order-to-Cash), wie er *tatsächlich* abläuft — vom Klick bis zur Zahlung, über Systeme, Abteilungen und manuelle Schritte hinweg. Markieren Sie, wo die einzelnen Fehlerarten aus dem Dezember entstehen und wo sie entdeckt werden.
+
+**Aufgabe 2 — Angreifen, was wichtig ist.**
+Bestimmen Sie, welche Fehlerkategorien am stärksten ins Gewicht fallen (Exhibit C). Suchen Sie für die schwerwiegendsten die Ursachen anhand der Fakten des Falls, schlagen Sie Gegenmassnahmen vor — und definieren Sie den Standard (dokumentiertes, trainierbares Vorgehen), der jeden Fix auch fixiert hält.
+
+**Aufgabe 3 — Das Versprechen schützen.**
+Entwerfen Sie die Optionen, die Keller dem Verwaltungsrat unterbreiten kann: Wie kehrt die Lieferperformance des Grosshandels auf über 96 % zurück, während D2C weiter wächst? Benennen Sie den begrenzenden Faktor (Engpass), den Sie zuerst ansprechen würden, und die darauffolgende Sequenz, wer kooperieren muss und was jeder davon hat, und wie Sie die Erholung innerhalb von sechs Wochen verifizieren werden.
+
+---
+
+## Exhibit A — Kennzahlen: Juni vs. Dezember Y0
+
+| Messgrösse | Juni | Dezember |
 |---|---:|---:|
-| D2C orders / month | 5,400 | 16,000 |
-| D2C net revenue / month | ~CHF 150k | ~CHF 430k |
-| Active subscribers | 3,200 | 8,900 |
-| Subscriber churn / month | ~7% (first measurement, July) | 5.5% |
-| Customer acquisition cost | ~CHF 38 (first calculation) | ~CHF 29 |
-| Advertising spend / month | CHF 95k | CHF 138k |
-| D2C order error rate | 2.1% | 6.8% |
-| Complaints / 1,000 orders | 8 | 25 |
-| Wholesale OTIF | 96.5% | 93.1% |
-| DSO (group) | 41 days | 47 days |
-| Month-end close | 11 working days | 14 working days |
+| D2C Bestellungen / Monat | 5'400 | 16'000 |
+| D2C Netto-Umsatz / Monat | ~CHF 150k | ~CHF 430k |
+| Aktive Abonnenten | 3'200 | 8'900 |
+| Subscriber Churn / Monat | ~7 % (erste Messung, Juli) | 5.5 % |
+| Customer Acquisition Cost | ~CHF 38 (erste Berechnung) | ~CHF 29 |
+| Werbeausgaben / Monat | CHF 95k | CHF 138k |
+| D2C Bestell-Fehlerrate | 2.1 % | 6.8 % |
+| Reklamationen / 1'000 Bestellungen | 8 | 25 |
+| Grosshandel OTIF | 96.5 % | 93.1 % |
+| DSO (Gruppe) | 41 Tage | 47 Tage |
+| Monatsabschluss | 11 Arbeitstage | 14 Arbeitstage |
 
-## Exhibit B — Order volume vs. packing capacity
+## Exhibit B — Bestellvolumen vs. Abpackkapazität
 
-| Month (Y0) | Orders | Orders / working day | Nominal capacity / day (single shift) |
+| Monat (Y0) | Bestellungen | Bestellungen / Arbeitstag | Nennkapazität / Tag (eine Schicht) |
 |---|---:|---:|---:|
-| September | 6,900 | ~330 | 600 |
-| October | 8,200 | ~390 | 600 |
-| November | 12,600 | ~600 | 600 |
-| December | 16,000 | ~762 | 600 |
+| September | 6'900 | ~330 | 600 |
+| Oktober | 8'200 | ~390 | 600 |
+| November | 12'600 | ~600 | 600 |
+| Dezember | 16'000 | ~762 | 600 |
 
-*December response: partial second shift, Saturday shifts, 8 temporary agency workers (no documented training basis available).*
+*Reaktion im Dezember: teilweise zweite Schicht, Samstagsschichten, 8 temporäre Agentur-Mitarbeitende (keine dokumentierte Trainingsgrundlage verfügbar).*
 
-## Exhibit C — December order errors by category (as logged; 1,088 total = 6.8% of orders)
+## Exhibit C — Bestellungsfehler im Dezember nach Kategorie (wie protokolliert; 1'088 gesamt = 6.8 % der Bestellungen)
 
-| Category (alphabetical) | Count |
+| Kategorie (alphabetisch) | Anzahl |
 |---|---:|
-| Address or label error | 185 |
-| Damaged in transit | 120 |
-| Dispatch later than promised date | 76 |
-| Subscription shipment duplicated or missed | 294 |
-| Wrong item or quantity picked | 413 |
+| Adress- oder Etikettenfehler | 185 |
+| Transportschaden | 120 |
+| Versand später als zugesagtes Datum | 76 |
+| Abo-Lieferung dupliziert oder verpasst | 294 |
+| Falscher Artikel oder Menge kommissioniert | 413 |
 
-*Source: packing-floor error log and complaint records, December Y0.*
+*Quelle: Fehlerprotokoll der Abpackstation und Reklamationsaufzeichnungen, Dezember Y0.*
 
-## Exhibit D — Wholesale incident notes (December Y0)
+## Exhibit D — Vorfall-Notizen Grosshandel (Dezember Y0)
 
-> **Week 50 — OCS key account (top 10):** delivery truck departed 4h late; loading zone occupied by parcel staging. Customer's facility manager escalated to Sales same day.
-> **Week 51 — HoReCa account:** Christmas order delivered short by two positions; shortage discovered by the customer, not by Lucerna. Written complaint addressed to P. Winter personally.
+> **Woche 50 — OCS Key Account (Top 10):** Lieferlastwagen fuhr 4h zu spät ab; Ladezone belegt durch Paketbereitstellung. Facility Manager des Kunden eskalierte am selben Tag an Sales.
+> **Woche 51 — HoReCa Account:** Weihnachtsbestellung mit zwei fehlenden Positionen geliefert; Fehlmenge wurde durch den Kunden entdeckt, nicht durch Lucerna. Schriftliche Reklamation ging persönlich an P. Winter.
 
 ---
 
-## Appendix — Additional terms used in this document
+## Anhang — Weitere in diesem Dokument verwendete Begriffe
 
-- **Order-to-cash (O2C)** — the end-to-end process from customer order → fulfillment → invoice → payment received.
-- **Bottleneck / constraint** — the process step whose capacity limits the throughput of the whole chain.
-- **Standard work / SOP** — the documented, current best-known way to perform a process step.
-- **Root cause** — the underlying reason a problem occurs, as opposed to its visible symptom.
+- **Order-to-Cash (O2C)** — der End-to-End-Prozess von der Kundenbestellung → Fulfillment → Rechnung → Zahlungseingang.
+- **Engpass / Flaschenhals (Bottleneck)** — der Prozessschritt, dessen Kapazität den Durchsatz der gesamten Kette begrenzt.
+- **Standard Work / SOP** — der dokumentierte, aktuell beste bekannte Weg, um einen Prozessschritt auszuführen.
+- **Root Cause (Grundursache)** — der tieferliegende Grund, warum ein Problem auftritt, im Gegensatz zu seinem sichtbaren Symptom.
 
-*(Terms from the appendices of Case Documents 1 and 2 continue to apply.)*
+*(Die Begriffe aus den Anhängen von Falldokument 1 und 2 gelten weiterhin.)*

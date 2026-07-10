@@ -1,78 +1,78 @@
-# MODEL ANSWER — Case Stage 3
-# Lucerna Coffee AG: "What Is Actually There"
+# MUSTERLÖSUNG — Fall Phase 3
+# Lucerna Coffee AG: "Was tatsächlich da ist"
 
-*Distributed after the Stage 3 discussion and theory block. This is **one strong answer, not the only defensible one** — your queries may differ in style and still be right. Every figure below comes from the sandbox data itself; the analysis environment's "canonical solution" batteries contain the exact queries.*
+*Wird nach der Phase-3-Diskussion und dem Theorieblock verteilt. Dies ist **eine starke Antwort, nicht die einzig vertretbare** — Ihre Queries können im Stil abweichen und dennoch richtig sein. Jede Zahl unten stammt aus den Sandbox-Daten selbst; die "Canonical Solution"-Batterien der Analyseumgebung enthalten die genauen Abfragen.*
 
 ---
 
-## Task 1 — One number, at last
+## Aufgabe 1 — Endlich eine einzige Zahl
 
-Ten months ago, this was ten orders on a screen: eight shipped, one card declined, one test. Here is the same picture in full, in francs — the complete bridge from Marketing's June to Finance's June, with **no unexplained residual**:
+Vor zehn Monaten waren dies zehn Bestellungen auf einem Bildschirm: acht versendet, einmal Karte abgelehnt, ein Test. Hier ist das gleiche Bild vollständig, in Franken — die komplette Brücke vom Juni des Marketings zum Juni der Finanzen, mit **keinem unerklärten Rest**:
 
-| # | Step | CHF |
+| # | Schritt | CHF |
 |---|---|---:|
-| 1 | Gross — every June order record (Marketing's question: *"how much was ordered?"*) | **179,863** |
-| 2 | − never paid (card declined at checkout) | −18,207 |
-| 3 | − cancelled before shipping | −6,425 |
-| 4 | − the team's own test orders | −1,653 |
-| 5 | **= shipped order value** (order-dated) | **153,578** |
-| 6 | + renewals billed but never shipped (they were *charged*, so the money side is CHF ~200 higher — Task 2 explains why) | +200 |
-| 7 | − June-ordered money that settles in July (timing out) | −27,774 |
-| 8 | + May-ordered money that settles in June (timing in) | +24,518 |
-| 9 | **= charges settled in June** | **150,522** |
-| 10 | − refunds settled in June | −1,878 |
-| 11 | − chargebacks | −156 |
-| 12 | **= NET SETTLED REVENUE (Finance's question: *"how much money arrived?"*)** | **148,488** |
-| — | *memo: PSP fees — visible in the data, booked as operating cost, **not** a revenue deduction* | *(3,732)* |
+| 1 | Brutto — jeder Bestell-Datensatz im Juni (die Frage des Marketings: *"Wie viel wurde bestellt?"*) | **179'863** |
+| 2 | − nie bezahlt (Karte beim Checkout abgelehnt) | −18'207 |
+| 3 | − vor Versand storniert | −6'425 |
+| 4 | − eigene Testbestellungen des Teams | −1'653 |
+| 5 | **= versendeter Bestellwert** (nach Bestelldatum) | **153'578** |
+| 6 | + Erneuerungen abgerechnet, aber nie versendet (sie wurden *belastet*, daher ist die Geldseite um ~CHF 200 höher — Aufgabe 2 erklärt warum) | +200 |
+| 7 | − im Juni bestelltes Geld, das im Juli abgerechnet wird (Timing out) | −27'774 |
+| 8 | + im Mai bestelltes Geld, das im Juni abgerechnet wird (Timing in) | +24'518 |
+| 9 | **= im Juni abgerechnete Belastungen** | **150'522** |
+| 10 | − im Juni abgerechnete Erstattungen | −1'878 |
+| 11 | − Chargebacks | −156 |
+| 12 | **= NETTO ABGERECHNETER UMSATZ (die Frage der Finanzen: *"Wie viel Geld ist angekommen?"*)** | **148'488** |
+| — | *Memo: PSP-Gebühren — in den Daten sichtbar, als Betriebsaufwand gebucht, **kein** Umsatzabzug* | *(3'732)* |
 
-Three teachings sit in this table. **First**, the two departments were answering different questions, and both answered correctly — the 18% gap is lines 2–4 plus timing, named to the franc. **Second**, the fees memo is the classic trap: several groups subtracted the 3,732 and "found" a worse number; per the company's own revenue definition, fees are cost, not a revenue reduction. **Third**, line 6 is forensics in miniature: the money trail is CHF ~200 *fatter* than the shipping trail, because a handful of subscription renewals were charged but never became orders — the gap between two systems, visible as a rounding-sized wrinkle in a reconciliation. Small numbers can be loud evidence.
+In dieser Tabelle stecken drei Lehren. **Erstens**, die beiden Abteilungen beantworteten unterschiedliche Fragen, und beide antworteten richtig — die Lücke von 18 % besteht aus den Zeilen 2–4 plus dem Timing, auf den Franken genau benannt. **Zweitens**, das Gebühren-Memo ist die klassische Falle: Mehrere Gruppen zogen die 3'732 ab und "fanden" eine schlechtere Zahl; gemäss der firmeneigenen Umsatzdefinition sind Gebühren Kosten, keine Umsatzminderung. **Drittens**, Zeile 6 ist Forensik im Miniaturformat: Die Geldspur ist um ~CHF 200 *dicker* als die Versandspur, weil eine Handvoll Abo-Erneuerungen belastet wurden, aber nie zu Bestellungen wurden — die Lücke zwischen zwei Systemen, sichtbar als rundungsrelevante Falte in einer Abstimmung. Kleine Zahlen können laute Beweise sein.
 
-## Task 2 — Weigh the dirt
+## Aufgabe 2 — Den Schmutz wiegen
 
-The census, counted from the export, mapped to the December errors it caused:
+Der Zensus, gezählt aus dem Export, zugeordnet zu den Dezember-Fehlern, die er verursachte:
 
-| Data defect (found & counted) | In the data | December error category it fed | Dec count |
+| Datenfehler (gefunden & gezählt) | In den Daten | Entsprechende Dezember-Fehlerkategorie | Anzahl Dez |
 |---|---:|---|---:|
-| Un-exploded bundle lines — a webshop SKU sitting where an article number belongs | **2,670** lines (2,049 of them the gift box) | Wrong item picked | 413 |
-| Orders the script wrote twice — same source reference, two ERP orders | **364** duplicated refs, clustered on **12 dates** | Subscription duplicated/missed | 294 |
-| Renewals billed but never shipped (error log, no ERP order) | **289** (104 in December) | Subscription duplicated/missed | 294 |
-| Mangled customer records (`Ã¤` where `ä` belongs) | **3,157** rows — 9.1% of all ERP customers | Address/label error | 185 |
-| Customers no system can match — *naive* e-mail join | **1,241** unmatched → **0** after normalization | *(blocks triage of everything above)* | — |
+| Nicht aufgelöste Bundle-Zeilen — eine Webshop-SKU dort, wo eine Artikelnummer hingehört | **2'670** Zeilen (davon 2'049 die Geschenkbox) | Falscher Artikel kommissioniert | 413 |
+| Bestellungen, die das Skript zweimal schrieb — selbe Quellreferenz, zwei ERP-Bestellungen | **364** duplizierte Referenzen, geclustert auf **12 Daten** | Abo-Lieferung dupliziert/verpasst | 294 |
+| Erneuerungen abgerechnet, aber nie versendet (Fehlerprotokoll, keine ERP-Bestellung) | **289** (104 im Dezember) | Abo-Lieferung dupliziert/verpasst | 294 |
+| Verstümmelte Kundendatensätze (`Ã¤` wo `ä` hingehört) | **3'157** Zeilen — 9.1 % aller ERP-Kunden | Adress-/Etikettenfehler | 185 |
+| Kunden, die kein System abgleichen kann — *naiver* E-Mail-Join | **1'241** ungematcht → **0** nach Normalisierung | *(blockiert die Triage von allem oben Genannten)* | — |
 
-The claim from your assignment — *the data defects and the physical defects are the same defects* — holds line by line: every December error category traces to a countable artifact that was sitting in the export all along.
+Die Behauptung aus Ihrer Aufgabe — *die Datenfehler und die physischen Fehler sind dieselben Fehler* — hält Zeile für Zeile stand: Jede Fehlerkategorie im Dezember lässt sich auf ein zählbares Artefakt zurückführen, das die ganze Zeit im Export lag.
 
-Two rankings matter, and they differ. **By count**, mojibake wins. **By business impact**, the order is different: the bundle orphans fed the single largest error category; the duplicate/missed renewals burned customer trust twice over (two boxes, or none, while "the system believed otherwise"); and the biggest franc figure of all sits in a table with only 51 rows — the agency reports, claiming **CHF 400,500** of June revenue in a channel whose actual net was 148,488, a **2.7×** fiction steering the company's largest discretionary spend. *Impact is not row count.*
+Zwei Rankings sind wichtig, und sie unterscheiden sich. **Nach Anzahl** gewinnt der Zeichensalat (Mojibake). **Nach Business Impact** sieht die Reihenfolge anders aus: Die Bundle-Waisen fütterten die grösste einzelne Fehlerkategorie; die duplizierten/verpassten Erneuerungen verbrannten das Kundenvertrauen gleich doppelt (zwei Boxen, oder keine, während "das System vom Gegenteil ausging"); und die grösste Franken-Zahl von allen sitzt in einer Tabelle mit nur 51 Zeilen — den Agenturberichten, die **CHF 400'500** an Juni-Umsatz in einem Kanal beanspruchen, dessen tatsächlicher Netto-Wert bei 148'488 lag, eine **2.7-fache** Fiktion, welche die grösste diskretionäre Ausgabe des Unternehmens steuert. *Impact ist nicht gleich Zeilenanzahl.*
 
-And one meta-lesson: the unmatchable-customers defect produced no December error directly — it is the defect that made all the others **undiagnosable**. For two years, Furrer's private mapping file (70% coverage, ~3% wrong) stood in for what turned out to be one query: lower-case, trim, strip the `+alias` — and 1,241 unmatched customers become zero. Sometimes "we need a data integration project" is actually "we need a normalization rule, written down."
+Und eine Meta-Lektion: Der Defekt der nicht-abgleichbaren Kunden produzierte keinen einzigen Dezember-Fehler direkt — es ist der Defekt, der alle anderen **undiagnostizierbar** machte. Zwei Jahre lang ersetzte Furrers privates Mapping-File (70 % Abdeckung, ~3 % falsch) das, was sich als eine einzige Query herausstellte: Kleinbuchstaben, trimmen, das `+alias` entfernen — und aus 1'241 ungematchten Kunden werden null. Manchmal heisst "Wir brauchen ein Datenintegrations-Projekt" eigentlich "Wir brauchen eine schriftliche Normalisierungsregel".
 
-## Task 3 — Answer Keller's question
+## Aufgabe 3 — Kellers Frage beantworten
 
-**Method in one sentence:** build a yardstick from a calm period, then ask whether later days stay inside it. October — after the summer's measurement discipline, before the Q4 storm — averaged a **3.79%** daily error rate; adding three times October's day-to-day wobble gives an upper band of **11.78%**. Any later day above that line is not "normal breathing."
+**Die Methode in einem Satz:** Bauen Sie einen Massstab (Yardstick) aus einer ruhigen Phase und fragen Sie sich dann, ob spätere Tage in dessen Grenzen bleiben. Der Oktober — nach der Messdisziplin des Sommers, vor dem Q4-Sturm — wies eine durchschnittliche tägliche Fehlerrate von **3.79 %** auf; addiert man das Dreifache des tageweisen Wackelns vom Oktober, erhält man ein oberes Band von **11.78 %**. Jeder spätere Tag oberhalb dieser Linie ist kein "normales Atmen" mehr.
 
-![Daily D2C order error rate Oct–Mar vs. the October yardstick: calm baseline, the Nov–Jan storm with 10 days above the band (worst 25.2%, 23.2%, 22.6%, each adjacent to a dotted script-failure date), and the post-fix window with 0 of 32 days above — lower and steady.](stage3_yardstick_chart.svg)
+![Tägliche D2C-Bestell-Fehlerrate Okt–März vs. den Oktober-Massstab: ruhige Baseline, der Nov–Jan-Sturm mit 10 Tagen über dem Band (schlechteste 25.2 %, 23.2 %, 22.6 %, jeweils angrenzend an ein gepunktetes Datum mit Skript-Ausfall) und das Post-Fix-Fenster mit 0 von 32 Tagen darüber — tiefer und stabil.](stage3_yardstick_chart.svg)
 
-*Figure: the yardstick chart, generated directly from the sandbox data (`stage3_yardstick_chart.svg`, vector — scales cleanly into slides and print). Blue: October baseline with mean (dashed) and upper band (solid). Dotted verticals: the duplicate-import failure dates from Task 2 — note how the red out-of-band days sit beside them. Green: the post-fix window.*
+*Abbildung: das Yardstick-Chart, direkt aus den Sandbox-Daten generiert (`stage3_yardstick_chart.svg`, Vektor — skaliert sauber in Slides und Druck). Blau: Oktober-Baseline mit Mittelwert (gestrichelt) und oberem Band (durchgezogen). Gepunktete Vertikalen: die Daten der doppelten Importausfälle aus Aufgabe 2 — beachten Sie, wie die roten "Out-of-Band"-Tage danebenliegen. Grün: das Post-Fix-Fenster.*
 
-**What the yardstick shows:**
-- **The storm (Nov–Jan):** **10 of 62 days** blew through the band — the worst three hit **25.2%, 23.2%, and 22.6%**, and each of those days sits within days of a duplicate-import date from Task 2. The process chart and the defect census describe *one system*: the spikes are the script failures, wearing a different unit.
-- **Post-fix (Feb 15 onward):** **0 of 32 days** above the band, mean down to **4.69%**, and the day-to-day spread collapsed to roughly a third (σ 6.65pp → 2.33pp). Lower *and* steady — a 4% that swings 2–7% daily is a different, less trustworthy animal than a 4% that holds 3.5–4.5%; Lucerna now has the second kind.
+**Was der Yardstick zeigt:**
+- **Der Sturm (Nov–Jan):** **10 von 62 Tagen** durchbrachen das Band — die schlimmsten drei erreichten **25.2 %, 23.2 % und 22.6 %**, und jeder dieser Tage liegt innerhalb weniger Tage eines Duplikat-Import-Datums aus Aufgabe 2. Die Prozesskarte und der Fehler-Zensus beschreiben *ein System*: Die Spikes sind die Skript-Ausfälle, nur in einer anderen Masseinheit.
+- **Post-Fix (ab 15. Feb):** **0 von 32 Tagen** über dem Band, der Mittelwert sank auf **4.69 %**, und die Streuung von Tag zu Tag fiel auf rund ein Drittel zusammen (σ 6.65pp → 2.33pp). Tiefer *und* stabil — eine 4 %, die täglich zwischen 2 % und 7 % schwankt, ist ein anderes, weniger vertrauenswürdiges Tier als eine 4 %, die zwischen 3.5 % und 4.5 % bleibt; Lucerna hat jetzt Letzteres.
 
-**The slide for the June board gate** — four statements, each honest about how well it is known:
+**Das Slide für das Juni-Gate des Verwaltungsrats** — vier Aussagen, jede ehrlich darüber, wie gut sie gesichert ist:
 
-1. **Has the process changed? Yes — proven.** Mean daily error rate 6.7% (storm) → 4.7% (post-fix); variability down to a third.
-2. **Is it stable? Yes — proven.** Zero of 32 post-fix days outside the October yardstick, versus 10 of 62 during the storm.
-3. **Is OTIF slipping (95.8 vs. 96.1)? Honestly: not answerable from two monthly points — and saying so is the finding.** Keller's own standard allowed exactly this answer. The mechanism to answer it properly already exists — Winter's weekly report, running since January; put those weeks through the same yardstick. *(The bonus document does precisely that.)*
-4. **The capacity decision? The stable ~4% process carries today's volume — but not next December's.** On the strategy's path that peak is ~1,520 orders/day against a two-shift ceiling of 1,200. Recommendation: the gate approves structural capacity (Doc 3's Option C), now sized on evidence — which is what was promised to the board in January.
+1. **Hat sich der Prozess verändert? Ja — bewiesen.** Durchschnittliche tägliche Fehlerrate 6.7 % (Sturm) → 4.7 % (Post-Fix); Variabilität auf ein Drittel gesunken.
+2. **Ist er stabil? Ja — bewiesen.** Null von 32 Post-Fix-Tagen ausserhalb des Oktober-Massstabs, verglichen mit 10 von 62 während des Sturms.
+3. **Rutscht OTIF ab (95.8 vs. 96.1)? Ehrlich gesagt: Aus zwei monatlichen Datenpunkten nicht beantwortbar — und genau das zu sagen, ist die Erkenntnis.** Kellers eigener Standard liess exakt diese Antwort zu. Der Mechanismus, um sie richtig zu beantworten, existiert bereits — Winters wöchentlicher Bericht, der seit Januar läuft; legen Sie diese Wochen durch denselben Yardstick. *(Das Bonus-Dokument tut genau das.)*
+4. **Die Kapazitätsentscheidung? Der stabile ~4%-Prozess trägt das heutige Volumen — aber nicht den nächsten Dezember.** Auf dem Pfad der Strategie liegt diese Spitze bei ~1'520 Bestellungen/Tag, während die Kapazitätsgrenze im Zweischichtbetrieb bei 1'200 liegt. Empfehlung: Das Gate bewilligt strukturelle Kapazität (Option C aus Doc 3), nun dimensioniert nach Faktenlage — was dem Verwaltungsrat im Januar auch versprochen wurde.
 
-Two things we know, one thing we honestly don't yet (with the fix named), and the decision the knowable things already support.
+Zwei Dinge, die wir wissen, eine Sache, die wir ehrlich gesagt noch nicht wissen (wobei der Fix benannt ist), und die Entscheidung, die bereits jetzt durch die bekannten Dinge gestützt wird.
 
 ---
 
-## Common pitfalls we observed (and why they matter)
+## Häufige Fallstricke, die wir beobachtet haben (und warum sie wichtig sind)
 
-1. **One grand average.** Computing a single mean over October–March buries the storm and the recovery in one number (~5%). Phases first, statistics second — the *story* of the series is that it has three chapters.
-2. **The wrong denominator.** Dividing weekday errors by weekday-*placed* orders quietly drops weekend demand from the denominator and inflates every daily rate. Orders placed Saturday ship Monday; the `workday_map` snippet exists because this trap catches professionals routinely.
-3. **Textbook limits on a real process.** Binomial formula limits declared even the *calm* period "out of control" — real processes carry more day-to-day character than the coin-flip model assumes. Build the band from the process's own observed behavior (the October wobble), not from a formula's idealized one.
-4. **Forcing an OTIF verdict.** Groups that answered "slipping" or "noise" from the two monthly points were both guessing — confidently. The disciplined answer was the uncomfortable one; it was also, as the bonus shows, the correct one.
-5. **Ranking dirt by row count.** 3,157 mojibake rows outnumber 51 agency-report rows; the 51 rows distorted a CHF 95k-per-month spending decision by a factor of 2.7. Weigh defects by the decisions they corrupt, not by the rows they occupy.
-6. **Stopping at "the number went down."** Level without stability is luck. The board slide's power is the *pair*: lower AND holding — that is what "under control" means, and it is the difference between a trend you report and a process you can promise.
+1. **Ein grosser Durchschnitt.** Berechnet man einen einzigen Mittelwert über Oktober–März, werden der Sturm und die Erholung in einer Zahl (~5 %) begraben. Phasen zuerst, Statistiken zweitens — die *Geschichte* der Serie ist, dass sie drei Kapitel hat.
+2. **Der falsche Nenner.** Teilt man Werktags-Fehler durch am Werktag *getätigte* Bestellungen, fällt die Wochenendnachfrage klammheimlich aus dem Nenner und bläht jede Tagesrate auf. Bestellungen, die am Samstag eingehen, werden am Montag versendet; das `workday_map`-Snippet existiert, weil diese Falle routinemässig Profis erwischt.
+3. **Lehrbuch-Grenzen auf einen realen Prozess anwenden.** Grenzen gemäss der Binomial-Formel erklärten selbst die *ruhige* Periode für "out of control" — reale Prozesse weisen mehr tagesabhängigen Charakter auf, als das Münzwurf-Modell annimmt. Bauen Sie das Band auf dem tatsächlich beobachteten Verhalten des Prozesses auf (dem Oktober-Wackeln), nicht auf dem idealisierten Verhalten einer Formel.
+4. **Ein OTIF-Urteil erzwingen.** Gruppen, die aus den zwei Monats-Datenpunkten "Rutscht ab" oder "Nur Rauschen" ablasen, haben beide geraten — mit Überzeugung. Die disziplinierte Antwort war die unbequeme; sie war auch, wie der Bonus zeigt, die richtige.
+5. **Den Schmutz nach Zeilenanzahl bewerten.** 3'157 Zeilen Zeichensalat übertreffen 51 Agentur-Bericht-Zeilen; diese 51 Zeilen verzerrten eine Ausgabenentscheidung von CHF 95k pro Monat um den Faktor 2.7. Gewichten Sie Defekte nach den Entscheidungen, die sie korrumpieren, nicht nach den Zeilen, die sie belegen.
+6. **Aufhören bei "Die Zahl ist gesunken".** Ein tieferes Niveau ohne Stabilität ist Glück. Die Stärke des Verwaltungsrat-Slides liegt im *Paar*: Tiefer UND stabil — das ist die Bedeutung von "unter Kontrolle", und es ist der Unterschied zwischen einem Trend, den Sie rapportieren, und einem Prozess, den Sie garantieren können.

@@ -1,54 +1,47 @@
-# Data & systems — the Lucerna Coffee AG sandbox
+# Daten & Systeme — die Lucerna Coffee AG Sandbox
 
-*Data landscape & export documentation. Period: November Y-1 – March Y1 (17 months of
-D2C operation). As of April Y1 — the export the CFO's BI sandbox received.*
+*Datenlandschaft & Exportdokumentation. Zeitraum: November Y-1 – März Y1 (17 Monate D2C-Betrieb). Stand April Y1 — der Export, den die BI-Sandbox der CFO erhielt.*
 
-> "One export per source system, exactly as the systems produced it. Nothing has been
-> cleaned, *so that we can finally see what is actually there.*" — A. Keller, CFO
+> "Ein Export pro Quellsystem, genau so, wie das System ihn produziert hat. Nichts wurde bereinigt, *damit wir endlich sehen können, was tatsächlich da ist.*" — A. Keller, CFO
 
-This page shows the **intended design** of the systems that feed the sandbox and of the export
-itself: how the source systems connect, and how the exported tables relate. It is the reference
-map for the tasks — the two diagrams below are ordinary Mermaid, rendered by GitHub directly.
+Diese Seite zeigt das **beabsichtigte Design** der Systeme, welche die Sandbox füttern, und des Exports selbst: wie die Quellsysteme verbunden sind und wie die exportierten Tabellen in Beziehung stehen. Es ist die Referenzkarte für die Aufgaben — die beiden Diagramme unten sind gewöhnliches Mermaid, direkt von GitHub gerendert.
 
-## System landscape and data flows (as of April Y1)
+## Systemlandschaft und Datenflüsse (Stand April Y1)
 
-Solid boxes are source-system exports; dashed boxes are people / manual channels. Every arrow is
-a documented interface.
+Durchgezogene Boxen sind Quellsystem-Exporte; gestrichelte Boxen sind Personen / manuelle Kanäle. Jeder Pfeil ist eine dokumentierte Schnittstelle.
 
 ```mermaid
 flowchart LR
-  n_shopcloud["<b>ShopCloud</b><br/><i>Webshop platform (SaaS)</i>"]:::system
+  n_shopcloud["<b>ShopCloud</b><br/><i>Webshop-Plattform (SaaS)</i>"]:::system
   n_promera_erp["<b>proMERA-ERP</b><br/><i>ERP (on-premise)</i>"]:::system
-  n_subflow_billing["<b>SubFlow-Billing</b><br/><i>Subscription / recurring billing (SaaS)</i>"]:::system
-  n_packing_floor["Packing floor"]:::actor
-  n_paysettle["<b>PaySettle</b><br/><i>Payment service provider</i>"]:::system
-  n_finance_mailbox["Finance mailbox"]:::actor
-  n_agency_dashboards_3["Agency dashboards (3)"]:::actor
+  n_subflow_billing["<b>SubFlow-Billing</b><br/><i>Abo- / wiederkehrende Abrechnung (SaaS)</i>"]:::system
+  n_packing_floor["Abpackstation"]:::actor
+  n_paysettle["<b>PaySettle</b><br/><i>Payment Service Provider</i>"]:::system
+  n_finance_mailbox["Finanz-Postfach"]:::actor
+  n_agency_dashboards_3["Agentur-Dashboards (3)"]:::actor
   n_marketing["Marketing"]:::actor
   n_controlling["Controlling"]:::actor
   n_d_furrer_controlling["D. Furrer (Controlling)"]:::actor
   n_sales_b2b_p_winter["Sales B2B (P. Winter)"]:::actor
 
-  n_shopcloud -->|"Nightly import script"| n_promera_erp
-  n_subflow_billing -->|"Renewal → order webhook"| n_shopcloud
-  n_promera_erp -->|"Pick lists"| n_packing_floor
-  n_shopcloud -->|"Web checkout payments"| n_paysettle
-  n_subflow_billing -->|"Recurring billing"| n_paysettle
-  n_paysettle -->|"Daily settlement files"| n_finance_mailbox
-  n_agency_dashboards_3 -->|"Monthly performance reports"| n_marketing
-  n_packing_floor -->|"Packing error log"| n_controlling
-  n_d_furrer_controlling -->|"Customer mapping file"| n_controlling
-  n_sales_b2b_p_winter -->|"Weekly OTIF report (e-mail)"| n_controlling
+  n_shopcloud -->|"Nächtliches Import-Skript"| n_promera_erp
+  n_subflow_billing -->|"Erneuerung → Bestell-Webhook"| n_shopcloud
+  n_promera_erp -->|"Picklisten"| n_packing_floor
+  n_shopcloud -->|"Web-Checkout-Zahlungen"| n_paysettle
+  n_subflow_billing -->|"Wiederkehrende Abrechnungen"| n_paysettle
+  n_paysettle -->|"Tägliche Abrechnungsdateien"| n_finance_mailbox
+  n_agency_dashboards_3 -->|"Monatliche Performance-Berichte"| n_marketing
+  n_packing_floor -->|"Abpack-Fehlerprotokoll"| n_controlling
+  n_d_furrer_controlling -->|"Kunden-Mapping-Datei"| n_controlling
+  n_sales_b2b_p_winter -->|"Wöchentlicher OTIF-Bericht (E-Mail)"| n_controlling
 
   classDef system fill:#eff4ff,stroke:#2563eb,stroke-width:1.5px,color:#1f2937;
   classDef actor fill:#fafafa,stroke:#52525b,stroke-width:1.3px,stroke-dasharray:4 3,color:#1f2937;
 ```
 
-## ER model of the sandbox export (intended design)
+## ER-Modell des Sandbox-Exports (beabsichtigtes Design)
 
-Each entity is an exported table; attributes show type and key role. Solid relationships (`--`)
-are exported key relations; dashed relationships (`..`) are references by convention — free-text
-or best-effort links (`~FK`) that are not guaranteed to resolve.
+Jede Entität ist eine exportierte Tabelle; Attribute zeigen Typ und Schlüsselrolle. Durchgezogene Beziehungen (`--`) sind exportierte Schlüsselrelationen; gestrichelte Beziehungen (`..`) sind Referenzen per Konvention — Freitext- oder Best-Effort-Links (`~FK`), bei denen nicht garantiert ist, dass sie aufgelöst werden können.
 
 ```mermaid
 erDiagram
@@ -192,388 +185,352 @@ erDiagram
 
 ---
 
-*Note: e-mail is the only customer attribute shared across ShopCloud, SubFlow-Billing, and the ERP.*
+*Hinweis: E-Mail ist das einzige Kundenattribut, das ShopCloud, SubFlow-Billing und das ERP gemeinsam haben.*
 
-## Table catalog
+## Tabellenkatalog
 
-Eighteen tables — one per exported object, plus Winter's e-mailed OTIF series (flagged in its
-own section below) — in the order of the ER model above. Row counts are those of the April
-Y1 export. Under **Keys**, PK marks the primary key, FK an exported key
-relation, and ~FK a reference by convention — a free-text or best-effort link that is not
-guaranteed to resolve (the dashed relationships in the diagram).
+Achtzehn Tabellen — eine pro exportiertem Objekt, plus Winters per E-Mail gesendete OTIF-Serie (in einem eigenen Abschnitt unten markiert) — in der Reihenfolge des obigen ER-Modells. Die Zeilenanzahl entspricht der des Exports vom April Y1. Unter **Keys** markiert PK den Primärschlüssel, FK eine exportierte Schlüsselbeziehung und ~FK eine Referenz per Konvention — einen Freitext- oder Best-Effort-Link, bei dem nicht garantiert ist, dass er aufgelöst werden kann (die gestrichelten Beziehungen im Diagramm).
 
 ### shopcloud_customers
 
-ShopCloud's customer master export: every webshop account ever registered, whether or not it
-ever ordered.
+ShopClouds Kundenstamm-Export: jedes jemals registrierte Webshop-Konto, unabhängig davon, ob jemals bestellt wurde.
 
-- **Grain:** one row per webshop customer account
-- **Keys:** PK `customer_id`; no foreign keys
-- **Rows:** 49,083
+- **Körnung (Grain):** eine Zeile pro Webshop-Kundenkonto
+- **Schlüssel:** PK `customer_id`; keine Fremdschlüssel
+- **Zeilen:** 49'083
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `customer_id` | VARCHAR | ShopCloud customer ID (`CUST-#####`). |
-| `email` | VARCHAR | Account e-mail address, as entered by the customer at registration. The only attribute shared with the other customer masters; spellings vary in the wild (letter case, stray whitespace, `+alias` addresses), so e-mail matches across systems are best-effort. |
-| `created_at` | DATE | Date the account was created. |
-| `country` | VARCHAR | Customer country (D2C ships CH only). |
+| `customer_id` | VARCHAR | ShopCloud Kunden-ID (`CUST-#####`). |
+| `email` | VARCHAR | Konto-E-Mail-Adresse, wie vom Kunden bei der Registrierung eingegeben. Das einzige Attribut, das mit den anderen Kundenstämmen geteilt wird; Schreibweisen variieren in der Praxis (Gross-/Kleinschreibung, überflüssige Leerzeichen, `+alias` Adressen), sodass E-Mail-Abgleiche über Systeme hinweg Best-Effort sind. |
+| `created_at` | DATE | Datum der Kontoerstellung. |
+| `country` | VARCHAR | Land des Kunden (D2C liefert nur CH). |
 
 ### shopcloud_orders
 
-ShopCloud's order header export. Since the order-model consolidation, ShopCloud holds
-EVERY order: web checkout orders and the orders SubFlow-Billing creates for paid subscription
-renewals — `order_channel` tells them apart.
+ShopClouds Bestellkopf-Export. Seit der Konsolidierung des Bestellmodells hält ShopCloud JEDE Bestellung: Web-Checkout-Bestellungen und die Bestellungen, die SubFlow-Billing für bezahlte Abo-Erneuerungen erstellt — `order_channel` unterscheidet sie.
 
-- **Grain:** one row per order (all channels, all statuses)
-- **Keys:** PK `sc_order_id`; FK `customer_id` → `shopcloud_customers`
-- **Rows:** 172,115
+- **Körnung (Grain):** eine Zeile pro Bestellung (alle Kanäle, alle Status)
+- **Schlüssel:** PK `sc_order_id`; FK `customer_id` → `shopcloud_customers`
+- **Zeilen:** 172'115
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `sc_order_id` | VARCHAR | ShopCloud order ID (`SC-######`). |
-| `customer_id` | VARCHAR | Ordering customer (ShopCloud account). |
-| `order_ts` | TIMESTAMP | Order timestamp (when the order was placed in the shop). |
-| `order_channel` | VARCHAR | `web` = checkout order · `subscription` = order created by SubFlow-Billing for a paid renewal. |
-| `status` | VARCHAR | `placed` = confirmed for fulfillment · `payment_failed` · `cancelled` · `test` (internal). Only `placed` orders proceed to fulfillment; the other statuses remain in the export. |
-| `gross_amount_chf` | DOUBLE | Gross order value in CHF at order time — before refunds, and present for non-shipped statuses too. |
+| `sc_order_id` | VARCHAR | ShopCloud Bestell-ID (`SC-######`). |
+| `customer_id` | VARCHAR | Bestellender Kunde (ShopCloud-Konto). |
+| `order_ts` | TIMESTAMP | Bestellzeitstempel (als die Bestellung im Shop getätigt wurde). |
+| `order_channel` | VARCHAR | `web` = Checkout-Bestellung · `subscription` = durch SubFlow-Billing für eine bezahlte Erneuerung erstellte Bestellung. |
+| `status` | VARCHAR | `placed` = fürs Fulfillment bestätigt · `payment_failed` · `cancelled` · `test` (intern). Nur `placed`-Bestellungen gehen ins Fulfillment; die anderen Status bleiben im Export. |
+| `gross_amount_chf` | DOUBLE | Brutto-Bestellwert in CHF zum Zeitpunkt der Bestellung — vor Erstattungen, und auch für nicht-versendete Status vorhanden. |
 
 ### shopcloud_order_items
 
-Order lines as sold in the shop. Lines carry webshop SKUs — a bundle appears as ONE line here,
-while the ERP works in component articles.
+Bestellpositionen, wie im Shop verkauft. Positionen tragen Webshop-SKUs — ein Bundle erscheint hier als EINE Zeile, während das ERP mit Komponentenartikeln arbeitet.
 
-- **Grain:** one row per order line
-- **Keys:** PK `sc_order_id` + `line_no`; FK `sc_order_id` → `shopcloud_orders`; FK `webshop_sku` → `webshop_skus`
-- **Rows:** 194,906
+- **Körnung (Grain):** eine Zeile pro Bestellposition
+- **Schlüssel:** PK `sc_order_id` + `line_no`; FK `sc_order_id` → `shopcloud_orders`; FK `webshop_sku` → `webshop_skus`
+- **Zeilen:** 194'906
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `sc_order_id` | VARCHAR | Order this line belongs to. |
-| `line_no` | BIGINT | Line number within the order. |
-| `webshop_sku` | VARCHAR | Webshop SKU as sold (products and bundles). |
-| `qty` | BIGINT | Quantity ordered. |
-| `unit_price_chf` | DOUBLE | Unit price in CHF as charged in the shop. |
+| `sc_order_id` | VARCHAR | Bestellung, zu der diese Zeile gehört. |
+| `line_no` | BIGINT | Positionsnummer innerhalb der Bestellung. |
+| `webshop_sku` | VARCHAR | Webshop-SKU wie verkauft (Produkte und Bundles). |
+| `qty` | BIGINT | Bestellte Menge. |
+| `unit_price_chf` | DOUBLE | Stückpreis in CHF, wie im Shop berechnet. |
 
 ### webshop_skus
 
-The shop's sales catalog. Bundles are marketing articles that physically consist of ERP
-articles.
+Der Verkaufskatalog des Shops. Bundles sind Marketingartikel, die physisch aus ERP-Artikeln bestehen.
 
-- **Grain:** one row per webshop SKU
-- **Keys:** PK `webshop_sku`; no foreign keys
-- **Rows:** 18
+- **Körnung (Grain):** eine Zeile pro Webshop-SKU
+- **Schlüssel:** PK `webshop_sku`; keine Fremdschlüssel
+- **Zeilen:** 18
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `webshop_sku` | VARCHAR | Webshop SKU code (`WS-…`). |
-| `name` | VARCHAR | Product name as shown in the shop. |
-| `is_bundle` | BOOLEAN | `true` = bundle/set that must be exploded into ERP articles for fulfillment. |
+| `webshop_sku` | VARCHAR | Webshop SKU-Code (`WS-…`). |
+| `name` | VARCHAR | Produktname, wie er im Shop angezeigt wird. |
+| `is_bundle` | BOOLEAN | `true` = Bundle/Set, das fürs Fulfillment in ERP-Artikel aufgelöst werden muss. |
 
 ### webshop_bundle_components
 
-The translation table the nightly import uses to explode bundles into ERP article lines.
-Maintained by hand; component rows exist only where they were set up when a bundle went live,
-and the list has historically lagged bundle launches — gaps were possible before the new-SKU
-go-live checklist took effect (in force from 1 February Y1, part of the January Y1
-stabilization program). A bundle without
-component rows here cannot be translated at import time.
+Die Übersetzungstabelle, die der nächtliche Import verwendet, um Bundles in ERP-Artikelzeilen aufzulösen. Wird manuell gepflegt; Komponentenzeilen existieren nur dort, wo sie eingerichtet wurden, als ein Bundle live ging, und die Liste hing in der Vergangenheit den Bundle-Launches hinterher — Lücken waren möglich, bevor die Go-Live-Checkliste für neue SKUs in Kraft trat (gültig ab 1. Februar Y1, Teil des Stabilisierungsprogramms vom Januar Y1). Ein Bundle ohne Komponentenzeilen hier kann beim Import nicht übersetzt werden.
 
-- **Grain:** one row per (bundle, component article)
-- **Keys:** PK `webshop_sku` + `art_no`; FK `webshop_sku` → `webshop_skus`; FK `art_no` → `erp_articles`
-- **Rows:** 11
+- **Körnung (Grain):** eine Zeile pro (Bundle, Komponentenartikel)
+- **Schlüssel:** PK `webshop_sku` + `art_no`; FK `webshop_sku` → `webshop_skus`; FK `art_no` → `erp_articles`
+- **Zeilen:** 11
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `webshop_sku` | VARCHAR | Bundle SKU in the webshop. |
-| `art_no` | VARCHAR | ERP article that is part of the bundle. |
-| `qty` | BIGINT | Component quantity per one bundle. |
+| `webshop_sku` | VARCHAR | Bundle-SKU im Webshop. |
+| `art_no` | VARCHAR | ERP-Artikel, der Teil des Bundles ist. |
+| `qty` | BIGINT | Komponentenmenge pro ein Bundle. |
 
 ### subflow_customers
 
-SubFlow-Billing's own customer master — there is no shared key with ShopCloud or the ERP;
-e-mail is the only common attribute.
+Der eigene Kundenstamm von SubFlow-Billing — es gibt keinen gemeinsamen Schlüssel mit ShopCloud oder dem ERP; E-Mail ist das einzige gemeinsame Attribut.
 
-- **Grain:** one row per SubFlow customer
-- **Keys:** PK `sf_customer_id`; no foreign keys
-- **Rows:** 16,141
+- **Körnung (Grain):** eine Zeile pro SubFlow-Kunde
+- **Schlüssel:** PK `sf_customer_id`; keine Fremdschlüssel
+- **Zeilen:** 16'141
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `sf_customer_id` | VARCHAR | SubFlow customer ID (`SF-#####`). |
-| `email` | VARCHAR | Customer e-mail address as registered in SubFlow — subject to the same spelling variation as any hand-entered address. |
-| `created_at` | DATE | Date the SubFlow customer record was created. |
+| `sf_customer_id` | VARCHAR | SubFlow Kunden-ID (`SF-#####`). |
+| `email` | VARCHAR | Kunden-E-Mail-Adresse wie in SubFlow registriert — unterliegt denselben Schreibvariationen wie jede manuell eingegebene Adresse. |
+| `created_at` | DATE | Datum, an dem der SubFlow-Kundendatensatz erstellt wurde. |
 
 ### subflow_subscriptions
 
-SubFlow-Billing's subscription master. Two plans: 2W (delivery every two weeks, CHF 21.90)
-and 4W (every four weeks, CHF 29.90).
+Der Abo-Stamm von SubFlow-Billing. Zwei Pläne: 2W (Lieferung alle zwei Wochen, CHF 21.90) und 4W (alle vier Wochen, CHF 29.90).
 
-- **Grain:** one row per subscription
-- **Keys:** PK `sub_id`; FK `sf_customer_id` → `subflow_customers`
-- **Rows:** 16,141
+- **Körnung (Grain):** eine Zeile pro Abonnement
+- **Schlüssel:** PK `sub_id`; FK `sf_customer_id` → `subflow_customers`
+- **Zeilen:** 16'141
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `sub_id` | VARCHAR | Subscription ID (`SUB-####`). |
-| `sf_customer_id` | VARCHAR | Subscribing customer (SubFlow master). |
-| `plan` | VARCHAR | Billing/delivery cadence: `2W` or `4W`. |
-| `price_chf` | DOUBLE | Recurring price in CHF per delivery. |
-| `start_date` | DATE | Subscription start date. |
-| `cancelled_date` | DATE | Cancellation date; empty while the subscription is active. |
+| `sub_id` | VARCHAR | Abo-ID (`SUB-####`). |
+| `sf_customer_id` | VARCHAR | Abonnierender Kunde (SubFlow-Stamm). |
+| `plan` | VARCHAR | Abrechnungs-/Lieferzyklus: `2W` oder `4W`. |
+| `price_chf` | DOUBLE | Wiederkehrender Preis in CHF pro Lieferung. |
+| `start_date` | DATE | Startdatum des Abos. |
+| `cancelled_date` | DATE | Kündigungsdatum; leer, solange das Abo aktiv ist. |
 
 ### subflow_renewals
 
-SubFlow-Billing's renewal billing export. Each PAID renewal triggers the webhook that creates
-the fulfillment order in ShopCloud; the resulting order ID is not exported here — nor anywhere
-else.
+Der Abrechnungsexport für Erneuerungen von SubFlow-Billing. Jede BEZAHLTE Erneuerung löst den Webhook aus, der die Fulfillment-Bestellung in ShopCloud anlegt; die resultierende Bestell-ID wird hier nicht exportiert — und auch nirgendwo sonst.
 
-- **Grain:** one row per renewal billing attempt cycle
-- **Keys:** PK `renewal_id`; FK `sub_id` → `subflow_subscriptions`
-- **Rows:** 118,927
+- **Körnung (Grain):** eine Zeile pro Zyklus eines Abrechnungsversuchs für eine Erneuerung
+- **Schlüssel:** PK `renewal_id`; FK `sub_id` → `subflow_subscriptions`
+- **Zeilen:** 118'927
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `renewal_id` | VARCHAR | Renewal ID (`REN-######`) — also the reference PaySettle carries for subscription charges. |
-| `sub_id` | VARCHAR | Subscription being renewed. |
-| `billing_ts` | DATE | Billing date of this renewal. |
-| `amount_chf` | DOUBLE | Billed amount in CHF. |
-| `status` | VARCHAR | `paid` · `failed` (dunning exhausted) · `retry_paid` (paid after retry). |
+| `renewal_id` | VARCHAR | Erneuerungs-ID (`REN-######`) — auch die Referenz, die PaySettle für Abo-Belastungen führt. |
+| `sub_id` | VARCHAR | Abonnement, das erneuert wird. |
+| `billing_ts` | DATE | Abrechnungsdatum dieser Erneuerung. |
+| `amount_chf` | DOUBLE | Abgerechneter Betrag in CHF. |
+| `status` | VARCHAR | `paid` · `failed` (Mahnprozess ausgeschöpft) · `retry_paid` (bezahlt nach Wiederholung). |
 
 ### erp_articles
 
-proMERA-ERP's fulfillment-relevant article master (roastery products; German-language names).
+Der fulfillment-relevante Artikelstamm von proMERA-ERP (Rösterei-Produkte; deutschsprachige Namen).
 
-- **Grain:** one row per ERP article
-- **Keys:** PK `art_no`; no foreign keys
-- **Rows:** 14
+- **Körnung (Grain):** eine Zeile pro ERP-Artikel
+- **Schlüssel:** PK `art_no`; keine Fremdschlüssel
+- **Zeilen:** 14
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `art_no` | VARCHAR | ERP article number. |
-| `name` | VARCHAR | Article name (German). |
-| `pack_size_g` | BIGINT | Pack size in grams. |
+| `art_no` | VARCHAR | ERP-Artikelnummer. |
+| `name` | VARCHAR | Artikelname (Deutsch). |
+| `pack_size_g` | BIGINT | Packungsgrösse in Gramm. |
 
 ### erp_customers
 
-proMERA-ERP's customer records — written by the nightly import for D2C customers (plus the
-wholesale accounts), with name and address exactly as the import stored them. Values containing
-umlauts may appear garbled (e.g. `Ã¤` where `ä` was meant) — a long-standing artifact of the
-import path.
+Die Kundendatensätze von proMERA-ERP — geschrieben vom nächtlichen Import für D2C-Kunden (plus die Grosshandelskonten), mit Namen und Adresse genau so, wie der Import sie gespeichert hat. Werte, die Umlaute enthalten, können verstümmelt erscheinen (z. B. `Ã¤` wo `ä` gemeint war) — ein langjähriges Artefakt des Importpfads.
 
-- **Grain:** one row per ERP customer record
-- **Keys:** PK `customer_no`; no foreign keys
-- **Rows:** 34,677
+- **Körnung (Grain):** eine Zeile pro ERP-Kundendatensatz
+- **Schlüssel:** PK `customer_no`; keine Fremdschlüssel
+- **Zeilen:** 34'677
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `customer_no` | VARCHAR | ERP customer number (`K-####`). |
-| `name` | VARCHAR | Customer name as stored in the ERP; umlauts may be garbled. |
-| `street` | VARCHAR | Street and house number; umlauts may be garbled. |
-| `city` | VARCHAR | City; umlauts may be garbled. |
+| `customer_no` | VARCHAR | ERP-Kundennummer (`K-####`). |
+| `name` | VARCHAR | Kundenname, wie im ERP gespeichert; Umlaute können verstümmelt sein. |
+| `street` | VARCHAR | Strasse und Hausnummer; Umlaute können verstümmelt sein. |
+| `city` | VARCHAR | Stadt; Umlaute können verstümmelt sein. |
 
 ### erp_orders
 
-proMERA-ERP's order header export: everything the nightly script ever wrote, as-is. The packing
-floor picks from these orders. A night that failed part-way is re-run manually the next
-morning, and the export contains whatever rows resulted, exactly as written — `import_ts`
-records when the script wrote each row.
+Der Bestellkopf-Export von proMERA-ERP: Alles, was das nächtliche Skript je geschrieben hat, so wie es ist. Die Abpackstation kommissioniert von diesen Bestellungen. Eine Nacht, die auf halbem Weg abgebrochen ist, wird am nächsten Morgen manuell neu gestartet, und der Export enthält alle Zeilen, die daraus resultierten, genau so, wie sie geschrieben wurden — `import_ts` zeichnet auf, wann das Skript jede Zeile geschrieben hat.
 
-- **Grain:** one row per ERP order (as written by the import)
-- **Keys:** PK `erp_order_no`; FK `customer_no` → `erp_customers`; ~FK `source_ref` → `shopcloud_orders` (by convention)
-- **Rows:** 145,368
+- **Körnung (Grain):** eine Zeile pro ERP-Bestellung (wie vom Import geschrieben)
+- **Schlüssel:** PK `erp_order_no`; FK `customer_no` → `erp_customers`; ~FK `source_ref` → `shopcloud_orders` (per Konvention)
+- **Zeilen:** 145'368
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `erp_order_no` | VARCHAR | ERP order number (`EA-######`). |
-| `source_ref` | VARCHAR | Reference to the originating shop transaction (`SC-…` or `REN-…`) when the import provided one; empty otherwise. |
-| `customer_no` | VARCHAR | ERP customer the order is booked to. |
-| `order_date` | DATE | Order date carried over from the source. |
-| `import_ts` | TIMESTAMP | Timestamp when the nightly script wrote the row. |
+| `erp_order_no` | VARCHAR | ERP-Bestellnummer (`EA-######`). |
+| `source_ref` | VARCHAR | Referenz zur auslösenden Shop-Transaktion (`SC-…` oder `REN-…`), wenn der Import eine lieferte; sonst leer. |
+| `customer_no` | VARCHAR | ERP-Kunde, auf den die Bestellung gebucht ist. |
+| `order_date` | DATE | Bestelldatum, aus der Quelle übernommen. |
+| `import_ts` | TIMESTAMP | Zeitstempel, wann das nächtliche Skript die Zeile geschrieben hat. |
 
 ### erp_order_items
 
-What the packing floor actually picks: article lines produced by the import's bundle explosion.
+Was die Abpackstation tatsächlich kommissioniert: Artikelzeilen, die durch die Bundle-Auflösung des Imports generiert wurden.
 
-- **Grain:** one row per ERP order line (pick position)
-- **Keys:** PK `erp_order_no` + `pos`; FK `erp_order_no` → `erp_orders`; FK `art_no` → `erp_articles`
-- **Rows:** 175,455
+- **Körnung (Grain):** eine Zeile pro ERP-Bestellposition (Pick-Position)
+- **Schlüssel:** PK `erp_order_no` + `pos`; FK `erp_order_no` → `erp_orders`; FK `art_no` → `erp_articles`
+- **Zeilen:** 175'455
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `erp_order_no` | VARCHAR | ERP order this line belongs to. |
-| `pos` | BIGINT | Position number within the order. |
-| `art_no` | VARCHAR | ERP article to pick. Where the import had no component mapping for a webshop SKU at import time, the untranslated SKU string was written through — such values do not join to `erp_articles`. |
-| `qty` | BIGINT | Quantity to pick. |
+| `erp_order_no` | VARCHAR | ERP-Bestellung, zu der diese Zeile gehört. |
+| `pos` | BIGINT | Positionsnummer innerhalb der Bestellung. |
+| `art_no` | VARCHAR | Zu kommissionierender ERP-Artikel. Wo der Import zum Importzeitpunkt kein Komponenten-Mapping für eine Webshop-SKU hatte, wurde der unübersetzte SKU-String eins-zu-eins durchgeschrieben — solche Werte lassen sich nicht mit `erp_articles` verbinden. |
+| `qty` | BIGINT | Zu kommissionierende Menge. |
 
 ### paysettle_transactions
 
-The concatenation of all daily settlement files from the Finance mailbox. Amounts are signed
-(refunds, chargebacks and fees negative). Settlement lags the transaction by two to five
-business days — including across month boundaries.
+Die Zusammenführung aller täglichen Abrechnungsdateien aus dem Finanz-Postfach. Beträge sind mit Vorzeichen versehen (Rückerstattungen, Chargebacks und Gebühren negativ). Die Abrechnung ("Settlement") verzögert sich gegenüber der Transaktion um zwei bis fünf Geschäftstage — auch über Monatsgrenzen hinweg.
 
-- **Grain:** one row per settlement transaction
-- **Keys:** PK `txn_id`; ~FK `reference` → `shopcloud_orders` and → `subflow_renewals` (free text, by convention)
-- **Rows:** 295,625
+- **Körnung (Grain):** eine Zeile pro abgerechneter Transaktion
+- **Schlüssel:** PK `txn_id`; ~FK `reference` → `shopcloud_orders` und → `subflow_renewals` (Freitext, per Konvention)
+- **Zeilen:** 295'625
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `txn_id` | VARCHAR | PaySettle transaction ID (`TXN-########`). |
-| `file_name` | VARCHAR | Source settlement file (`settlement_YYYYMMDD.csv`) the row came from. |
-| `txn_ts` | TIMESTAMP | Transaction timestamp (payment event). |
-| `settle_date` | TIMESTAMP | Date the money settled to the Lucerna account — typically two to five business days after `txn_ts`. |
-| `type` | VARCHAR | `charge` · `refund` · `chargeback` · `fee` (PaySettle's processing fee). |
-| `amount_chf` | DOUBLE | Signed amount in CHF. |
-| `reference` | VARCHAR | Free-text reference to the paid object: `SC-…` (web order) or `REN-…` (renewal). The format varies, and a small share of references does not resolve cleanly. |
+| `txn_id` | VARCHAR | PaySettle Transaktions-ID (`TXN-########`). |
+| `file_name` | VARCHAR | Ursprüngliche Abrechnungsdatei (`settlement_YYYYMMDD.csv`), aus der die Zeile stammt. |
+| `txn_ts` | TIMESTAMP | Transaktions-Zeitstempel (Zahlungsereignis). |
+| `settle_date` | TIMESTAMP | Datum, an dem das Geld auf dem Lucerna-Konto abgerechnet wurde — typischerweise zwei bis fünf Geschäftstage nach `txn_ts`. |
+| `type` | VARCHAR | `charge` · `refund` · `chargeback` · `fee` (die Bearbeitungsgebühr von PaySettle). |
+| `amount_chf` | DOUBLE | Betrag in CHF mit Vorzeichen. |
+| `reference` | VARCHAR | Freitext-Referenz zum bezahlten Objekt: `SC-…` (Web-Bestellung) oder `REN-…` (Erneuerung). Das Format variiert, und ein kleiner Teil der Referenzen lässt sich nicht sauber auflösen. |
 
 ### agency_reports
 
-The three agencies' monthly performance figures, re-typed by Marketing from PDF/XLSX reports
-into one table. All performance figures are the agencies' own numbers, each on its own
-attribution basis.
+Die monatlichen Leistungszahlen der drei Agenturen, vom Marketing aus PDF-/XLSX-Berichten in eine einzige Tabelle abgetippt. Alle Leistungszahlen sind die eigenen Zahlen der Agenturen, jede auf ihrer eigenen Attributionsbasis.
 
-- **Grain:** one row per (month, agency)
-- **Keys:** PK `month` + `agency`; no foreign keys
-- **Rows:** 51
+- **Körnung (Grain):** eine Zeile pro (Monat, Agentur)
+- **Schlüssel:** PK `month` + `agency`; keine Fremdschlüssel
+- **Zeilen:** 51
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `month` | VARCHAR | Reporting month (`YYYY-MM`). |
+| `month` | VARCHAR | Berichtsmonat (`YYYY-MM`). |
 | `agency` | VARCHAR | `search` · `social` · `video_affiliate`. |
-| `spend_chf` | DOUBLE | Media spend in CHF, per the agency. |
-| `reported_conversions` | BIGINT | Conversions the agency attributes to its channel. |
-| `reported_attributed_revenue_chf` | DOUBLE | Revenue the agency attributes to its channel, per its own attribution window. Windows overlap across agencies, so figures attributed by different agencies to the same period are not additive. |
-| `attribution_basis` | VARCHAR | The agency's stated attribution basis (e.g. last-click, view-through). |
+| `spend_chf` | DOUBLE | Media-Spend in CHF, gemäss der Agentur. |
+| `reported_conversions` | BIGINT | Conversions, welche die Agentur ihrem Kanal zuschreibt. |
+| `reported_attributed_revenue_chf` | DOUBLE | Umsatz, den die Agentur ihrem Kanal gemäss ihrem eigenen Attributionsfenster zuschreibt. Die Fenster der verschiedenen Agenturen überschneiden sich, sodass Umsätze, die von verschiedenen Agenturen für dieselbe Periode zugeordnet werden, nicht addierbar sind. |
+| `attribution_basis` | VARCHAR | Die angegebene Attributionsbasis der Agentur (z. B. Last-Click, View-Through). |
 
 ### packing_error_log
 
-The packing team's incident log. Digital from 1 October Y0; before that a paper sheet that
-was never digitized, so the exported history simply starts there. Incidents can surface at
-packing, at the carrier, or via the customer.
+Das Vorfallprotokoll des Abpack-Teams. Digital ab 1. Oktober Y0; davor ein Papierbogen, der nie digitalisiert wurde, sodass die exportierte Historie einfach dort beginnt. Vorfälle können beim Packen, beim Transporteur oder über den Kunden auftauchen.
 
-- **Grain:** one row per detected error incident
-- **Keys:** PK `error_id`; ~FK `erp_order_no` → `erp_orders` (by convention; empty for incidents without an ERP order)
-- **Rows:** 4,406
+- **Körnung (Grain):** eine Zeile pro entdecktem Fehlervorfall
+- **Schlüssel:** PK `error_id`; ~FK `erp_order_no` → `erp_orders` (per Konvention; leer für Vorfälle ohne ERP-Bestellung)
+- **Zeilen:** 4'406
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `error_id` | VARCHAR | Incident ID. |
-| `error_date` | DATE | Date the error was detected. |
-| `erp_order_no` | VARCHAR | Affected ERP order; empty for incidents without one (e.g. a shipment that should exist but does not). |
-| `category` | VARCHAR | Error category (five standard categories, e.g. wrong item picked, address/label error). |
-| `detected_by` | VARCHAR | Who detected it: `packing` · `carrier` · `customer`. |
+| `error_id` | VARCHAR | Vorfall-ID. |
+| `error_date` | DATE | Datum, an dem der Fehler entdeckt wurde. |
+| `erp_order_no` | VARCHAR | Betroffene ERP-Bestellung; leer für Vorfälle ohne eine solche (z. B. eine Lieferung, die existieren sollte, es aber nicht tut). |
+| `category` | VARCHAR | Fehlerkategorie (fünf Standardkategorien, z. B. falscher Artikel kommissioniert, Adress-/Etikettenfehler). |
+| `detected_by` | VARCHAR | Wer den Fehler entdeckt hat: `packing` · `carrier` · `customer`. |
 
 ### complaints
 
-Customer-service complaint records across channels.
+Beschwerde-Datensätze des Kundendienstes über alle Kanäle.
 
-- **Grain:** one row per customer complaint
-- **Keys:** PK `complaint_id`; ~FK `sc_order_id` → `shopcloud_orders` (by convention; filled only when the customer could name an order)
-- **Rows:** 2,168
+- **Körnung (Grain):** eine Zeile pro Kundenreklamation
+- **Schlüssel:** PK `complaint_id`; ~FK `sc_order_id` → `shopcloud_orders` (per Konvention; nur ausgefüllt, wenn der Kunde eine Bestellung nennen konnte)
+- **Zeilen:** 2'168
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `complaint_id` | VARCHAR | Complaint ID. |
-| `received_date` | DATE | Date the complaint was received. |
-| `sc_order_id` | VARCHAR | Related webshop order, when the customer could name one; empty otherwise. |
-| `channel` | VARCHAR | How the complaint arrived (e.g. email, phone). |
-| `category` | VARCHAR | Complaint category. |
+| `complaint_id` | VARCHAR | Beschwerde-ID. |
+| `received_date` | DATE | Datum des Beschwerdeeingangs. |
+| `sc_order_id` | VARCHAR | Zugehörige Webshop-Bestellung, sofern der Kunde eine nennen konnte; sonst leer. |
+| `channel` | VARCHAR | Wie die Beschwerde ankam (z. B. E-Mail, Telefon). |
+| `category` | VARCHAR | Beschwerdekategorie. |
 
 ### manual_customer_map
 
-Daniel Furrer's personal working file linking the three customer ID schemes, maintained by hand
-"since about February Y0, because something kept not adding up". Best-effort and partial, not
-authoritative: not every customer is mapped, and a link is only as good as the stated
-confidence.
+Daniel Furrers persönliche Arbeitsdatei, welche die drei Kunden-ID-Schemata (`SF-…` ↔ `CUST-…` ↔ `K-…`) verknüpft, manuell gepflegt "seit etwa Februar Y0, weil etwas immer wieder nicht aufging". Best-Effort und teilweise, nicht massgeblich: Nicht jeder Kunde ist abgebildet, und ein Link ist nur so gut wie die angegebene Konfidenz.
 
-- **Grain:** one row per mapped customer (best-effort)
-- **Keys:** PK `sf_customer_id`; FK `sf_customer_id` → `subflow_customers`; ~FK `customer_id` → `shopcloud_customers`; ~FK `customer_no` → `erp_customers`
-- **Rows:** 11,298
+- **Körnung (Grain):** eine Zeile pro verknüpftem Kunden (Best-Effort)
+- **Schlüssel:** PK `sf_customer_id`; FK `sf_customer_id` → `subflow_customers`; ~FK `customer_id` → `shopcloud_customers`; ~FK `customer_no` → `erp_customers`
+- **Zeilen:** 11'298
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `sf_customer_id` | VARCHAR | SubFlow customer. |
-| `customer_id` | VARCHAR | Matching ShopCloud customer, per Furrer. |
-| `customer_no` | VARCHAR | Matching ERP customer, per Furrer. |
-| `confidence` | VARCHAR | Furrer's own confidence in the link (`high` · `medium` · `low`). |
+| `sf_customer_id` | VARCHAR | SubFlow Kunde. |
+| `customer_id` | VARCHAR | Passender ShopCloud-Kunde, laut Furrer. |
+| `customer_no` | VARCHAR | Passender ERP-Kunde, laut Furrer. |
+| `confidence` | VARCHAR | Furrers eigenes Vertrauen in die Verknüpfung (`high` · `medium` · `low`). |
 
 ### winter_otif_weekly
 
-P. Winter's weekly wholesale delivery-performance report, institutionalized with the
-January Y1 stabilization program. It arrives in Controlling as an e-mail attachment and is
-NOT part of the sandbox export zip; the sandbox carries it as a table of its own because it
-will join the analysis later.
+P. Winters wöchentlicher Bericht zur Lieferperformance im Grosshandel, institutionalisiert mit dem Stabilisierungsprogramm vom Januar Y1. Er kommt im Controlling als E-Mail-Anhang an und ist NICHT Teil des Sandbox-Export-Zips; die Sandbox führt ihn als eigene Tabelle (`winter_otif_weekly`), da er später in die Analyse einfliessen wird.
 
-- **Grain:** one row per calendar week (Monday start)
-- **Keys:** PK `week_start`; no foreign keys
-- **Rows:** 16
+- **Körnung (Grain):** eine Zeile pro Kalenderwoche (Start am Montag)
+- **Schlüssel:** PK `week_start`; keine Fremdschlüssel
+- **Zeilen:** 16
 
-| Column | Type | Note |
+| Spalte | Typ | Hinweis |
 |---|---|---|
-| `week_start` | DATE | Monday of the delivery week. |
-| `deliveries` | BIGINT | Wholesale deliveries due that week. |
-| `otif_deliveries` | BIGINT | Deliveries made on time, in full. |
-| `otif_pct` | DOUBLE | OTIF share in percent. |
+| `week_start` | DATE | Montag der Lieferwoche. |
+| `deliveries` | BIGINT | Grosshandelslieferungen, die in dieser Woche fällig waren. |
+| `otif_deliveries` | BIGINT | Lieferungen, die pünktlich und vollständig ausgeführt wurden. |
+| `otif_pct` | DOUBLE | OTIF-Anteil in Prozent. |
 
-## Interface catalog
+## Schnittstellen-Katalog
 
-Ten documented interfaces — one per arrow in the system-landscape diagram, in the same order.
+Zehn dokumentierte Schnittstellen — eine pro Pfeil im Systemlandschafts-Diagramm, in derselben Reihenfolge.
 
-### 1 · ShopCloud → proMERA-ERP — "Nightly import script"
+### 1 · ShopCloud → proMERA-ERP — "Nächtliches Import-Skript"
 
-- **What moves:** the day's `placed` orders, copied into `erp_orders` / `erp_order_items`; on the way, webshop SKUs are translated into ERP articles via the bundle component list, and D2C customer records are written to the ERP customer master.
-- **Mechanism & cadence:** freelancer-built batch job, runs every night.
-- **As documented:** "mostly works", per the team. A failed night is re-run manually the next morning; a night that failed part-way and was then re-run from the beginning can write the orders imported before the crash a second time. Umlauts in names and addresses can arrive garbled on this path. A webshop SKU with no component mapping cannot be translated and is written through as-is. The script was made idempotent, with daily import monitoring, on 15 February Y1.
+- **Was bewegt sich:** die `placed`-Bestellungen des Tages, kopiert in `erp_orders` / `erp_order_items`; auf dem Weg dorthin werden Webshop-SKUs über die Bundle-Komponentenliste in ERP-Artikel übersetzt, und D2C-Kundendatensätze werden in den ERP-Kundenstamm geschrieben.
+- **Mechanismus & Rhythmus:** von einem Freelancer erstellter Batch-Job, läuft jede Nacht.
+- **Wie dokumentiert:** "funktioniert meistens", so das Team. Eine fehlgeschlagene Nacht wird am nächsten Morgen manuell neu gestartet; eine Nacht, die teilweise fehlschlug und dann von vorne neu gestartet wurde, kann die vor dem Absturz importierten Bestellungen ein zweites Mal schreiben. Umlaute in Namen und Adressen können auf diesem Weg verstümmelt ankommen. Eine Webshop-SKU ohne Komponenten-Mapping kann nicht übersetzt werden und wird 1:1 durchgeschrieben. Das Skript wurde am 15. Februar Y1 idempotent gemacht, mit täglichem Import-Monitoring.
 
-### 2 · SubFlow-Billing → ShopCloud — "Renewal → order webhook"
+### 2 · SubFlow-Billing → ShopCloud — "Erneuerung → Bestell-Webhook"
 
-- **What moves:** for each successfully billed renewal, a subscription-channel order is created in ShopCloud, so renewals reach fulfillment like any other order.
-- **Mechanism & cadence:** webhook; fires once per paid renewal, on the subscription's 2- or 4-weekly schedule.
-- **As documented:** the link between renewal and order is not part of any export — neither SubFlow's nor ShopCloud's. At this boundary, customers have received two boxes for one renewal, and others nothing while the systems believed a shipment had happened; the boundary was part of the February Y1 integration work.
+- **Was bewegt sich:** Für jede erfolgreich abgerechnete Erneuerung wird eine Subscription-Channel-Bestellung in ShopCloud angelegt, sodass Erneuerungen das Fulfillment wie jede andere Bestellung erreichen.
+- **Mechanismus & Rhythmus:** Webhook; wird einmal pro bezahlter Erneuerung ausgelöst, im 2- oder 4-Wochen-Rhythmus des Abonnements.
+- **Wie dokumentiert:** Die Verknüpfung zwischen Erneuerung und Bestellung ist nicht Teil eines Exports — weder dem von SubFlow noch von ShopCloud. An dieser Schnittstelle haben Kunden für eine Erneuerung zwei Boxen erhalten, und andere gar nichts, während die Systeme glaubten, dass eine Lieferung stattgefunden habe; die Schnittstelle war Teil der Integrationsarbeiten im Februar Y1.
 
-### 3 · proMERA-ERP → Packing floor — "Pick lists"
+### 3 · proMERA-ERP → Abpackstation — "Picklisten"
 
-- **What moves:** printed pick lists of article positions (`erp_order_items`) that drive picking, packing and shipping.
-- **Mechanism & cadence:** printed from ERP orders for the day of fulfillment.
-- **As documented:** the floor picks what the ERP order says — whatever the import wrote reaches the floor as written, and lines the import could not translate had to be resolved by hand on the floor.
+- **Was bewegt sich:** Gedruckte Picklisten der Artikelpositionen (`erp_order_items`), welche das Picken, Packen und Versenden steuern.
+- **Mechanismus & Rhythmus:** Aus den ERP-Bestellungen für den Fulfillment-Tag ausgedruckt.
+- **Wie dokumentiert:** Die Station kommissioniert, was auf der ERP-Bestellung steht — was auch immer der Import geschrieben hat, erreicht die Packlinie unverändert, und Zeilen, die der Import nicht übersetzen konnte, mussten direkt auf der Station von Hand geklärt werden.
 
-### 4 · ShopCloud → PaySettle — "Web checkout payments"
+### 4 · ShopCloud → PaySettle — "Web-Checkout-Zahlungen"
 
-- **What moves:** card/wallet charges for web orders, and their refunds and chargebacks.
-- **Mechanism & cadence:** per transaction, at checkout.
-- **As documented:** PaySettle transactions carry the order reference (`SC-…`) in a free-text field; the format varies.
+- **Was bewegt sich:** Belastungen von Karten/Wallets für Web-Bestellungen sowie deren Erstattungen und Chargebacks.
+- **Mechanismus & Rhythmus:** pro Transaktion, beim Checkout.
+- **Wie dokumentiert:** PaySettle-Transaktionen führen die Bestellreferenz (`SC-…`) in einem Freitextfeld mit; das Format variiert.
 
-### 5 · SubFlow-Billing → PaySettle — "Recurring billing"
+### 5 · SubFlow-Billing → PaySettle — "Wiederkehrende Abrechnungen"
 
-- **What moves:** scheduled renewal charges, and their refunds and chargebacks.
-- **Mechanism & cadence:** per billing run on each subscription's schedule; failed charges retry per SubFlow's dunning process.
-- **As documented:** PaySettle transactions reference the renewal (`REN-…`), never a ShopCloud order.
+- **Was bewegt sich:** Geplante Erneuerungsbelastungen sowie deren Erstattungen und Chargebacks.
+- **Mechanismus & Rhythmus:** pro Abrechnungslauf im Rhythmus jedes Abos; fehlgeschlagene Abbuchungen werden gemäss dem Mahnprozess von SubFlow wiederholt.
+- **Wie dokumentiert:** PaySettle-Transaktionen referenzieren die Erneuerung (`REN-…`), niemals eine ShopCloud-Bestellung.
 
-### 6 · PaySettle → Finance mailbox — "Daily settlement files"
+### 6 · PaySettle → Finanz-Postfach — "Tägliche Abrechnungsdateien"
 
-- **What moves:** all settled transactions — charges, refunds, chargebacks and fees.
-- **Mechanism & cadence:** one CSV per settlement day (`settlement_YYYYMMDD.csv`) into a shared mailbox, processed by hand in Finance; the export preserves each row's source file name.
-- **As documented:** settlement lags the payment by two to five business days, crossing month boundaries. The manual mailbox process fell behind under the December Y0 peak; the queue was worked down again during Q1 Y1.
+- **Was bewegt sich:** Alle abgerechneten Transaktionen — Belastungen, Erstattungen, Chargebacks und Gebühren.
+- **Mechanismus & Rhythmus:** eine CSV-Datei pro Abrechnungstag (`settlement_YYYYMMDD.csv`) in ein gemeinsames Postfach, manuell im Finanzwesen verarbeitet; der Export bewahrt den Namen der Quelldatei für jede Zeile.
+- **Wie dokumentiert:** Das Settlement verzögert sich gegenüber der Zahlung um zwei bis fünf Geschäftstage und überschreitet dabei Monatsgrenzen. Der manuelle Postfachprozess geriet unter dem Spitzenvolumen im Dezember Y0 ins Hintertreffen; der Rückstand wurde während Q1 Y1 wieder abgebaut.
 
-### 7 · Agency dashboards (3) → Marketing — "Monthly performance reports"
+### 7 · Agentur-Dashboards (3) → Marketing — "Monatliche Performance-Berichte"
 
-- **What moves:** spend, conversions and attributed revenue per agency (search, social, video/affiliate).
-- **Mechanism & cadence:** monthly PDF/XLSX self-reports; Marketing re-types the figures into one table. No API access.
-- **As documented:** all figures are the agencies' own; the attribution basis is whatever each agency's dashboard uses, and the windows overlap — figures attributed by different agencies to the same period are not additive.
+- **Was bewegt sich:** Ausgaben, Conversions und zugeordneter Umsatz pro Agentur (Search, Social, Video/Affiliate).
+- **Mechanismus & Rhythmus:** monatliche PDF/XLSX Self-Reports; das Marketing tippt die Zahlen in eine einzige Tabelle ab. Kein API-Zugriff.
+- **Wie dokumentiert:** Alle Zahlen stammen von den Agenturen selbst; die Attributionsbasis ist das, was das Dashboard der jeweiligen Agentur verwendet, und die Zeitfenster überschneiden sich — Zahlen, die von verschiedenen Agenturen derselben Periode zugeschrieben werden, können nicht addiert werden.
 
-### 8 · Packing floor → Controlling — "Packing error log"
+### 8 · Abpackstation → Controlling — "Abpack-Fehlerprotokoll"
 
-- **What moves:** one row per detected error incident — category, date, detector, and the affected ERP order where there is one.
-- **Mechanism & cadence:** continuous incident log kept by the packing team; digital from 1 October Y0.
-- **As documented:** before October Y0 the log was a paper sheet that was never digitized — the exported history simply starts there. The log records detected errors only, and detection may happen downstream, at the carrier or via the customer.
+- **Was bewegt sich:** Eine Zeile pro entdecktem Fehlervorfall — Kategorie, Datum, Entdecker und die betroffene ERP-Bestellung, sofern eine vorliegt.
+- **Mechanismus & Rhythmus:** Fortlaufendes Vorfallprotokoll, geführt vom Abpackteam; digital ab 1. Oktober Y0.
+- **Wie dokumentiert:** Vor Oktober Y0 bestand das Protokoll aus einem Papierbogen, der nie digitalisiert wurde — die exportierte Historie beginnt daher erst dort. Das Protokoll zeichnet nur entdeckte Fehler auf, und die Entdeckung kann auch nachgelagert stattfinden, beim Transporteur oder über den Kunden.
 
-### 9 · D. Furrer (Controlling) → Controlling — "Customer mapping file"
+### 9 · D. Furrer (Controlling) → Controlling — "Kunden-Mapping-Datei"
 
-- **What moves:** a hand-maintained working file linking the three customer ID schemes (`SF-…` ↔ `CUST-…` ↔ `K-…`), with Furrer's own confidence per link.
-- **Mechanism & cadence:** one personal Excel file, kept "since about February Y0, because something kept not adding up"; updated as his reconciliation work requires.
-- **As documented:** best-effort, not authoritative — coverage is partial and each link is only as good as its stated confidence.
+- **Was bewegt sich:** Eine manuell gepflegte Arbeitsdatei, welche die drei Kunden-ID-Schemata (`SF-…` ↔ `CUST-…` ↔ `K-…`) verknüpft, inklusive Furrers eigener Einschätzung der Zuverlässigkeit (Konfidenz) für jede Verbindung.
+- **Mechanismus & Rhythmus:** Eine persönliche Excel-Datei, geführt "seit etwa Februar Y0, weil etwas immer wieder nicht aufging"; aktualisiert nach Bedarf für seine Abstimmungsarbeiten.
+- **Wie dokumentiert:** Best-Effort, nicht massgeblich — die Abdeckung ist nur partiell und jede Verbindung ist nur so gut wie die dafür angegebene Konfidenz.
 
-### 10 · Sales B2B (P. Winter) → Controlling — "Weekly OTIF report (e-mail)"
+### 10 · Sales B2B (P. Winter) → Controlling — "Wöchentlicher OTIF-Bericht (E-Mail)"
 
-- **What moves:** weekly wholesale delivery performance — deliveries due, deliveries made on time and in full, and the OTIF percentage.
-- **Mechanism & cadence:** weekly e-mail attachment, institutionalized after the January Y1 stabilization program.
-- **As documented:** this report is NOT part of the sandbox export zip — it arrives in the Controlling mailbox as Winter's attachment. The sandbox carries it as a table of its own (`winter_otif_weekly`) because it will join the analysis later.
+- **Was bewegt sich:** Wöchentliche Lieferperformance für den Grosshandel — fällige Lieferungen, pünktliche und vollständige Lieferungen sowie der OTIF-Prozentsatz.
+- **Mechanismus & Rhythmus:** Wöchentlicher E-Mail-Anhang, institutionalisiert nach dem Stabilisierungsprogramm vom Januar Y1.
+- **Wie dokumentiert:** Dieser Bericht ist NICHT Teil des Sandbox-Export-Zips — er kommt im Controlling-Postfach als Winters Anhang an. Die Sandbox führt ihn als eigene Tabelle (`winter_otif_weekly`), weil er später in die Analyse einfliessen wird.

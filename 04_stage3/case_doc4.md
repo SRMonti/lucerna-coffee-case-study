@@ -1,88 +1,88 @@
-# CASE DOCUMENT 4
-# Lucerna Coffee AG: What Is Actually There
+# FALLDOKUMENT 4
+# Lucerna Coffee AG: Was tatsächlich da ist
 
-*All companies, persons, brands, and systems in this case are fictional. Any resemblance to real entities is coincidental. Figures are illustrative.*
+*Alle Unternehmen, Personen, Marken und Systeme in diesem Fall sind fiktiv. Jegliche Ähnlichkeit mit realen Einheiten ist rein zufällig. Zahlen dienen der Veranschaulichung.*
 
-*This document concludes the case begun in Documents 1–3. It is now April of Y1 — four months after the December crisis.*
+*Dieses Dokument schliesst den in den Dokumenten 1–3 begonnenen Fall ab. Es ist nun April von Y1 — vier Monate nach der Dezember-Krise.*
 
-*Reading time: approx. 7 minutes. You will work on the assignment at the end of this document, in pairs, using the analysis environment provided in class.*
-
----
-
-## What the winter brought
-
-The program you proposed in January held, and so did its deadline. The board approved the plan — including the clause everyone privately expected to be tested: if wholesale delivery performance was not back above 96% by the end of February, advertising would throttle automatically. Through January the measures went in one after another: a written pick-and-pack standard, and for the first time something to actually train the temporary workers from; the parcel staging moved out of the wholesale loading zone for good; from the first of February, no webshop product could go on sale without its article mapping in place — the December gift box got its mapping the same day; and in mid-February, IT replaced the nightly import with a version that knows what it has already imported and reports every morning what it did. The refund task force worked the queue down to nothing by the middle of March.
-
-At the end-of-February checkpoint, wholesale OTIF stood at **96.1%**. The throttle was never pulled. Petra Winter read the number in the weekly report she now receives, and sent back a reply of exactly four words: *"Keep it that way."*
-
-The error rate told a similar story — 4.7% in February, 4.1% in March, and, more striking to anyone watching the daily figures posted at the packing line, *steadier*: the wild day-to-day swings of December had visibly calmed since mid-February.
-
-## The question that remains
-
-April's numbers are good. Orders run at roughly 19,500 a month; active subscriptions have passed 11,400; acquisition cost sits near CHF 27 and monthly churn near 4.8%. The month-end close has come back down to twelve working days — better than December's fourteen, still nobody's idea of good.
-
-And yet two questions hang over the quarter, and they are really the same question.
-
-The first is small and sharp. The April OTIF reading is **95.8%** — three tenths below February's checkpoint. Winter noticed within the hour. Is the process slipping again as volume climbs, or is this the normal breathing of a number that will never sit perfectly still? Nobody in the building can answer that with anything better than an opinion — and opinions, on this particular number, have a history.
-
-The second is large and expensive. The strategy's arithmetic has not gone away: on the current path, *next* December lands at roughly **twice last December's volume**. The board has set a decision gate for Q2 — a second consumer-packing line, or a co-packer for the peaks — and Keller has made her position plain: *"Last January I promised the board a mechanism, a timeline, and a measurable exit condition, and we delivered all three. I am not going back in June with a gut feeling. Either we can show that this process is stable and say what it can carry — or we cannot, and then that is the finding."*
-
-## The sandbox
-
-Which is why, in the second week of April, Keller signed off on something the company has never had: a working copy of everything, in one place. The IT lead extracted it over a weekend; you set up the analysis environment on Monday.
-
-What landed in the sandbox is an honest export, not a polished one: the full ShopCloud order and customer data; SubFlow's subscriptions and every billing event it ever ran; the ERP's order tables *as the nightly script wrote them over seventeen months — including everything it wrote twice*; the PaySettle settlement files concatenated straight out of the shared mailbox; the agencies' monthly report figures re-typed into one table; the packing-floor error log, which exists digitally only from October onward — before that it was paper, and the paper was never typed up; and Daniel Furrer's private customer-matching file, seventy-odd percent complete, which for two years was the only bridge anyone had between three systems that do not share a single identifier.
-
-"Nothing has been cleaned," Keller said when she handed you the access. "That is deliberate. For once I want to see what is actually there."
-
-Furrer stopped by your desk the same afternoon and looked at the table list for a long moment. "Two years," he said, "and this is the first time it's all in one place. I have questions I've been saving up."
+*Lesezeit: ca. 7 Minuten. Sie werden die Aufgabe am Ende dieses Dokuments in Paaren in der im Unterricht bereitgestellten Analyseumgebung bearbeiten.*
 
 ---
 
-## Your assignment (Stage 3)
+## Was der Winter brachte
 
-Work in pairs in the analysis environment. Any tool or assistance you find useful is fair game — the environment is yours. Prepare your findings for a short plenary discussion.
+Das Programm, das Sie im Januar vorgeschlagen hatten, hielt, und ebenso dessen Deadline. Der Verwaltungsrat genehmigte den Plan — einschliesslich der Klausel, von der insgeheim alle erwarteten, dass sie auf die Probe gestellt würde: Wenn die Lieferperformance des Grosshandels bis Ende Februar nicht wieder über 96 % läge, würde die Werbung automatisch gedrosselt. Im Januar wurden die Massnahmen nacheinander eingeführt: ein schriftlicher Pick-and-Pack-Standard und damit zum ersten Mal überhaupt eine Grundlage, um die temporären Mitarbeitenden zu trainieren; die Paketbereitstellung verschwand endgültig aus der Grosshandelsladezone; ab dem ersten Februar durfte kein Webshop-Produkt mehr in den Verkauf gehen, ohne dass das Artikel-Mapping stand — die Dezember-Geschenkbox erhielt ihr Mapping noch am selben Tag; und Mitte Februar ersetzte die IT den nächtlichen Import durch eine Version, die weiss, was sie bereits importiert hat, und jeden Morgen meldet, was sie getan hat. Die Erstattungs-Taskforce baute die Warteschlange bis Mitte März komplett ab.
 
-**Task 1 — One number, at last.**
-Reconstruct June of Y0 from the raw data: Marketing's revenue figure, Finance's figure, and the full bridge between them in francs, component by component.
+Beim Checkpoint Ende Februar lag die OTIF-Rate des Grosshandels bei **96.1 %**. Die Drosselung wurde nie gezogen. Petra Winter las die Zahl im wöchentlichen Bericht, den sie nun erhält, und antwortete mit genau vier Wörtern: *"Sorgen Sie dafür, dass das so bleibt."* ("Keep it that way.")
 
-**Task 2 — Weigh the dirt.**
-Find and count each kind of data defect in the export (duplicated orders, unmapped articles, mangled records, unmatchable customers), rank them by business impact, and connect your ranking to the December error categories. Test the claim: *the data defects and the physical defects are the same defects.*
+Die Fehlerrate erzählte eine ähnliche Geschichte — 4.7 % im Februar, 4.1 % im März und, was für jeden, der die an der Packlinie ausgehängten täglichen Zahlen beobachtete, noch auffälliger war: *ruhiger*: Die wilden tageweisen Schwankungen vom Dezember hatten sich seit Mitte Februar sichtbar geglättet.
 
-**Task 3 — Answer Keller's question.**
-Determine from the daily error log whether the process genuinely changed after the February measures — and whether it is now stable within a predictable band. Apply the same lens to April's 95.8% vs. February's 96.1% OTIF, and close with one slide for the June board gate: what the process can reliably carry.
+## Die Frage, die bleibt
+
+Die Zahlen im April sind gut. Die Bestellungen liegen bei rund 19'500 pro Monat; die aktiven Abonnemente haben 11'400 überschritten; die Akquisitionskosten liegen bei CHF 27 und die monatlichen Kündigungen bei 4.8 %. Der Monatsabschluss ist auf zwölf Arbeitstage gesunken — besser als die vierzehn im Dezember, aber immer noch nicht das, was man als gut bezeichnen würde.
+
+Und doch hängen zwei Fragen über dem Quartal, und eigentlich sind es dieselbe Frage.
+
+Die erste ist klein und scharf. Der OTIF-Wert im April lautet **95.8 %** — drei Zehntel unter dem Februar-Checkpoint. Winter bemerkte es innerhalb von einer Stunde. Rutscht der Prozess bei steigendem Volumen wieder ab, oder ist das das normale Atmen einer Zahl, die niemals perfekt stillstehen wird? Niemand im Gebäude kann das mit etwas Besserem als einer Meinung beantworten — und Meinungen haben bei dieser speziellen Zahl eine Vorgeschichte.
+
+Die zweite ist gross und teuer. Die Arithmetik der Strategie ist nicht verschwunden: Auf dem aktuellen Pfad landet der *nächste* Dezember bei etwa dem **Doppelten des Volumens vom letzten Dezember**. Der Verwaltungsrat hat ein Entscheidungs-Gate für Q2 gesetzt — eine zweite Konsumenten-Abpacklinie oder ein Co-Packer für die Spitzen — und Keller hat ihre Position klar gemacht: *"Letzten Januar habe ich dem Verwaltungsrat einen Mechanismus, einen Zeitplan und eine messbare Austrittsbedingung versprochen, und wir haben alle drei geliefert. Ich werde im Juni nicht mit einem Bauchgefühl zurückkehren. Entweder können wir zeigen, dass dieser Prozess stabil ist und sagen, was er tragen kann — oder wir können es nicht, und dann ist das die Erkenntnis."*
+
+## Die Sandbox
+
+Genau deshalb hat Keller in der zweiten Aprilwoche etwas abgezeichnet, was das Unternehmen noch nie hatte: eine Arbeitskopie von allem, an einem Ort. Der IT-Lead hat sie über ein Wochenende extrahiert; Sie haben die Analyseumgebung am Montag aufgesetzt.
+
+Was in der Sandbox landete, ist ein ehrlicher Export, kein aufpolierter: Die kompletten Bestell- und Kundendaten von ShopCloud; die Abonnemente von SubFlow und jedes Billing-Event, das jemals lief; die Bestelltabellen des ERPs, *wie das nächtliche Skript sie über siebzehn Monate geschrieben hat — einschliesslich allem, was es zweimal geschrieben hat*; die PaySettle-Abrechnungsdateien direkt aus dem gemeinsamen Postfach aneinandergehängt; die monatlichen Berichtszahlen der Agenturen in eine Tabelle abgetippt; das Fehlerprotokoll der Abpackstation, das erst ab Oktober digital existiert — davor war es Papier, und das Papier wurde nie abgetippt; und Daniel Furrers private Kunden-Matching-Datei, zu gut siebzig Prozent vollständig, die zwei Jahre lang die einzige Brücke war, die irgendjemand zwischen drei Systemen hatte, die keinen einzigen gemeinsamen Identifier teilen.
+
+"Nichts wurde bereinigt", sagte Keller, als sie Ihnen den Zugriff übergab. "Das ist Absicht. Ich will für einmal sehen, was tatsächlich da ist."
+
+Furrer kam am selben Nachmittag an Ihrem Schreibtisch vorbei und betrachtete die Tabellenliste einen langen Moment. "Zwei Jahre", sagte er, "und dies ist das erste Mal, dass alles an einem Ort ist. Ich habe Fragen, die ich aufgespart habe."
 
 ---
 
-## Exhibit A — The sandbox inventory (as loaded)
+## Ihre Aufgabe (Phase 3)
 
-| Export | Source system | Contents | Approx. rows |
+Arbeiten Sie in Paaren in der Analyseumgebung. Jedes Tool oder Hilfsmittel, das Sie nützlich finden, ist erlaubt — die Umgebung gehört Ihnen. Bereiten Sie Ihre Erkenntnisse für eine kurze Plenardiskussion vor.
+
+**Aufgabe 1 — Endlich eine einzige Zahl.**
+Rekonstruieren Sie den Juni von Y0 aus den Rohdaten: Die Umsatzzahl des Marketings, die Zahl der Finanzen, und die vollständige Brücke dazwischen in Franken, Komponente für Komponente.
+
+**Aufgabe 2 — Den Schmutz wiegen.**
+Finden und zählen Sie jede Art von Datenfehler im Export (duplizierte Bestellungen, ungemappte Artikel, verstümmelte Datensätze, nicht-abgleichbare Kunden), ordnen Sie diese nach geschäftlichen Auswirkungen (Business Impact) und verbinden Sie Ihr Ranking mit den Fehlerkategorien vom Dezember. Testen Sie die Behauptung: *Die Datenfehler und die physischen Fehler sind dieselben Fehler.*
+
+**Aufgabe 3 — Kellers Frage beantworten.**
+Bestimmen Sie anhand des täglichen Fehlerprotokolls, ob sich der Prozess nach den Februar-Massnahmen wirklich verändert hat — und ob er nun innerhalb eines vorhersehbaren Bandes stabil ist. Wenden Sie dieselbe Linse auf die 95.8 % OTIF im April vs. 96.1 % im Februar an, und schliessen Sie mit einem Slide für das Juni-Gate des Verwaltungsrats: Was der Prozess zuverlässig tragen kann.
+
+---
+
+## Exhibit A — Das Inventar der Sandbox (wie geladen)
+
+| Export | Quellsystem | Inhalt | Ca. Zeilen |
 |---|---|---:|---:|
-| Orders + customers + order lines | ShopCloud | Every order ever placed, all statuses, both channels | ~172,000 / ~49,000 / ~195,000 |
-| Subscriptions + billing events | SubFlow-Billing | Full history incl. failed and retried billings | ~16,000 / ~119,000 |
-| Orders + order lines + customers + articles | proMERA-ERP | As written by the nightly script, Nov Y-1 – Mar Y1 | ~145,000 / ~175,000 / ~35,000 / 14 |
-| Settlement transactions | PaySettle | Charges, refunds, chargebacks, fees; one row each | ~296,000 |
-| Agency report figures | Marketing (re-typed) | Monthly spend + reported attributed revenue per agency | 51 |
-| Packing error log | Production | Digital from Oct 1 Y0; paper before, never digitized | ~4,400 |
-| Customer-matching file | D. Furrer | Partial cross-system mapping, mixed confidence | ~11,300 |
+| Orders + customers + order lines | ShopCloud | Jede jemals getätigte Bestellung, alle Status, beide Kanäle | ~172'000 / ~49'000 / ~195'000 |
+| Subscriptions + billing events | SubFlow-Billing | Komplette Historie inkl. fehlgeschlagener und wiederholter Abrechnungen | ~16'000 / ~119'000 |
+| Orders + order lines + customers + articles | proMERA-ERP | Wie vom nächtlichen Skript geschrieben, Nov Y-1 – Mar Y1 | ~145'000 / ~175'000 / ~35'000 / 14 |
+| Settlement transactions | PaySettle | Charges, Refunds, Chargebacks, Gebühren; je eine Zeile | ~296'000 |
+| Agency report figures | Marketing (abgetippt) | Monats-Spend + gemeldeter zugeordneter Umsatz pro Agentur | 51 |
+| Packing error log | Production | Digital ab 1. Okt Y0; davor Papier, nie digitalisiert | ~4'400 |
+| Customer-matching file | D. Furrer | Partielles systemübergreifendes Mapping, gemischte Konfidenz | ~11'300 |
 
-## Exhibit B — Where things stand (April Y1 vs. the February checkpoint)
+## Exhibit B — Wo wir stehen (April Y1 vs. Februar-Checkpoint)
 
-| Measure | End-Feb checkpoint | April Y1 |
+| Messgrösse | Ende-Feb-Checkpoint | April Y1 |
 |---|---:|---:|
-| Wholesale OTIF | **96.1%** | **95.8%** |
-| D2C order error rate | 4.7% (Feb) → 4.1% (Mar) | trending just under 4% |
-| D2C orders / month | ~15,800 (Feb) | ~19,500 run-rate |
-| Active subscribers | ~10,400 | 11,400 |
-| Customer acquisition cost | ~CHF 28 | ~CHF 27 |
-| Subscriber churn / month | ~5.1% | 4.8% |
-| Month-end close | 13 wd | 12 wd |
-| Refund backlog | cleared by mid-March | — |
+| Grosshandel OTIF | **96.1 %** | **95.8 %** |
+| D2C Bestell-Fehlerrate | 4.7 % (Feb) → 4.1 % (Mar) | tendiert knapp unter 4 % |
+| D2C Bestellungen / Monat | ~15'800 (Feb) | ~19'500 Run-Rate |
+| Aktive Abonnenten | ~10'400 | 11'400 |
+| Customer Acquisition Cost | ~CHF 28 | ~CHF 27 |
+| Subscriber Churn / Monat | ~5.1 % | 4.8 % |
+| Monatsabschluss | 13 Arbeitstage | 12 Arbeitstage |
+| Erstattungsrückstand | bereinigt bis Mitte März | — |
 
-*The board's Q2 capacity gate: June. On the strategy's path, next December ≈ 2× last December's volume.*
+*Q2-Kapazitäts-Gate des Verwaltungsrats: Juni. Auf dem Pfad der Strategie liegt der nächste Dezember bei ≈ 2× Volumen des letzten Dezembers.*
 
 ---
 
-## Appendix — Terms
+## Anhang — Begriffe
 
-All terms from the appendices of Case Documents 1–3 continue to apply. No new terms are introduced in this document; the analysis environment and the accompanying theory session introduce the remaining methods of this course.
+Alle Begriffe aus den Anhängen der Falldokumente 1–3 gelten weiterhin. In diesem Dokument werden keine neuen Begriffe eingeführt; die Analyseumgebung und die dazugehörige Theorie-Session führen die verbleibenden Methoden dieses Kurses ein.

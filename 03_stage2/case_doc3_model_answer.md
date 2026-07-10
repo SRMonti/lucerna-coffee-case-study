@@ -1,117 +1,117 @@
-# MODEL ANSWER — Case Stage 2
-# Lucerna Coffee AG: "A Different Kind of Conversation"
+# MUSTERLÖSUNG — Fall Phase 2
+# Lucerna Coffee AG: "Ein etwas anderes Gespräch"
 
-*Distributed after the Stage 2 discussion and theory block. This is **one strong answer, not the only defensible one** — several of your solutions may be equally valid with different emphases. Use this document to compare structure and reasoning, not to grade yourself against a template. All figures trace to the case documents.*
+*Wird nach der Phase-2-Diskussion und dem Theorieblock verteilt. Dies ist **eine starke Antwort, nicht die einzig vertretbare** — einige Ihrer Lösungen können mit anderen Schwerpunkten ebenso gültig sein. Nutzen Sie dieses Dokument, um Struktur und Argumentation zu vergleichen, nicht um sich selbst anhand einer Vorlage zu bewerten. Alle Zahlen lassen sich auf die Falldokumente zurückführen.*
 
 ---
 
-## Task 1 — Map the flow
+## Aufgabe 1 — Den Fluss kartieren
 
-**The map.** The D2C order-to-cash process, as it actually runs:
+**Die Karte.** Der D2C Order-to-Cash-Prozess, wie er tatsächlich abläuft:
 
 ```mermaid
 flowchart LR
-  A[Customer order<br/>ShopCloud] --> B[Payment authorization<br/>PaySettle]
-  S[Subscription renewal<br/>SubFlow-Billing] --> B
-  A -->|nightly script<br/>fails 1-2x/week, re-run| C[Order import<br/>proMERA-ERP]
-  S -.->|own customer IDs,<br/>no ERP link| C
-  C -->|bundle explosion<br/>by hand, stale list| D[Pick & pack<br/>pouch line, 600/day]
-  D --> E[Dispatch<br/>shared loading zone<br/>with wholesale]
-  E --> F[Delivery]
-  F -->|complaints| G[Service<br/>2 of 6 FTE]
-  B -->|settlement files<br/>to shared mailbox| H[Manual reconciliation<br/>Furrer]
-  G -->|refunds| H
-  H --> I[Month-end close<br/>14 working days]
+  A[Kundenbestellung<br/>ShopCloud] --> B[Zahlungsautorisierung<br/>PaySettle]
+  S[Abo-Erneuerung<br/>SubFlow-Billing] --> B
+  A -->|nächtliches Skript<br/>schlägt 1-2x/Woche fehl, Neustart| C[Bestellimport<br/>proMERA-ERP]
+  S -.->|eigene Kunden-IDs,<br/>kein ERP-Link| C
+  C -->|Bundle-Auflösung<br/>von Hand, veraltete Liste| D[Pick & Pack<br/>Beutellinie, 600/Tag]
+  D --> E[Versand<br/>geteilte Ladezone<br/>mit Grosshandel]
+  E --> F[Lieferung]
+  F -->|Reklamationen| G[Service<br/>2 von 6 FTE]
+  B -->|Abrechnungsdateien<br/>an gemeinsames Postfach| H[Manuelle Abstimmung<br/>Furrer]
+  G -->|Erstattungen| H
+  H --> I[Monatsabschluss<br/>14 Arbeitstage]
 ```
 
-**Where errors originate vs. where they are detected** — the analytical core of this task:
+**Wo Fehler entstehen vs. wo sie entdeckt werden** — der analytische Kern dieser Aufgabe:
 
-| Process step | Errors that *originate* here | Errors *detected* here |
+| Prozessschritt | Fehler, die hier *entstehen* | Fehler, die hier *entdeckt* werden |
 |---|---|---|
-| Order capture / systems (ShopCloud, SubFlow, script) | Duplicated subscription shipments (script re-runs, no idempotency); address corruption (import encoding); un-exploded bundles (missing mapping) | — almost none |
-| Pick & pack | Some mis-picks (untrained temps, similar pouches); damage (rushed packing, wrong cartons) | Mis-picks *partially*; the log starts here |
-| Dispatch / carrier | Late dispatch (capacity backlog) | Damage, some address errors |
-| Customer | — | **Everything else**: wrong items, duplicates, missed shipments — often via complaint |
-| Finance (mailbox) | Refund backlog (manual processing drowned) | Duplicates and mismatches — weeks later |
+| Bestellaufgabe / Systeme (ShopCloud, SubFlow, Skript) | Duplizierte Abo-Lieferungen (Skript-Neustarts, keine Idempotenz); Adressbeschädigung (Import-Encoding); nicht aufgelöste Bundles (fehlendes Mapping) | — fast keine |
+| Pick & Pack | Einige Fehlkommissionierungen (ungeschulte Temporäre, ähnliche Beutel); Schäden (gehetztes Packen, falsche Kartons) | Fehlkommissionierungen *teilweise*; das Protokoll beginnt hier |
+| Versand / Transporteur | Später Versand (Kapazitätsrückstand) | Schäden, einige Adressfehler |
+| Kunde | — | **Alles andere**: falsche Artikel, Duplikate, verpasste Lieferungen — oft via Reklamation |
+| Finanzen (Postfach) | Erstattungsrückstand (manuelle Bearbeitung ertrunken) | Duplikate und Unstimmigkeiten — Wochen später |
 
-**The key insight:** the majority of December's 1,088 errors *originate upstream in data and process design* (missing bundle mapping, non-idempotent import, ID fragmentation) but are *detected downstream* — at the packing bench, by the carrier, or by the customer. Every step of detection lag multiplies cost: a missing bundle mapping caught at SKU go-live costs minutes; caught by a customer at Christmas, it costs a pick error, a complaint, a refund, a support contact, and margin. The process has no early detection points at the steps where the errors are actually born. (This origin-vs-detection separation is exactly what your end-to-end map is *for* — a department-level view cannot show it, which is why local firefighting kept failing.)
+**Die Schlüsselerkenntnis:** Die Mehrheit der 1'088 Fehler im Dezember *entstehen weiter vorne im Daten- und Prozessdesign* (fehlendes Bundle-Mapping, nicht-idempotenter Import, ID-Fragmentierung), werden aber *weiter hinten entdeckt* — am Packtisch, durch den Transporteur oder durch den Kunden. Jeder Schritt, den die Entdeckung verzögert wird, vervielfacht die Kosten: Ein fehlendes Bundle-Mapping, das beim SKU-Go-Live bemerkt wird, kostet Minuten; wird es an Weihnachten vom Kunden bemerkt, kostet es einen Pick-Fehler, eine Reklamation, eine Erstattung, einen Support-Kontakt und Marge. Der Prozess hat keine frühen Fehlererkennungspunkte an den Schritten, wo die Fehler tatsächlich geboren werden. (Diese Trennung von Ursprung und Entdeckung ist genau das, wofür Ihre End-to-End-Karte *da ist* — eine abteilungsbezogene Sichtweise kann sie nicht aufzeigen, weshalb lokales Feuerlöschen immer wieder fehlschlug.)
 
-## Task 2 — Attack what matters
+## Aufgabe 2 — Angreifen, was wichtig ist
 
-**Step 1: Rank (Pareto).** Sorting Exhibit C by count:
+**Schritt 1: Ranking (Pareto).** Sortierung von Exhibit C nach Anzahl:
 
-| Rank | Category | Count | Share | Cumulative |
+| Rang | Kategorie | Anzahl | Anteil | Kumulativ |
 |---|---|---:|---:|---:|
-| 1 | Wrong item or quantity picked | 413 | 38% | 38% |
-| 2 | Subscription shipment duplicated or missed | 294 | 27% | **65%** |
-| 3 | Address or label error | 185 | 17% | 82% |
-| 4 | Damaged in transit | 120 | 11% | 93% |
-| 5 | Dispatch later than promised | 76 | 7% | 100% |
+| 1 | Falscher Artikel oder Menge kommissioniert | 413 | 38 % | 38 % |
+| 2 | Abo-Lieferung dupliziert oder verpasst | 294 | 27 % | **65 %** |
+| 3 | Adress- oder Etikettenfehler | 185 | 17 % | 82 % |
+| 4 | Transportschaden | 120 | 11 % | 93 % |
+| 5 | Versand später als zugesagtes Datum | 76 | 7 % | 100 % |
 
-Two categories are 65% of the problem; three are 82%. Resources are scarce and the board meets in January — so the answer to "what do we attack?" is: **ranks 1 and 2, with rank 3 riding along** (it shares a root cause with the import path). Ranks 4 and 5 are largely *symptoms of overload* and shrink by themselves once capacity and flow are addressed in Task 3.
+Zwei Kategorien machen 65 % des Problems aus; drei machen 82 % aus. Die Ressourcen sind knapp und der Verwaltungsrat tagt im Januar — die Antwort auf die Frage "Was greifen wir an?" lautet also: **Ränge 1 und 2, mit Rang 3 als Begleiterscheinung** (er teilt eine Grundursache mit dem Importpfad). Ränge 4 und 5 sind grösstenteils *Symptome von Überlastung* und schrumpfen von selbst, sobald Kapazität und Fluss in Aufgabe 3 adressiert werden.
 
-**Step 2: Root causes (fishbone logic, evidenced by case facts).**
+**Schritt 2: Grundursachen (Fishbone-Logik, belegt durch Fakten des Falls).**
 
-*Mis-picks (413 · 38% of all errors · cumulative 38%):*
-- **Method:** no documented pick standard; bundle explosion by hand from a laminated sheet printed in October — the December gift box was never added; no go-live checklist forcing a mapping before a new webshop SKU sells.
-- **People:** eight temporary workers with *nothing written down to train them from* — the knowledge lives in experienced packers' heads.
-- **System:** the webshop sells bundles; the ERP knows only individual articles — the translation step is structurally manual.
-- **Environment:** overtime, Saturdays, congestion — error-friendly conditions.
-→ Root cause in one sentence: **an undocumented, manually-bridged product-data gap, operated under peak load by untrained staff.** The temps are the *trigger*, not the cause.
+*Fehlkommissionierungen (413 · 38 % aller Fehler · kumulativ 38 %):*
+- **Methode:** kein dokumentierter Pick-Standard; Bundle-Auflösung von Hand von einem einlaminierten Blatt, gedruckt im Oktober — die Dezember-Geschenkbox wurde nie hinzugefügt; keine Go-Live-Checkliste, die ein Mapping erzwingt, bevor ein neuer Webshop-SKU verkauft wird.
+- **Menschen:** acht temporäre Mitarbeitende, *ohne irgendetwas Schriftliches, um sie danach zu trainieren* — das Wissen lebt in den Köpfen der erfahrenen Packer.
+- **System:** Der Webshop verkauft Bundles; das ERP kennt nur einzelne Artikel — der Übersetzungsschritt ist strukturell manuell.
+- **Umwelt:** Überstunden, Samstage, Platzmangel — fehlerfreundliche Bedingungen.
+→ Grundursache in einem Satz: **Eine undokumentierte, manuell überbrückte Lücke in den Produktdaten, unter Spitzenlast durch ungeschultes Personal betrieben.** Die Temporären sind der *Auslöser*, nicht die Ursache.
 
-*Duplicated/missed subscription shipments (294 · 27% · cumulative 65%):*
-- **System:** the nightly import script is not idempotent — it doesn't know what it already imported; re-running it after a failure re-creates the day's orders.
-- **Method:** "we notice when the numbers look strange, then we re-run it" — an informal practice, not a controlled procedure; no import monitoring or alerting.
-- **Data:** three incompatible customer ID schemes mean a duplicate cannot even be *triaged* quickly — nobody can tell a duplicated order from a legitimate second shipment.
-→ Root cause: **a fragile integration operated blind, with no dedup key and no monitoring.**
+*Duplizierte/verpasste Abo-Lieferungen (294 · 27 % · kumulativ 65 %):*
+- **System:** Das nächtliche Import-Skript ist nicht idempotent — es weiss nicht, was es bereits importiert hat; ein Neustart nach einem Fehlschlag erstellt die Bestellungen des Tages neu.
+- **Methode:** "Wir merken es, wenn die Zahlen komisch aussehen, dann lassen wir es nochmals laufen" — eine informelle Praxis, kein kontrolliertes Verfahren; kein Import-Monitoring oder Alerting.
+- **Daten:** Drei inkompatible Kunden-ID-Schemata führen dazu, dass ein Duplikat nicht einmal schnell *triagiert* werden kann — niemand kann eine duplizierte Bestellung von einer legitimen zweiten Lieferung unterscheiden.
+→ Grundursache: **Eine anfällige Integration, die blind betrieben wird, ohne Dedup-Schlüssel und ohne Monitoring.**
 
-*Address/label errors (185 · 17% · cumulative 82%):* corrupted characters from the import path plus manual re-keying — same import root as above; fixes travel together.
+*Adress-/Etikettenfehler (185 · 17 % · kumulativ 82 %):* beschädigte Zeichen aus dem Importpfad plus manuelles Neu-Abtippen — dieselbe Import-Ursache wie oben; die Fixes gehören zusammen.
 
-**Step 3: Countermeasures — and the standard that keeps each fix fixed.** A fix without a standard decays; this column is the difference between firefighting and improvement:
+**Schritt 3: Gegenmassnahmen — und der Standard, der jeden Fix fixiert hält.** Ein Fix ohne Standard verfällt; diese Spalte ist der Unterschied zwischen Feuerlöschen und Verbesserung:
 
-| Countermeasure (what changes now) | The standard (what keeps it fixed) | Owner |
+| Gegenmassnahme (was sich jetzt ändert) | Der Standard (was es repariert hält) | Owner |
 |---|---|---|
-| Current, complete bundle→article mapping in the system, not on paper; December gift box mapped immediately | **New-SKU go-live checklist:** no webshop SKU sells until its ERP mapping exists and is verified — a mandatory gate, not a habit | Sanders (shop) + Baumann (ERP articles) |
-| Documented pick & pack standard (photos, pick sequence, carton selection), used to train the temps *this week* | SOP with owner and revision date; every new worker trained from it before first shift; standard updated when the assortment changes | Baumann |
-| Script made *idempotent* — in plain terms: running it twice can no longer create the same order twice, because it checks the ShopCloud order reference before writing; failed imports alert IT instead of being silently re-run | **Import monitoring standard:** daily automated import report (rows expected / imported / rejected); re-runs only via documented procedure | IT lead, sponsored by Keller |
-| One-off dedup cleanup of the ERP order history; refund backlog worked down with a temporary task force | Weekly refund-queue report (count, value, oldest case) on the Tuesday page — the queue becomes visible before it becomes a backlog | Furrer |
+| Aktuelles, vollständiges Bundle→Artikel-Mapping im System, nicht auf Papier; Dezember-Geschenkbox sofort gemappt | **New-SKU Go-Live-Checkliste:** Kein Webshop-SKU wird verkauft, bevor sein ERP-Mapping existiert und verifiziert ist — ein obligatorisches Gate, keine Gewohnheit | Sanders (Shop) + Baumann (ERP Artikel) |
+| Dokumentierter Pick & Pack-Standard (Fotos, Pick-Reihenfolge, Kartonwahl), genutzt, um die Temporären *diese Woche* zu trainieren | SOP mit Owner und Revisionsdatum; jeder neue Mitarbeitende wird vor der ersten Schicht danach trainiert; Standard wird aktualisiert, wenn sich das Sortiment ändert | Baumann |
+| Skript *idempotent* gemacht — im Klartext: Es zweimal laufen zu lassen, kann dieselbe Bestellung nicht mehr zweimal anlegen, da es vor dem Schreiben die ShopCloud-Bestellreferenz prüft; fehlgeschlagene Importe alarmieren die IT, anstatt stillschweigend neu gestartet zu werden | **Import-Monitoring-Standard:** täglicher automatischer Import-Bericht (erwartete / importierte / abgelehnte Zeilen); Neustarts nur gemäss dokumentiertem Vorgehen | IT Lead, gesponsert von Keller |
+| Einmalige Dedup-Bereinigung der ERP-Bestellhistorie; Erstattungsrückstand mit einer temporären Taskforce abgearbeitet | Wöchentlicher Erstattungs-Warteschlangen-Bericht (Anzahl, Wert, ältester Fall) auf der Dienstags-Seite — die Schlange wird sichtbar, bevor sie zum Rückstand wird | Furrer |
 
-Note what is *not* on this list: replacing the ERP, buying an integration platform, hiring a data team. Those may come later — but every measure above is achievable in weeks, with current staff, and each one removes a *cause*, not a symptom.
+Beachten Sie, was *nicht* auf dieser Liste steht: Das ERP ersetzen, eine Integrationsplattform kaufen, ein Data-Team einstellen. Das mag später kommen — aber jede oben genannte Massnahme ist in Wochen erreichbar, mit dem aktuellen Personal, und jede beseitigt eine *Ursache*, kein Symptom.
 
-## Task 3 — Protect the promise
+## Aufgabe 3 — Das Versprechen schützen
 
-**Framing for the board:** the third clause of the strategy statement is breached (OTIF 93.1% vs. the historic 96.5%), and the breach has a mechanism, not a villain: D2C demand (~762 orders/day in December) exceeded the pouch line's nominal 600/day, and the overflow — overtime, temps, parcel staging in the wholesale loading zone — taxed the wholesale operation that clause 3 protects. **The constraint is the packing/dispatch stage — concretely: a pouch line built for 600 orders a day receiving 762.** The 162 daily orders it could not swallow did not disappear; they turned into overtime, Saturday shifts, eight untrained temps, and parcel pallets staged in the wholesale loading zone — until, in week 50, a top-10 OCS truck left four hours late because parcels stood where pallets belonged. That is the slowest step setting the pace for the entire company, including the part it was never supposed to touch — in December it happened *by accident*. The proposal to the board: manage the same constraint *on purpose* — decide explicitly what queues when capacity runs out (parcels) and what never waits (wholesale trucks).
+**Einordnung für den Verwaltungsrat:** Die dritte Klausel des Strategie-Statements ist verletzt (OTIF 93.1 % vs. historische 96.5 %), und diese Verletzung hat einen Mechanismus, keinen Bösewicht: Die D2C-Nachfrage (~762 Bestellungen/Tag im Dezember) überstieg die nominellen 600/Tag der Beutellinie, und der Überlauf — Überstunden, Temporäre, Paketbereitstellung in der Grosshandelsladezone — belastete den Grosshandelsbetrieb, den Klausel 3 schützt. **Der Engpass ist die Abpack-/Versandstufe — konkret: Eine für 600 Bestellungen pro Tag gebaute Beutellinie, die 762 erhält.** Die 162 täglichen Bestellungen, die sie nicht schlucken konnte, verschwanden nicht; sie verwandelten sich in Überstunden, Samstagsschichten, acht ungeschulte Temporäre und Paket-Paletten, die in der Grosshandelsladezone abgestellt wurden — bis in Woche 50 ein Top-10-OCS-LKW vier Stunden zu spät losfuhr, weil Pakete dort standen, wo Paletten hingehörten. Das ist der langsamste Schritt, der das Tempo für das gesamte Unternehmen vorgibt, einschliesslich des Teils, den er nie berühren sollte — im Dezember geschah dies *aus Versehen*. Der Vorschlag an den Verwaltungsrat: Denselben Engpass *absichtlich* steuern — explizit entscheiden, was wartet, wenn die Kapazität aufgebraucht ist (Pakete), und was niemals wartet (Grosshandels-LKWs).
 
-**Three options (Keller asked for options):**
+**Drei Optionen (Keller hat um Optionen gebeten):**
 
-- **Option A — Throttle demand.** *What:* cap advertising until the flow is fixed. *Why it exists:* it is the only lever that acts within days, and clause 3 is being breached now. *Expected effect, in numbers:* cutting spend from CHF 138k back to 95k means ~1,500 fewer new customers a month (at CAC 29: 4,760 → 3,280) — roughly 70 fewer orders a day. Against a 162-a-day overflow, that is relief, not a solution — which is exactly why it is **the pre-agreed emergency valve, not the plan.** January is when the valve is cheapest: demand falls from 16,000 to ~14,200 orders on its own.
-- **Option B — Fix the flow and decouple wholesale (recommended core).** *What:* four measures — separate parcel staging from the wholesale loading zone; formalize the second shift with SOP-trained staff instead of ad-hoc overtime; implement all Task 2 countermeasures; and one written priority rule: *parcels queue, wholesale trucks don't — the 7:00 truck loads first.* *Why:* December's damage had two mechanisms — defects and collision with wholesale — and both are removable in weeks, with current people, at near-zero capital. *Expected effect, in numbers:* the staging separation makes the week-50 and week-51 incidents impossible by design, protecting OTIF immediately; the error countermeasures take the rate from 6.8% toward ~4% — at December volume ~450 fewer defective orders a month, and since every defect consumes picking, packing, refunding, and answering, **fewer errors is recovered capacity**. *One concrete chain:* mapping the December gift box is an afternoon of work — it ends the hand-explosion from an outdated laminated sheet, and with it collapses the largest single error source on the floor (413 mis-picks, 38% of everything).
-- **Option C — Structural capacity.** *What:* a second consumer-packing line, or a co-packer for the peaks. *Why it must be on the table:* Option B restores today's promise, but it cannot survive next December — on the strategy's path that is ~32,000 orders a month, ~1,520 a day, and one semi-automatic line maxes out at 1,200 even running two full shifts. The ceiling itself must move. *Why not decide it in January:* it is a capital/partner decision that needs evidence — peak forecast, a stable error rate, cost per order — which the measurement discipline built last summer can now produce. *Therefore:* prepare it with data and bring it to the board as a **Q2 decision gate**, sized against the Q4 forecast.
+- **Option A — Nachfrage drosseln.** *Was:* Werbung deckeln, bis der Fluss repariert ist. *Warum sie existiert:* Sie ist der einzige Hebel, der innerhalb von Tagen wirkt, und Klausel 3 wird genau jetzt verletzt. *Erwarteter Effekt, in Zahlen:* Eine Kürzung der Ausgaben von CHF 138k zurück auf 95k bedeutet ~1'500 neue Kunden weniger pro Monat (bei CAC 29: 4'760 → 3'280) — rund 70 Bestellungen pro Tag weniger. Angesichts eines Überlaufs von 162 pro Tag ist das eine Entlastung, keine Lösung — genau deshalb ist es **das vorab vereinbarte Notventil, nicht der Plan.** Der Januar ist die Zeit, in der das Ventil am billigsten ist: Die Nachfrage fällt von 16'000 von selbst auf ~14'200 Bestellungen.
+- **Option B — Fluss reparieren und Grosshandel entkoppeln (empfohlener Kern).** *Was:* vier Massnahmen — Paketbereitstellung von der Grosshandelsladezone trennen; die zweite Schicht mit SOP-geschultem Personal formalisieren statt Ad-hoc-Überstunden; alle Gegenmassnahmen aus Aufgabe 2 umsetzen; und eine schriftliche Prioritätsregel: *Pakete warten, Grosshandels-LKWs nicht — der 7:00-LKW lädt zuerst.* *Warum:* Der Schaden im Dezember hatte zwei Mechanismen — Defekte und die Kollision mit dem Grosshandel — und beide sind innerhalb von Wochen, mit den aktuellen Leuten, fast ohne Kapitaleinsatz behebbar. *Erwarteter Effekt, in Zahlen:* Die Trennung der Bereitstellung macht die Vorfälle aus Woche 50 und 51 von vornherein unmöglich, was die OTIF sofort schützt; die Fehler-Gegenmassnahmen senken die Rate von 6.8 % in Richtung ~4 % — beim Dezembervolumen ~450 fehlerhafte Bestellungen pro Monat weniger, und da jeder Defekt Picking, Packing, Erstattung und Beantwortung verbraucht, ist **weniger Fehler gleich gewonnene Kapazität**. *Eine konkrete Kette:* Das Mapping der Dezember-Geschenkbox ist ein Nachmittag Arbeit — es beendet die manuelle Auflösung vom veralteten einlaminierten Blatt und bringt damit die grösste einzelne Fehlerquelle auf dem Shopfloor zum Einsturz (413 Fehlkommissionierungen, 38 % des Ganzen).
+- **Option C — Strukturelle Kapazität.** *Was:* Eine zweite Konsumenten-Abpacklinie oder ein Co-Packer für die Spitzen. *Warum sie auf dem Tisch liegen muss:* Option B stellt das heutige Versprechen wieder her, aber sie wird den nächsten Dezember nicht überleben — auf dem Pfad der Strategie sind das ~32'000 Bestellungen im Monat, ~1'520 am Tag, und eine halbautomatische Linie stösst selbst bei zwei vollen Schichten bei 1'200 an ihr Limit. Die Decke selbst muss verschoben werden. *Warum nicht im Januar entscheiden:* Es ist eine Kapital-/Partnerentscheidung, die Belege braucht — Spitzenprognose, eine stabile Fehlerrate, Kosten pro Bestellung —, welche die im letzten Sommer aufgebaute Messdisziplin nun produzieren kann. *Deshalb:* Mit Daten vorbereiten und als **Entscheidungsgate für Q2**, skaliert gegen den Q4-Forecast, dem Verwaltungsrat vorlegen.
 
-**Who must cooperate, and what each gains:**
+**Wer kooperieren muss, und was jeder davon hat:**
 
-| Person | Contribution needed | Their stake |
+| Person | Benötigter Beitrag | Ihr Einsatz |
 |---|---|---|
-| Baumann (COO) | SOPs, training, shift plan, staging separation | Relief for his floor, a credible headcount/line case for Option C, an end to being the crisis's face |
-| Winter (Sales) | Define the OTIF protection rule with us; short weekly check-in | Clause 3 enforced structurally, weekly OTIF transparency, agreed escalation right if it slips again — she becomes the *guardian* of the rule she demanded |
-| Sanders (Digital) | Go-live checklist adoption; shop-side mapping discipline | Her team stops drowning in complaints and returns to the roadmap |
-| Petrov (Marketing) | Accept the pre-agreed throttle trigger (Option A) as insurance | The growth path stays open; no arbitrary budget cuts |
-| Keller (CFO) | Sponsorship, IT priority, board narrative | Options with a mechanism, a timeline, and a measurable exit condition |
+| Baumann (COO) | SOPs, Training, Schichtplan, Staging-Trennung | Entlastung für seinen Shopfloor, ein glaubwürdiger Headcount-/Linien-Case für Option C, ein Ende davon, das Gesicht der Krise zu sein |
+| Winter (Sales) | Die OTIF-Schutzregel mit uns definieren; kurzes wöchentliches Check-in | Klausel 3 strukturell durchgesetzt, wöchentliche OTIF-Transparenz, vereinbartes Eskalationsrecht, falls es wieder abrutscht — sie wird zum *Guardian* der Regel, die sie gefordert hat |
+| Sanders (Digital) | Übernahme der Go-Live-Checkliste; shop-seitige Mapping-Disziplin | Ihr Team ertrinkt nicht länger in Reklamationen und kehrt zur Roadmap zurück |
+| Petrov (Marketing) | Den vorab vereinbarten Drossel-Trigger (Option A) als Versicherung akzeptieren | Der Wachstumspfad bleibt offen; keine willkürlichen Budgetkürzungen |
+| Keller (CFO) | Sponsorship, IT-Priorität, Narrativ für den Verwaltungsrat | Optionen mit einem Mechanismus, einem Zeitplan und einer messbaren Austrittsbedingung |
 
-(You hold none of these levers yourself — the mandate letter was explicit. The table *is* the plan: every measure is owned by the person with line authority over it; your role is architecture, evidence, and the weekly loop.)
+(Sie selbst halten keinen dieser Hebel — der Mandatsbrief war eindeutig. Die Tabelle *ist* der Plan: Jede Massnahme wird von der Person verantwortet, die die Linienbefugnis dafür hat; Ihre Rolle ist Architektur, Beweisführung und die wöchentliche Feedbackschleife.)
 
-**Verification — the six-week loop (board: mid-January; checkpoint: end of February):**
-- **Weekly:** wholesale OTIF (target trajectory back toward ≥96%); daily D2C error rate posted at the packing line (the floor sees its own number); refund queue count/value/oldest.
-- **Checkpoint definition of success (end Feb):** OTIF ≥96% and holding; D2C error rate below 4.5% and — as important — *stable week to week*, not just lower (a 4% average that swings between 2% and 7% daily is a different, less trustworthy animal than a 4% that stays between 3.5% and 4.5%); refund backlog below two weeks of intake.
-- **Pre-agreed consequence:** if OTIF is not ≥96% at the checkpoint, Option A triggers automatically — advertising throttles until it is. Agreeing the consequence *before* the six weeks is what makes the promise to the board credible.
+**Überprüfung — die Sechs-Wochen-Schleife (VR: Mitte Januar; Checkpoint: Ende Februar):**
+- **Wöchentlich:** Grosshandel OTIF (Zielpfad zurück in Richtung ≥96 %); tägliche D2C-Fehlerrate an der Abpacklinie ausgehängt (der Shopfloor sieht seine eigene Zahl); Erstattungs-Warteschlange Anzahl/Wert/Ältester.
+- **Checkpoint-Definition von Erfolg (Ende Feb):** OTIF ≥96 % und haltend; D2C-Fehlerrate unter 4.5 % und — genauso wichtig — *stabil von Woche zu Woche*, nicht nur tiefer (ein 4%-Durchschnitt, der täglich zwischen 2 % und 7 % schwankt, ist ein anderes, weniger vertrauenswürdiges Tier als eine 4 %, die zwischen 3.5 % und 4.5 % bleibt); Erstattungsrückstand unter zwei Wochen Eingang.
+- **Vorab vereinbarte Konsequenz:** Wenn OTIF beim Checkpoint nicht ≥96 % ist, greift Option A automatisch — Werbung wird gedrosselt, bis sie es ist. Die Konsequenz *vor* den sechs Wochen zu vereinbaren, macht das Versprechen an den Verwaltungsrat glaubwürdig.
 
 ---
 
-## Common pitfalls we observed (and why they matter)
+## Häufige Fallstricke, die wir beobachtet haben (und warum sie wichtig sind)
 
-1. **Solving at the detection point.** "More quality checks at packing" treats where errors *surface*, not where they're *born* — it adds cost and catches the 413 mis-picks after the mapping gap already created them. Inspect less, prevent more.
-2. **Jumping to the big system fix.** "Replace the ERP / buy an integration platform" may eventually be right, but it's a 12-month answer to a 6-week question — and without process standards, a new system faithfully automates the old chaos.
-3. **The fix without the standard.** Updating the laminated sheet fixes December; the go-live checklist fixes every December after. If your countermeasure list had no "and this is how it stays fixed" column, the errors return with the next new SKU.
-4. **Proposing with authority you don't have.** Plans written as instructions to Baumann and Winter ignore the mandate's central constraint. The strongest answers made each measure *owned by its line holder* and made cooperation individually rational.
-5. **Promising without a consequence.** "OTIF will recover" is hope; "OTIF ≥96% by end of February or the throttle triggers" is a plan. Boards fund the second kind.
-6. **Ignoring the interaction between error rate and capacity.** Rework *is* capacity loss: at 6.8% and December volume, roughly 1,100 orders' worth of picking, packing, refunding, and answering was spent producing nothing. Quality and throughput are the same project here.
+1. **Die Lösung am Entdeckungspunkt ansetzen.** "Mehr Qualitätskontrollen beim Packen" behandelt den Ort, an dem Fehler *auftauchen*, nicht, wo sie *geboren* werden — es erhöht die Kosten und fängt die 413 Fehlkommissionierungen ab, nachdem die Mapping-Lücke sie bereits erschaffen hat. Weniger inspizieren, mehr verhindern.
+2. **Der Sprung zum grossen System-Fix.** "Das ERP ersetzen / eine Integrationsplattform kaufen" mag irgendwann richtig sein, aber es ist eine 12-Monats-Antwort auf eine 6-Wochen-Frage — und ohne Prozessstandards automatisiert ein neues System lediglich das alte Chaos.
+3. **Die Lösung ohne den Standard.** Das Aktualisieren des einlaminierten Blattes repariert den Dezember; die Go-Live-Checkliste repariert jeden Dezember danach. Wenn Ihre Massnahmenliste keine Spalte "und so bleibt es repariert" hatte, kehren die Fehler mit der nächsten neuen SKU zurück.
+4. **Vorschlagen mit einer Autorität, die Sie nicht haben.** Pläne, die als Anweisungen an Baumann und Winter geschrieben sind, ignorieren die zentrale Einschränkung des Mandats. Die stärksten Antworten machten jeden Eigentümer der Massnahme zum *Linienverantwortlichen* und machten Kooperation individuell rational.
+5. **Versprechen ohne Konsequenz.** "OTIF wird sich erholen" ist Hoffnung; "OTIF ≥96 % bis Ende Februar oder die Drosselung greift" ist ein Plan. Verwaltungsräte finanzieren Letzteres.
+6. **Die Wechselwirkung zwischen Fehlerrate und Kapazität ignorieren.** Rework *ist* Kapazitätsverlust: Bei 6.8 % und Dezembervolumen wurde Picking, Packing, Erstattung und Beantwortung für etwa 1'100 Bestellungen verschwendet, um nichts zu produzieren. Qualität und Durchsatz sind hier dasselbe Projekt.

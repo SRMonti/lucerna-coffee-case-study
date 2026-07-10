@@ -1,132 +1,132 @@
-# CASE DOCUMENT 1
-# Lucerna Coffee AG: Thirty Percent
+# FALLDOKUMENT 1
+# Lucerna Coffee AG: Dreissig Prozent
 
-*All companies, persons, brands, and systems in this case are fictional. Any resemblance to real entities is coincidental. Figures are illustrative.*
+*Alle Unternehmen, Personen, Marken und Systeme in diesem Fall sind fiktiv. Jegliche Ähnlichkeit mit realen Einheiten ist rein zufällig. Zahlen dienen der Veranschaulichung.*
 
-*A note on dates: this case uses relative years. "Y0" is the present year of the case; "Y-1" is the year before it. Months are named normally.*
+*Hinweis zu Datumsangaben: Dieser Fall verwendet relative Jahre. "Y0" ist das aktuelle Jahr des Falls; "Y-1" ist das Jahr davor. Monate werden normal benannt.*
 
-*Reading time: approx. 10–12 minutes plus exhibits.*
-
----
-
-On a Tuesday evening in March of Y-1, the management board of Lucerna Coffee AG stayed two hours past its scheduled close. Anna Keller, the company's CFO, had presented two charts. The first showed group EBITDA margin: 8.4% three years earlier, 7.3% the year after that, 6.1% in the year just closed — a decline that was not only continuing but accelerating (Exhibit 2). The second chart showed where the pressure came from. The private-label segment — roasting and packing coffee under the store brands of regional retail chains, CHF 17.2 million of revenue — had seen its contribution margin compressed to 14%. Two of the company's five retail accounts had consolidated their purchasing organizations over the previous eighteen months, and both had returned to the table with the same message: match the new reference price, or lose the volume.
-
-"We can hold the line on quality," Keller told the board that evening, "but we can no longer hold it on price. Someone else sets the price in that channel now, and it is not us."
-
-At the end of the evening, the board approved a strategy it had debated, on and off, for almost two years: Lucerna would begin selling its coffee directly to consumers.
-
-## A roasting company
-
-Lucerna Coffee AG was founded thirty-eight years before in Lucerne, and remained family-owned in its second generation. The company had grown into a specialty and premium-commercial roaster with CHF 50.5 million in revenue and 178 employees (Exhibits 1 and 3), purchasing roughly 2,400 tonnes of green coffee per year — about 60% through importers and 40% through direct-trade relationships with producers. Because green coffee was bought seasonally and held for three to four months of production, between CHF 6 and 8 million of the company's capital was tied up in beans at any given time; a multi-year surge in green-coffee prices had made that inventory both more expensive to finance and more painful to buy.
-
-Production ran on two drum roasters — a 240-kilogram and a 60-kilogram machine — in two-shift operation, supported by a five-person quality lab that profiled every batch. The lab's standard was strict: in the most recent measurement, only 1.2% of roast batches deviated from their target profile. Packing capacity was built around the wholesale business: three lines for one-kilogram, ten-kilogram, and bulk formats, plus a single semi-automatic line for 250- and 500-gram consumer pouches, capable of handling roughly 600 consumer orders per day in single-shift operation. The warehouse, likewise, was built for pallets: full truckloads out, full truckloads in.
-
-The business rested on three segments. Office Coffee Service (OCS) — beans plus machine placement and servicing for corporate offices — was the largest and most profitable, at CHF 19.0 million and a 28% contribution margin, supported by six field service technicians. HoReCa — hotels, restaurants, and cafés, supplied with beans and barista training — contributed CHF 14.0 million at 24%. Private label contributed CHF 17.2 million at 14% and falling. Roughly 200 key accounts generated the bulk of wholesale revenue, managed by a 28-person sales force under Petra Winter, who had built the customer base over fifteen years and was, by common consent, the best-connected person in the company.
-
-Two operational numbers were spoken of with something close to reverence. The first was delivery performance: 96.5% of wholesale orders arrived on time and in full, and Winter defended that figure fiercely. "My customers do not care what we put on our website," she was fond of saying. "They care whether their delivery is on the ramp Tuesday at seven." The second was less glamorous: payment terms were net-30, actual days sales outstanding stood at 41 days, and the finance team of eight closed the books eleven working days after month-end — not fast, the controllers admitted, but reliably.
-
-## The squeeze
-
-The margin pressure that filled the March board meeting had built slowly and then quickly. Retail consolidation had shifted bargaining power to a shrinking number of purchasing organizations. The green-coffee price surge had raised input costs across all three segments at once, and passing those costs through was easy in OCS, slow in HoReCa, and — in private label — effectively impossible. The result was the accelerating EBITDA decline in Keller's first chart: from CHF 4.2 million equivalent margin levels three years earlier to CHF 3.1 million in FY Y-1.
-
-What made the discussion strategic rather than merely commercial was a second, quieter concern: dependence. The top ten accounts represented a share of revenue that no one on the board enjoyed saying out loud. Lucerna knew a great deal about roasting coffee and almost nothing about the people who ultimately drank it — the retail chains owned the shelf, the data, and the relationship.
-
-The direct-to-consumer (D2C) proposal answered all three pressures at once, at least on paper. Selling roasted coffee through the company's own webshop, at consumer prices, would capture the margin currently conceded to retail. A subscription model — coffee delivered every two or four weeks — promised recurring revenue and, for the first time, direct knowledge of the end customer. And every franc of D2C revenue was a franc not dependent on a purchasing organization's annual tender.
-
-The board adopted a single sentence to govern the initiative, and Keller had it written into the minutes verbatim:
-
-> **"By the end of Year 4, at least 30% of Group revenue shall come from the direct-to-consumer channel, at a channel contribution margin above the blended wholesale margin, without compromising delivery performance to our wholesale customers."**
-
-Thirty percent of group revenue meant, on current numbers, something in the range of CHF 16–18 million from a channel that did not yet exist. Keller, who had insisted on the third clause, put the arithmetic to the board without decoration: to reach the target, the new channel would have to roughly double every year for four consecutive years.
-
-Not everyone was persuaded. Rolf Baumann, the COO, who had run production for twenty-four years, supported the decision formally and doubted it privately. "We roast coffee," he remarked to a colleague after the meeting. "We have roasted coffee for thirty-eight years. Now, apparently, we are also becoming a parcel shop."
-
-## The launch
-
-The webshop went live in November of Y-1, in time for the holiday season. The setup had been assembled quickly, and deliberately so. A cloud webshop platform, **ShopCloud**, handled the storefront and consumer orders. A separate recurring-billing service, **SubFlow-Billing**, managed subscriptions, renewals, and payment reminders. Card and wallet payments settled through a payment service provider, **PaySettle**, which transferred aggregated payouts and sent settlement files to a shared finance mailbox. None of these systems had a native connection to **proMERA-ERP**, the enterprise system that ran purchasing, wholesale orders, inventory, and the general ledger; a freelancer had written a script that imported the webshop's order files into the ERP every night. It mostly worked.
-
-To run the channel, the company hired Lea Sanders, previously of a fast-growing e-commerce scale-up, as Head of Digital with a team of six. Marketing for the new channel was placed with Marko Petrov, the long-standing Head of Marketing, who engaged three specialist agencies to run paid advertising across four channels — search, social, video, and an affiliate program. Sanders and Petrov worked hard and, for the most part, well together, though they came from different worlds. "In my last company we shipped first and wrote things down later," Sanders told her team in her first week. "Here, I'm not sure things get written down at all."
-
-Seven months later, in June of Y0, the channel was — by the numbers everyone could agree on — alive and growing. The webshop had roughly 14,000 registered customers, of whom about 3,200 held active subscriptions. Orders ran at about 5,400 per month, some 250 per working day, at an average order value of CHF 28; monthly D2C revenue had reached approximately CHF 150,000, an annualized run-rate of CHF 1.8 million (Exhibit 5). Advertising spend across the four channels stood at CHF 95,000 per month. The agencies' reports described the marketing as efficient; the finance team, reconciling payment-provider settlements against those reports, was beginning to form a different impression — though in June of Y0 that impression had not yet hardened into anything anyone would put in writing.
-
-Measured against the board's sentence, CHF 1.8 million was 3.5% of group revenue, with three and a half years remaining to reach thirty. The channel needed to grow much faster. The question the board had not discussed on that Tuesday evening in March — because on that evening it had seemed like a detail — was what would happen to the rest of the company if it did.
+*Lesezeit: ca. 10–12 Minuten plus Anhänge.*
 
 ---
 
-## Exhibit 1 — Segment overview, FY Y-1 (last full fiscal year)
+An einem Dienstagabend im März des Jahres Y-1 blieb die Geschäftsleitung der Lucerna Coffee AG zwei Stunden länger als geplant. Anna Keller, die CFO des Unternehmens, hatte zwei Diagramme präsentiert. Das erste zeigte die EBITDA-Marge der Gruppe: 8.4 % drei Jahre zuvor, 7.3 % im Jahr danach, 6.1 % im gerade abgeschlossenen Jahr — ein Rückgang, der sich nicht nur fortsetzte, sondern beschleunigte (Exhibit 2). Das zweite Diagramm zeigte, woher der Druck kam. Das Private-Label-Segment — das Rösten und Abpacken von Kaffee unter den Eigenmarken regionaler Detailhandelsketten, CHF 17.2 Millionen Umsatz — hatte eine Komprimierung der Deckungsbeitragsmarge auf 14 % erlitten. Zwei der fünf Detailhandelskunden des Unternehmens hatten in den vorangegangenen achtzehn Monaten ihre Einkaufsorganisationen konsolidiert, und beide waren mit derselben Botschaft an den Verhandlungstisch zurückgekehrt: Passen Sie sich dem neuen Referenzpreis an, oder verlieren Sie das Volumen.
 
-| Segment | Revenue (CHF M) | Contribution margin | Notes |
+"Wir können die Qualität halten", sagte Keller an diesem Abend der Geschäftsleitung, "aber wir können den Preis nicht mehr halten. Jemand anderes macht jetzt den Preis in diesem Kanal, und das sind nicht wir."
+
+Am Ende des Abends genehmigte der Verwaltungsrat eine Strategie, über die er fast zwei Jahre lang immer wieder debattiert hatte: Lucerna würde beginnen, ihren Kaffee direkt an die Konsumenten zu verkaufen.
+
+## Eine Kaffeerösterei
+
+Lucerna Coffee AG wurde vor achtunddreissig Jahren in Luzern gegründet und befand sich in zweiter Generation in Familienbesitz. Das Unternehmen war zu einem Spezialitäten- und Premium-Commercial-Röster mit CHF 50.5 Millionen Umsatz und 178 Mitarbeitenden herangewachsen (Exhibits 1 und 3) und kaufte jährlich rund 2'400 Tonnen Rohkaffee ein — etwa 60 % über Importeure und 40 % über Direct-Trade-Beziehungen zu Produzenten. Da Rohkaffee saisonal eingekauft und für drei bis vier Produktionsmonate gelagert wurde, waren zu jedem Zeitpunkt zwischen CHF 6 und 8 Millionen des Firmenkapitals in Bohnen gebunden; ein mehrjähriger Anstieg der Rohkaffeepreise hatte diesen Lagerbestand nicht nur teurer in der Finanzierung, sondern auch schmerzhafter im Einkauf gemacht.
+
+Die Produktion lief auf zwei Trommelröstern — einer 240-Kilo- und einer 60-Kilo-Maschine — im Zweischichtbetrieb, unterstützt von einem fünfköpfigen Qualitätslabor, das jede Charge profilierte. Der Standard des Labors war streng: Bei der jüngsten Messung wichen nur 1.2 % der Röstchargen von ihrem Zielprofil ab. Die Abpackkapazität war auf das Grosshandelsgeschäft ausgerichtet: drei Linien für Ein-Kilo-, Zehn-Kilo- und Grossformate, plus eine einzige halbautomatische Linie für 250- und 500-Gramm-Konsumentenbeutel, die im Einschichtbetrieb etwa 600 Endkunden-Bestellungen pro Tag bewältigen konnte. Das Lager war ebenfalls auf Paletten ausgelegt: volle Lastwagen raus, volle Lastwagen rein.
+
+Das Geschäft ruhte auf drei Segmenten. Office Coffee Service (OCS) — Bohnen plus Maschinenplatzierung und -wartung für Firmenbüros — war mit CHF 19.0 Millionen und einer Deckungsbeitragsmarge von 28 % das grösste und profitabelste, unterstützt von sechs Servicetechnikern im Aussendienst. HoReCa — Hotels, Restaurants und Cafés, beliefert mit Bohnen und Barista-Training — trug CHF 14.0 Millionen bei 24 % bei. Private Label trug CHF 17.2 Millionen bei 14 % bei, mit sinkender Tendenz. Rund 200 Key Accounts generierten den Grossteil des Grosshandelsumsatzes, betreut von einem 28-köpfigen Verkaufsteam unter Petra Winter, die den Kundenstamm in fünfzehn Jahren aufgebaut hatte und übereinstimmend als die am besten vernetzte Person im Unternehmen galt.
+
+Zwei operative Kennzahlen wurden mit fast ehrfürchtigem Respekt behandelt. Die erste war die Lieferperformance: 96.5 % der Grosshandelsbestellungen kamen pünktlich und vollständig an (On-Time-In-Full), und Winter verteidigte diese Zahl vehement. "Meine Kunden interessiert es nicht, was wir auf unsere Website stellen", pflegte sie zu sagen. "Sie interessiert, ob ihre Lieferung am Dienstag um sieben an der Rampe steht." Die zweite war weniger glamourös: Die Zahlungsbedingungen waren Netto-30, die tatsächliche Debitorenumschlagsdauer (DSO) lag bei 41 Tagen, und das achtköpfige Finanzteam schloss die Bücher elf Arbeitstage nach Monatsende ab — nicht schnell, wie die Controller zugaben, aber verlässlich.
+
+## Der Druck
+
+Der Margendruck, der die Vorstandssitzung im März prägte, hatte sich langsam und dann schnell aufgebaut. Die Konsolidierung im Detailhandel hatte die Verhandlungsmacht auf eine schrumpfende Zahl von Einkaufsorganisationen verlagert. Der Preisanstieg bei Rohkaffee hatte die Inputkosten in allen drei Segmenten gleichzeitig in die Höhe getrieben, und die Weitergabe dieser Kosten war im OCS einfach, im HoReCa langsam und — beim Private Label — faktisch unmöglich. Das Resultat war der sich beschleunigende EBITDA-Rückgang in Kellers erstem Diagramm: von einem Margenniveau von CHF 4.2 Millionen drei Jahre zuvor auf CHF 3.1 Millionen im Geschäftsjahr Y-1.
+
+Was die Diskussion strategisch und nicht nur kommerziell machte, war eine zweite, leisere Sorge: Abhängigkeit. Die Top-10-Kunden repräsentierten einen Umsatzanteil, den niemand in der Geschäftsleitung gerne laut aussprach. Lucerna wusste sehr viel über das Kaffeerösten und fast nichts über die Leute, die ihn schliesslich tranken — die Detailhandelsketten besassen das Regal, die Daten und die Beziehung.
+
+Der Direct-to-Consumer (D2C) Vorschlag beantwortete alle drei Druckpunkte auf einmal, zumindest auf dem Papier. Der Verkauf von Röstkaffee über den eigenen Webshop zu Konsumentenpreisen würde die Marge abschöpfen, die derzeit dem Detailhandel überlassen wurde. Ein Abo-Modell — Kaffee, der alle zwei oder vier Wochen geliefert wird — versprach wiederkehrende Einnahmen und zum ersten Mal direkte Kenntnisse über den Endkunden. Und jeder Franken D2C-Umsatz war ein Franken, der nicht von der jährlichen Ausschreibung einer Einkaufsorganisation abhing.
+
+Der Verwaltungsrat verabschiedete einen einzigen Satz zur Steuerung der Initiative, und Keller liess ihn wortwörtlich ins Protokoll aufnehmen:
+
+> **"Bis zum Ende von Jahr 4 sollen mindestens 30 % des Gruppenumsatzes aus dem Direct-to-Consumer-Kanal stammen, bei einer Kanal-Deckungsbeitragsmarge, die über der gemischten Grosshandelsmarge liegt, ohne die Lieferperformance für unsere Grosshandelskunden zu beeinträchtigen."**
+
+Dreissig Prozent des Gruppenumsatzes bedeuteten nach aktuellen Zahlen etwas in der Grössenordnung von CHF 16–18 Millionen aus einem Kanal, der noch nicht existierte. Keller, die auf der dritten Klausel bestanden hatte, legte der Geschäftsleitung die Arithmetik ungeschönt dar: Um das Ziel zu erreichen, müsste sich der neue Kanal vier Jahre in Folge jedes Jahr in etwa verdoppeln.
+
+Nicht alle waren überzeugt. Rolf Baumann, der COO, der die Produktion seit vierundzwanzig Jahren leitete, unterstützte die Entscheidung formell und zweifelte intern daran. "Wir rösten Kaffee", bemerkte er nach der Sitzung gegenüber einem Kollegen. "Wir rösten seit achtunddreissig Jahren Kaffee. Jetzt werden wir offenbar auch noch ein Paketshop."
+
+## Der Start
+
+Der Webshop ging im November des Jahres Y-1 live, pünktlich zur Weihnachtssaison. Das Setup war rasch zusammengestellt worden, und das ganz bewusst. Eine Cloud-Webshop-Plattform, **ShopCloud**, übernahm die Storefront und die Konsumentenbestellungen. Ein separater Service für wiederkehrende Abrechnungen, **SubFlow-Billing**, verwaltete die Abos, Erneuerungen und Zahlungserinnerungen. Karten- und Wallet-Zahlungen wurden über einen Payment Service Provider, **PaySettle**, abgewickelt, der aggregierte Auszahlungen überwies und Abrechnungsdateien an ein gemeinsames Finanz-Postfach sendete. Keines dieser Systeme hatte eine native Verbindung zu **proMERA-ERP**, dem Enterprise-System, auf dem der Einkauf, die Grosshandelsbestellungen, das Inventar und das Hauptbuch liefen; ein Freelancer hatte ein Skript geschrieben, das die Bestelldateien des Webshops jede Nacht ins ERP importierte. Meistens funktionierte es.
+
+Um den Kanal zu leiten, stellte das Unternehmen Lea Sanders ein, die zuvor bei einem schnell wachsenden E-Commerce-Scale-up gearbeitet hatte, als Head of Digital mit einem sechsköpfigen Team. Das Marketing für den neuen Kanal wurde Marko Petrov, dem langjährigen Head of Marketing, übertragen, der drei Spezialagenturen engagierte, um bezahlte Werbung auf vier Kanälen zu schalten — Search, Social, Video und ein Affiliate-Programm. Sanders und Petrov arbeiteten hart und grösstenteils gut zusammen, obwohl sie aus unterschiedlichen Welten stammten. "In meiner letzten Firma haben wir zuerst ausgeliefert und die Dinge später aufgeschrieben", sagte Sanders in ihrer ersten Woche zu ihrem Team. "Hier bin ich mir nicht sicher, ob die Dinge überhaupt aufgeschrieben werden."
+
+Sieben Monate später, im Juni von Y0, war der Kanal — nach den Zahlen, auf die sich alle einigen konnten — am Leben und wuchs. Der Webshop hatte rund 14'000 registrierte Kunden, von denen etwa 3'200 aktive Abos hatten. Die Bestellungen beliefen sich auf etwa 5'400 pro Monat, rund 250 pro Arbeitstag, mit einem durchschnittlichen Bestellwert von CHF 28; der monatliche D2C-Umsatz hatte etwa CHF 150'000 erreicht, eine hochgerechnete Jahresrate (Run-Rate) von CHF 1.8 Millionen (Exhibit 5). Die Werbeausgaben über die vier Kanäle hinweg beliefen sich auf CHF 95'000 pro Monat. Die Berichte der Agenturen beschrieben das Marketing als effizient; das Finanzteam, welches die Abrechnungen der Zahlungsanbieter mit diesen Berichten abglich, begann, einen anderen Eindruck zu gewinnen — obwohl dieser Eindruck im Juni von Y0 noch keine Form angenommen hatte, die jemand schriftlich festhalten wollte.
+
+Gemessen am Satz des Verwaltungsrats waren CHF 1.8 Millionen 3.5 % des Gruppenumsatzes, mit noch dreieinhalb Jahren, um dreissig zu erreichen. Der Kanal musste viel schneller wachsen. Die Frage, welche die Geschäftsleitung an jenem Dienstagabend im März nicht diskutiert hatte — weil sie an jenem Abend wie ein Detail erschien —, war, was mit dem Rest des Unternehmens geschehen würde, falls er das tat.
+
+---
+
+## Exhibit 1 — Segmentübersicht, GJ Y-1 (letztes volles Geschäftsjahr)
+
+| Segment | Umsatz (CHF M) | Deckungsbeitragsmarge | Anmerkungen |
 |---|---:|---:|---|
-| Office Coffee Service (OCS) | 19.0 | 28% | Incl. machine service revenue; 6 field technicians |
-| HoReCa | 14.0 | 24% | Beans + barista training |
-| Private label | 17.2 | 14% | Under acute price pressure |
-| D2C (launched Nov Y-1) | 0.3 | not yet meaningful | Two months of trading |
-| **Group** | **50.5** | ~22% blended (wholesale) | |
+| Office Coffee Service (OCS) | 19.0 | 28 % | Inkl. Umsatz Maschinenservice; 6 Servicetechniker |
+| HoReCa | 14.0 | 24 % | Bohnen + Barista-Training |
+| Private Label | 17.2 | 14 % | Unter akutem Preisdruck |
+| D2C (Start Nov Y-1) | 0.3 | noch nicht aussagekräftig | Zwei Monate Handel |
+| **Gruppe** | **50.5** | ~22 % gemischt (Grosshandel) | |
 
-Group EBITDA FY Y-1: CHF 3.1M (6.1%). DSO: 41 days (terms net-30). Wholesale delivery performance (OTIF): 96.5%. Month-end close: 11 working days.
+Gruppen-EBITDA GJ Y-1: CHF 3.1M (6.1 %). DSO: 41 Tage (Bedingungen Netto-30). Lieferperformance Grosshandel (OTIF): 96.5 %. Monatsabschluss: 11 Arbeitstage.
 
-## Exhibit 2 — Profitability trend
+## Exhibit 2 — Rentabilitätsentwicklung
 
-| | FY Y-3 | FY Y-2 | FY Y-1 |
+| | GJ Y-3 | GJ Y-2 | GJ Y-1 |
 |---|---:|---:|---:|
-| Group EBITDA margin | 8.4% | 7.3% | 6.1% |
+| Gruppen-EBITDA-Marge | 8.4 % | 7.3 % | 6.1 % |
 
-## Exhibit 3 — Organization (178 FTE)
+## Exhibit 3 — Organisation (178 FTE)
 
-| Unit | FTE | Reports to |
+| Einheit | FTE | Rappotiert an |
 |---|---:|---|
-| Production (roasting, grinding, packing) | 72 | COO R. Baumann |
-| Logistics & warehouse | 24 | COO |
-| OCS service technicians | 6 | COO |
-| QA lab | 5 | COO |
+| Produktion (Rösten, Mahlen, Abpacken) | 72 | COO R. Baumann |
+| Logistik & Lager | 24 | COO |
+| OCS Servicetechniker | 6 | COO |
+| QA Labor | 5 | COO |
 | Sales B2B | 28 | Head of Sales P. Winter |
-| Marketing (incl. brand & D2C marketing) | 9 | Head of Marketing M. Petrov |
+| Marketing (inkl. Brand & D2C Marketing) | 9 | Head of Marketing M. Petrov |
 | D2C / Digital | 6 | Head of Digital L. Sanders |
-| Finance & Controlling | 8 | CFO A. Keller |
+| Finanzen & Controlling | 8 | CFO A. Keller |
 | IT | 4 | CFO |
-| HR & administration | 10 | — |
-| Management board | 6 | CEO (second-generation owner), CFO, COO + 3 |
+| HR & Administration | 10 | — |
+| Geschäftsleitung | 6 | CEO (Besitzer 2. Generation), CFO, COO + 3 |
 | **Total** | **178** | |
 
-## Exhibit 4 — Systems landscape (as at launch)
+## Exhibit 4 — Systemlandschaft (Stand beim Start)
 
-| System | Purpose | Connection to proMERA-ERP |
+| System | Zweck | Verbindung zu proMERA-ERP |
 |---|---|---|
-| proMERA-ERP | Purchasing, wholesale orders, inventory, general ledger | — (master system) |
-| ShopCloud | Webshop storefront, D2C orders, customer accounts | Nightly file import via freelancer-built script |
-| SubFlow-Billing | Subscriptions, renewals, payment reminders | None; separate customer IDs |
-| PaySettle (payment service provider) | Card/wallet settlement, refunds, chargebacks | None; settlement files to a shared mailbox |
-| Agency reporting (search / social / video / affiliate) | Ad spend and advertising-attributed sales | None; monthly PDF/spreadsheet reports |
-| SalesBook-CRM | B2B customer contacts | Interface exists; sparsely used |
+| proMERA-ERP | Einkauf, Grosshandelsbestellungen, Inventar, Hauptbuch | — (Mastersystem) |
+| ShopCloud | Webshop Storefront, D2C-Bestellungen, Kundenkonten | Nächtlicher Dateiimport via Freelancer-Skript |
+| SubFlow-Billing | Abos, Erneuerungen, Zahlungserinnerungen | Keine; separate Kunden-IDs |
+| PaySettle (Payment Service Provider) | Karten-/Wallet-Abrechnung, Rückerstattungen, Chargebacks | Keine; Abrechnungsdateien an ein gemeinsames Postfach |
+| Agenturberichte (Search / Social / Video / Affiliate) | Werbeausgaben und Werbung zugeschriebene Verkäufe | Keine; monatliche PDF-/Spreadsheet-Berichte |
+| SalesBook-CRM | B2B Kundenkontakte | Schnittstelle existiert; spärlich genutzt |
 
-## Exhibit 5 — D2C channel, June Y0 (seven months after launch)
+## Exhibit 5 — D2C Kanal, Juni Y0 (sieben Monate nach Start)
 
-| Key figure | Value |
+| Kennzahl | Wert |
 |---|---:|
-| Registered webshop customers | ~14,000 |
-| Active subscribers | ~3,200 |
-| Orders per month | ~5,400 (~250/working day) |
-| Average order value (AOV) | CHF 28 |
-| D2C revenue per month | ~CHF 150,000 (run-rate CHF 1.8M p.a.) |
-| Advertising spend per month | CHF 95,000 (4 channels, 3 agencies) |
-| Share of group revenue (run-rate) | ~3.5% |
+| Registrierte Webshop-Kunden | ~14'000 |
+| Aktive Abonnenten | ~3'200 |
+| Bestellungen pro Monat | ~5'400 (~250/Arbeitstag) |
+| Durchschnittlicher Bestellwert (AOV) | CHF 28 |
+| D2C Umsatz pro Monat | ~CHF 150'000 (Run-Rate CHF 1.8M p.a.) |
+| Werbeausgaben pro Monat | CHF 95'000 (4 Kanäle, 3 Agenturen) |
+| Anteil am Gruppenumsatz (Run-Rate) | ~3.5 % |
 
 ---
 
-## Appendix — Terms used in this case
+## Anhang — In diesem Fall verwendete Begriffe
 
-- **B2B / B2C** — business-to-business (selling to companies) / business-to-consumer (selling to end consumers).
-- **D2C — Direct-to-Consumer** — a manufacturer selling to end consumers through its own channel (e.g., webshop), bypassing retail intermediaries.
-- **OCS — Office Coffee Service** — coffee supply plus machine placement and servicing for corporate offices.
-- **HoReCa** — hotels, restaurants, cafés; the gastronomy segment.
-- **Contribution margin** — revenue minus directly attributable variable costs; what a segment/channel "contributes" to covering fixed costs and profit.
-- **EBITDA** — earnings before interest, taxes, depreciation, amortization; a rough proxy for operating profitability.
-- **Working capital** — capital tied up in operations (inventory + receivables − payables); at Lucerna dominated by green-coffee stock.
-- **DSO — Days Sales Outstanding** — average number of days from invoice to cash receipt; higher = cash arrives later.
-- **Month-end close** — the finance process of finalizing the books after each month, measured in working days.
-- **Run-rate** — extrapolation of a current periodic figure to a full year (monthly × 12).
-- **AOV — Average Order Value** — revenue ÷ number of orders.
-- **OTIF — On-Time-In-Full** — share of orders delivered complete and on the promised date; the classic wholesale delivery-performance measure.
-- **ERP** — Enterprise Resource Planning system; the central transactional system (orders, inventory, accounting).
-- **PSP — Payment Service Provider** — processes card/wallet payments; pays out aggregated settlements minus fees, refunds, and chargebacks.
-- **SKU — Stock Keeping Unit** — a uniquely identifiable sellable article variant.
+- **B2B / B2C** — Business-to-Business (Verkauf an Unternehmen) / Business-to-Consumer (Verkauf an Endkonsumenten).
+- **D2C — Direct-to-Consumer** — ein Hersteller verkauft über seinen eigenen Kanal (z.B. Webshop) direkt an Endkonsumenten und umgeht den Detailhandel als Vermittler.
+- **OCS — Office Coffee Service** — Kaffeeversorgung plus Maschinenplatzierung und -wartung für Firmenbüros.
+- **HoReCa** — Hotels, Restaurants, Cafés; das Gastronomiesegment.
+- **Deckungsbeitragsmarge** — Umsatz abzüglich direkt zurechenbarer variabler Kosten; was ein Segment/Kanal zur Deckung der Fixkosten und zum Gewinn "beiträgt".
+- **EBITDA** — Earnings Before Interest, Taxes, Depreciation, Amortization; ein grober Massstab für die operative Rentabilität.
+- **Working Capital** — im Betrieb gebundenes Kapital (Lager + Forderungen − Verbindlichkeiten); bei Lucerna dominiert vom Rohkaffeebestand.
+- **DSO — Days Sales Outstanding** — durchschnittliche Anzahl Tage von der Rechnungsstellung bis zum Zahlungseingang; höher = Geld kommt später.
+- **Monatsabschluss** — der Finanzprozess zum Abschluss der Bücher nach jedem Monat, gemessen in Arbeitstagen.
+- **Run-Rate** — Hochrechnung einer aktuellen periodischen Kennzahl auf ein volles Jahr (monatlich × 12).
+- **AOV — Average Order Value** — Umsatz ÷ Anzahl Bestellungen.
+- **OTIF — On-Time-In-Full** — Anteil der Bestellungen, die vollständig und am zugesagten Datum geliefert werden; die klassische Kennzahl für die Lieferperformance im Grosshandel.
+- **ERP** — Enterprise Resource Planning System; das zentrale transaktionale System (Bestellungen, Inventar, Buchhaltung).
+- **PSP — Payment Service Provider** — verarbeitet Karten-/Wallet-Zahlungen; zahlt aggregierte Abrechnungen abzüglich Gebühren, Rückerstattungen und Chargebacks aus.
+- **SKU — Stock Keeping Unit** — eine eindeutig identifizierbare, verkaufbare Artikelvariante.
