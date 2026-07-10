@@ -50,5 +50,5 @@ later documents reveal how the earlier situation played out.
 ## Provenance
 
 This is teaching material, written for classroom use. The company, its people, and the
-entire dataset are synthetic, generated to be internally consistent. License: to be added
-by the repository owner (TODO-owner).
+entire dataset are synthetic, generated to be internally consistent. Licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
