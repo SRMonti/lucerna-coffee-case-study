@@ -1,42 +1,42 @@
-# CASE DOCUMENT 4b (BONUS)
-# Lucerna Coffee AG: Sixteen Weeks
+# FALLDOKUMENT 4b (BONUS)
+# Lucerna Coffee AG: Sechzehn Wochen
 
-*All companies, persons, brands, and systems in this case are fictional. Any resemblance to real entities is coincidental. Figures are illustrative.*
+*Alle Unternehmen, Personen, Marken und Systeme in diesem Fall sind fiktiv. Jegliche Ähnlichkeit mit realen Einheiten ist rein zufällig. Zahlen dienen der Veranschaulichung.*
 
-*This half-page concludes the case. It follows Case Document 4; "Y1" is the current case year. Reading time: 2 minutes.*
-
----
-
-Two days after you present the sandbox findings, an e-mail arrives. No greeting, no signature beyond the sender line — Petra Winter has never needed either.
-
-> **From:** P. Winter — Sales B2B
-> **Subject:** Re: your board slide
-> **Attachment:** `winter_otif_weekly.csv`
->
-> You told the CFO that my three tenths cannot be judged from two monthly numbers, and that the weekly report I have been keeping since January is the way to judge it properly.
->
-> Fine. You said two points weren't enough. Here are sixteen.
->
-> One sentence, please: is my delivery performance slipping, or is it not.
-
-The attachment is exactly what it claims to be: sixteen weeks, from the start of the January program to the end of April — deliveries per week, and how many of them arrived on time and in full.
+*Diese halbe Seite schliesst den Fall ab. Sie folgt auf Falldokument 4; "Y1" ist das aktuelle Falljahr. Lesezeit: 2 Minuten.*
 
 ---
 
-## Your assignment (Bonus)
+Zwei Tage nach Ihrer Präsentation der Sandbox-Erkenntnisse trifft eine E-Mail ein. Keine Begrüssung, keine Signatur ausser der Absenderzeile — Petra Winter hat beides noch nie gebraucht.
 
-**Task — Answer Winter.**
-Apply the same yardstick method you used on the error rate to her sixteen weeks. Reply in one sentence, with the band that justifies it — and note anything else in the series worth telling her.
+> **Von:** P. Winter — Sales B2B
+> **Betreff:** AW: Ihr Verwaltungsrat-Slide
+> **Anhang:** `winter_otif_weekly.csv`
+>
+> Sie haben der CFO gesagt, dass meine drei Zehntel nicht aus zwei monatlichen Zahlen beurteilt werden können, und dass der wöchentliche Bericht, den ich seit Januar führe, der Weg ist, um es richtig zu beurteilen.
+>
+> Schön. Sie sagten, zwei Punkte reichten nicht aus. Hier sind sechzehn.
+>
+> Ein Satz, bitte: Rutscht meine Lieferperformance ab, oder tut sie es nicht.
+
+Der Anhang ist genau das, was er zu sein vorgibt: sechzehn Wochen, vom Start des Januar-Programms bis Ende April — Lieferungen pro Woche und wie viele davon pünktlich und vollständig (on time and in full) ankamen.
 
 ---
 
-## Exhibit — The attachment (schema)
+## Ihre Aufgabe (Bonus)
 
-| Column | Meaning |
+**Aufgabe — Antworten Sie Winter.**
+Wenden Sie dieselbe Yardstick-Methode, die Sie bei der Fehlerrate genutzt haben, auf ihre sechzehn Wochen an. Antworten Sie in einem Satz, zusammen mit dem Band, das diese Antwort rechtfertigt — und notieren Sie alles andere aus der Datenreihe, was es wert ist, ihr mitgeteilt zu werden.
+
+---
+
+## Exhibit — Der Anhang (Schema)
+
+| Spalte | Bedeutung |
 |---|---|
-| `week_start` | Monday of the delivery week |
-| `deliveries` | Wholesale deliveries that week |
-| `otif_deliveries` | Of which on time and in full |
-| `otif_pct` | The weekly OTIF percentage |
+| `week_start` | Montag der Lieferwoche |
+| `deliveries` | Grosshandelslieferungen in dieser Woche |
+| `otif_deliveries` | Davon pünktlich und vollständig |
+| `otif_pct` | Der wöchentliche OTIF-Prozentsatz |
 
-*All terms from the appendices of Case Documents 1–4 continue to apply. The file is Winter's own report — it was never part of the BI-sandbox export.*
+*Alle Begriffe aus den Anhängen der Falldokumente 1–4 gelten weiterhin. Die Datei ist Winters eigener Bericht — sie war nie Teil des BI-Sandbox-Exports.*

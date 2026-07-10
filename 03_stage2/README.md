@@ -1,11 +1,3 @@
-# 03 — Stage 2: A different kind of conversation
+# 03 — Phase 2: Ein etwas anderes Gespräch
 
-Six months have passed; it is now December of Y0. **`case_doc3.md`** opens with what your
-summer work achieved — the company finally has numbers it trusts — and then shows what
-those trustworthy numbers said: grow. The Christmas season delivers that growth, and the
-document follows its consequences through the packing floor, the finance office, and the
-service desk, until a promise made to you in a corridor in June comes due. The question
-of this stage is no longer whether the numbers are right — it is what to do when the way
-of working behind them cannot carry the volume they report. The document ends with your
-Stage 2 assignment: the board wants options in January, and you are the one bringing
-them.
+Sechs Monate sind vergangen; es ist nun Dezember im Jahr Y0. **`case_doc3.md`** beginnt damit, was Ihre Arbeit im Sommer erreicht hat — das Unternehmen hat endlich Zahlen, denen es vertraut — und zeigt dann auf, was diese vertrauenswürdigen Zahlen aussagten: Wachsen. Die Weihnachtszeit bringt dieses Wachstum, und das Dokument verfolgt die Konsequenzen davon über die Abpackstation, das Finanzbüro und den Service Desk, bis ein Versprechen, das Ihnen im Juni auf dem Flur gegeben wurde, fällig wird. Die Frage dieser Phase ist nicht länger, ob die Zahlen stimmen — es ist die Frage, was zu tun ist, wenn die Arbeitsweise dahinter das Volumen nicht tragen kann, das die Zahlen ausweisen. Das Dokument endet mit Ihrer Aufgabe für Phase 2: Die Geschäftsleitung will im Januar Optionen sehen, und Sie sind die Person, die diese bringen muss.

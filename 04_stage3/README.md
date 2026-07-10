@@ -1,12 +1,3 @@
-# 04 — Stage 3: What is actually there
+# 04 — Phase 3: Was tatsächlich da ist
 
-It is April of Y1, four months after the December crisis. **`case_doc4.md`** recounts how
-the winter program played out and arrives at the question that remains: the numbers are
-better — but is the process actually *stable*, and can the company say what it will
-carry when the next peak comes? To answer with evidence rather than opinion, the CFO has
-approved something Lucerna has never had: a raw, deliberately uncleaned export of every
-source system into one analysis sandbox. This is the hands-on stage — the assignment is
-worked in pairs, in the analysis environment provided in class, directly on that export.
-**`data_and_systems.md`** is your reference map for the work: it documents the system
-landscape, the export, and how the tables relate, with rendered diagrams. Keep it open
-while you work.
+Es ist April des Jahres Y1, vier Monate nach der Dezember-Krise. **`case_doc4.md`** schildert, wie sich das Winterprogramm ausgewirkt hat und kommt zu der Frage, die bleibt: Die Zahlen sind besser — aber ist der Prozess tatsächlich *stabil*, und kann das Unternehmen sagen, was er tragen wird, wenn die nächste Spitze kommt? Um nicht mit Meinungen, sondern mit Fakten zu antworten, hat die CFO etwas genehmigt, was Lucerna noch nie hatte: einen rohen, absichtlich unbereinigten Export jedes Quellsystems in eine einzige Analyse-Sandbox. Dies ist die Hands-on-Phase — die Aufgabe wird in Paaren in der im Unterricht bereitgestellten Analyseumgebung direkt auf diesem Export bearbeitet. **`data_and_systems.md`** ist Ihre Referenzkarte für die Arbeit: Es dokumentiert die Systemlandschaft, den Export und wie die Tabellen zusammenhängen, mit gerenderten Diagrammen. Lassen Sie es geöffnet, während Sie arbeiten.
