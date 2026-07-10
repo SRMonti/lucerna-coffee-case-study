@@ -1,9 +1,9 @@
-# FALLDOKUMENT 4
+# FALLSTUDIE: TEIL 4
 # Lucerna Coffee AG: Was tatsächlich da ist
 
 *Alle Unternehmen, Personen, Marken und Systeme in diesem Fall sind fiktiv. Jegliche Ähnlichkeit mit realen Einheiten ist rein zufällig. Zahlen dienen der Veranschaulichung.*
 
-*Dieses Dokument schliesst den in den Dokumenten 1–3 begonnenen Fall ab. Es ist nun April von Y1 — vier Monate nach der Dezember-Krise.*
+*Dieser Teil schliesst die in den Teilen 1–3 begonnene Fallstudie ab. Es ist nun April von Y1 — vier Monate nach der Dezember-Krise.*
 
 *Lesezeit: ca. 7 Minuten. Sie werden die Aufgabe am Ende dieses Dokuments in Paaren in der im Unterricht bereitgestellten Analyseumgebung bearbeiten.*
 
@@ -85,4 +85,4 @@ Bestimmen Sie anhand des täglichen Fehlerprotokolls, ob sich der Prozess nach d
 
 ## Anhang — Begriffe
 
-Alle Begriffe aus den Anhängen der Falldokumente 1–3 gelten weiterhin. In diesem Dokument werden keine neuen Begriffe eingeführt; die Analyseumgebung und die dazugehörige Theorie-Session führen die verbleibenden Methoden dieses Kurses ein.
+Alle Begriffe aus den Anhängen der Teile 1–3 gelten weiterhin. In diesem Teil werden keine neuen Begriffe eingeführt; die Analyseumgebung und die dazugehörige Theorie-Session führen die verbleibenden Methoden dieses Kurses ein.

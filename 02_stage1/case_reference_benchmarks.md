@@ -3,7 +3,7 @@
 
 *Begleitmaterial zur Lucerna Coffee AG Fallstudie. Nutzen Sie es, um die Zahlen, auf die Sie stossen, ins Verhältnis zu setzen.*
 
-**Lesehinweis.** Die untenstehenden Spannen sind indikative Orientierungswerte, zusammengestellt und gerundet aus öffentlich zugänglichen Publikationen zu Branchen-Benchmarks (verifiziert zum Zeitpunkt der Erstellung). Reale Benchmarks variieren nach Markt, Segment, Unternehmensgrösse und Jahr — behandeln Sie diese als Kompass, nicht als Gerichtsurteil. Dieses Blatt enthält bewusst **keine Zahlen aus dem Fall**: Vergleichen ist Ihr Job. Die Definitionen aller Begriffe finden Sie in den Anhängen der Falldokumente.
+**Lesehinweis.** Die untenstehenden Spannen sind indikative Orientierungswerte, zusammengestellt und gerundet aus öffentlich zugänglichen Publikationen zu Branchen-Benchmarks (verifiziert zum Zeitpunkt der Erstellung). Reale Benchmarks variieren nach Markt, Segment, Unternehmensgrösse und Jahr — behandeln Sie diese als Kompass, nicht als Gerichtsurteil. Dieses Blatt enthält bewusst **keine Zahlen aus dem Fall**: Vergleichen ist Ihr Job. Die Definitionen aller Begriffe finden Sie in den Anhängen der Fallstudien-Teile.
 
 ---
 

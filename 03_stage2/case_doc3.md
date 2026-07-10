@@ -1,9 +1,9 @@
-# FALLDOKUMENT 3
+# FALLSTUDIE: TEIL 3
 # Lucerna Coffee AG: Ein etwas anderes Gespräch
 
 *Alle Unternehmen, Personen, Marken und Systeme in diesem Fall sind fiktiv. Jegliche Ähnlichkeit mit realen Einheiten ist rein zufällig. Zahlen dienen der Veranschaulichung.*
 
-*Dieses Dokument führt Falldokument 1 und 2 fort. "Y0" ist das Jahr, in dem der Fall begann; es ist nun Dezember von Y0 — sechs Monate nach Ihrer ersten Woche.*
+*Dieser Teil führt Teil 1 und 2 der Fallstudie fort. "Y0" ist das Jahr, in dem der Fall begann; es ist nun Dezember von Y0 — sechs Monate nach Ihrer ersten Woche.*
 
 *Lesezeit: ca. 9–10 Minuten. Sie werden die Aufgabe am Ende dieses Dokuments bearbeiten.*
 
@@ -113,4 +113,4 @@ Entwerfen Sie die Optionen, die Keller dem Verwaltungsrat unterbreiten kann: Wie
 - **Standard Work / SOP** — der dokumentierte, aktuell beste bekannte Weg, um einen Prozessschritt auszuführen.
 - **Root Cause (Grundursache)** — der tieferliegende Grund, warum ein Problem auftritt, im Gegensatz zu seinem sichtbaren Symptom.
 
-*(Die Begriffe aus den Anhängen von Falldokument 1 und 2 gelten weiterhin.)*
+*(Die Begriffe aus den Anhängen von Teil 1 und 2 gelten weiterhin.)*
